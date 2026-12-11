@@ -12,3 +12,6 @@ Route::get('/stage/{stage}', [GameController::class, 'show'])
     ->name('stage.show');
 
 Route::get('/result', [GameController::class, 'result'])->name('game.result');
+Route::get('/preview-ui', function () {
+    return view('welcome_v2');
+})->name('welcome.v2');
