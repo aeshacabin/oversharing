@@ -93,8 +93,10 @@
 
         document.getElementById('pv').textContent = `${track.title}, kata kunci: ${track.keywords}`;
         if (track.oversharing) {
+            window.StageUI.pulse('bad', 'Ada info sensitif!');
             window.StageUI.setFace('10_terganggu_audio', 'Aku nggak nyaman mendengar ini.');
         } else {
+            window.StageUI.pulse('click');
             window.StageUI.setFace('09_mendengarkan', 'Yang ini terdengar biasa saja.');
         }
 
@@ -147,6 +149,7 @@
             if (playingId === id) stopAllAudio();
             const bars = document.getElementById(`bars-${id}`);
             if (bars) bars.classList.remove('playing');
+            window.StageUI.pulse(track.oversharing ? 'good' : 'click', track.oversharing ? 'Dibungkam!' : '');
             window.StageUI.setFace('11_lega', `Audio ${id} aku bungkam.`);
         }
     }
@@ -159,11 +162,13 @@
         if (track.muted || track.volume === 0) {
             track.muted = false;
             track.volume = 80;
+            window.StageUI.pulse('click');
             window.StageUI.setFace('09_mendengarkan', `Audio ${id} aku nyalakan lagi.`);
         } else {
             track.muted = true;
             track.volume = 0;
             if (playingId === id) stopAllAudio();
+            window.StageUI.pulse(track.oversharing ? 'good' : 'bad', track.oversharing ? 'Dibungkam!' : 'Audio aman dibungkam');
             window.StageUI.setFace('11_lega', `Audio ${id} aku bungkam.`);
         }
         renderAudioColumns();
@@ -175,7 +180,7 @@
             const isMuted = track.muted || track.volume === 0;
             const isPlaying = playingId === track.id && !isMuted;
             return `
-                <div class="aud ${isMuted ? 'muted-card' : ''}" id="audCard-${track.id}">
+                <div class="aud ${isMuted ? 'muted-card' : ''} ${isPlaying ? 'playing-card' : ''}" id="audCard-${track.id}">
                     <span>${track.title}</span>
                     <div class="bars ${isPlaying ? 'playing' : ''}" id="bars-${track.id}">
                         ${[30, 52, 22, 44, 34].map((h) => `<i style="--h:${h}px"></i>`).join('')}

@@ -61,6 +61,9 @@
             : 'Aku masih tersesat. Tapi sekarang aku tahu jalan mana yang melukaiku.';
         document.getElementById('endingScoreText').textContent =
             `Skor akhir ${total} dari 400 (rata-rata ${Math.round(avg)}). Sebelum posting, tanyakan: bisakah ini dipakai untuk menemukanku, menipuku, atau merugikan orang lain?`;
+
+        window.Sfx.play(win ? 'win' : 'lose');
+        window.spawnFxBurst(win ? '#ffd8a0' : '#ff8098', 30, 0.5, 0.38);
     });
 </script>
 @endsection

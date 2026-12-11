@@ -92,12 +92,15 @@
                     if (added) {
                         crossedIds.add(seg.id);
                         if (seg.sensitive) {
+                            window.StageUI.pulse('good', 'Sensitif dicoret!');
                             window.StageUI.setFace('11_lega', 'Iya, yang itu terlalu pribadi.');
                         } else {
+                            window.StageUI.pulse('bad', 'Itu kalimat aman');
                             window.StageUI.setFace('07_curiga', 'Hmm, apa yang ini memang berbahaya?');
                         }
                     } else {
                         crossedIds.delete(seg.id);
+                        window.StageUI.pulse('click');
                         window.StageUI.setFace('06_pegang_ponsel', 'Aku baca ulang dulu.');
                     }
                     document.getElementById('crossedCount').textContent = crossedIds.size;

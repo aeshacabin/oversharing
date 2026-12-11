@@ -165,10 +165,13 @@
         field.state = newState;
 
         if (isFieldCorrect(field)) {
+            window.StageUI.pulse('good', 'Celah ditutup!');
             window.StageUI.setFace('11_lega', 'Bagus, celah itu tertutup.');
         } else if (newState === 'keep') {
+            window.StageUI.pulse('click');
             window.StageUI.setFace('06_pegang_ponsel', 'Aku kembalikan dulu dan periksa lagi.');
         } else {
+            window.StageUI.pulse('bad', 'Masih aman kok?');
             window.StageUI.setFace('04_cemas', 'Sebenarnya yang itu tidak apa-apa, kan?');
         }
         renderCurrentPost();

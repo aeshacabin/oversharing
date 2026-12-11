@@ -22,8 +22,10 @@
 <script src="{{ asset('js/game-assets.js') }}"></script>
 <script>
     const setScene = window.initPixelFx('judul');
+    window.initParallax();
     const pageEl = document.getElementById('page');
     const menusEl = document.getElementById('menus');
+    let storyTimer = null;
 
     const STAGE_URLS = {
         1: @json(route('stage.show', 1)),
@@ -39,7 +41,40 @@
         ['12_melawan', 'Empat monster menunggu di dalam labirin. Kali ini Naya memilih melawan.']
     ];
 
+    function stopTypewriter() {
+        if (storyTimer) {
+            clearInterval(storyTimer);
+            storyTimer = null;
+        }
+    }
+
+    function typeInto(el, fullText) {
+        stopTypewriter();
+        if (!el) return;
+        if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+            el.textContent = fullText;
+            return;
+        }
+        el.textContent = '';
+        el.classList.add('typing');
+        let idx = 0;
+        storyTimer = setInterval(() => {
+            idx++;
+            el.textContent = fullText.slice(0, idx);
+            if (idx % 2 === 0) window.Sfx.play('type');
+            if (idx >= fullText.length) {
+                stopTypewriter();
+                el.classList.remove('typing');
+            }
+        }, 22);
+    }
+
+    function soundLabel() {
+        return window.Sfx.isMuted() ? 'Suara: OFF' : 'Suara: ON';
+    }
+
     function renderTitle() {
+        stopTypewriter();
         setScene('judul');
         menusEl.hidden = false;
         pageEl.style.cssText = 'align-items:flex-start;text-align:left;padding-left:7vw';
@@ -51,16 +86,23 @@
                 <button type="button" id="btnStages">Daftar stage</button>
                 <button type="button" id="btnHow">Cara bermain</button>
                 <button type="button" id="btnGallery">Galeri</button>
+                <button type="button" id="btnSfx">${soundLabel()}</button>
             </div>
         `;
 
         document.getElementById('btnStart').onclick = () => {
+            window.Sfx.play('good');
+            window.spawnFxBurst('#c0405a', 22, 0.25, 0.55);
             window.MiniGame.resetProgress();
             renderStory(0);
         };
-        document.getElementById('btnStages').onclick = renderStages;
-        document.getElementById('btnHow').onclick = renderHow;
-        document.getElementById('btnGallery').onclick = renderGallery;
+        document.getElementById('btnStages').onclick = () => { window.Sfx.play('click'); renderStages(); };
+        document.getElementById('btnHow').onclick = () => { window.Sfx.play('click'); renderHow(); };
+        document.getElementById('btnGallery').onclick = () => { window.Sfx.play('click'); renderGallery(); };
+        document.getElementById('btnSfx').onclick = (e) => {
+            window.Sfx.toggle();
+            e.currentTarget.textContent = soundLabel();
+        };
     }
 
     function renderStory(index) {
@@ -70,14 +112,23 @@
         pageEl.innerHTML = `
             <div class="box card">
                 <img src="${window.GAME_ASSETS.ch[STORY[index][0]]}" alt="Naya" style="width:min(256px,60vw)">
-                <p>${STORY[index][1]}</p>
+                <p id="storyText" style="min-height:3em"></p>
                 <div class="row">
                     <a class="btn" href="${STAGE_URLS[1]}">Lewati</a>
                     <button type="button" class="main" id="btnNextStory">Lanjut</button>
                 </div>
             </div>
         `;
+        const storyTextEl = document.getElementById('storyText');
+        typeInto(storyTextEl, STORY[index][1]);
+        storyTextEl.onclick = () => {
+            stopTypewriter();
+            storyTextEl.classList.remove('typing');
+            storyTextEl.textContent = STORY[index][1];
+        };
+
         document.getElementById('btnNextStory').onclick = () => {
+            window.Sfx.play('click');
             if (index < STORY.length - 1) {
                 renderStory(index + 1);
             } else {
@@ -117,7 +168,7 @@
                 </div>
             </div>
         `;
-        document.getElementById('btnBack').onclick = renderTitle;
+        document.getElementById('btnBack').onclick = () => { window.Sfx.play('click'); renderTitle(); };
     }
 
     function renderHow() {
@@ -137,7 +188,7 @@
                 <button type="button" class="main" id="btnBack">Kembali</button>
             </div>
         `;
-        document.getElementById('btnBack').onclick = renderTitle;
+        document.getElementById('btnBack').onclick = () => { window.Sfx.play('click'); renderTitle(); };
     }
 
     function renderGallery() {
@@ -158,7 +209,7 @@
             </div>
             <button type="button" class="main" id="btnBack">Kembali</button>
         `;
-        document.getElementById('btnBack').onclick = renderTitle;
+        document.getElementById('btnBack').onclick = () => { window.Sfx.play('click'); renderTitle(); };
     }
 
     renderTitle();

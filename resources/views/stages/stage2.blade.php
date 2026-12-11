@@ -122,8 +122,10 @@
                 updateSlotUI(slot);
                 closeOptionPopup();
                 if (opt.safe) {
+                    window.StageUI.pulse('good', 'Pilihan aman!');
                     window.StageUI.setFace('11_lega', 'Cukup jelas, dan tetap aman.');
                 } else {
+                    window.StageUI.pulse('bad', 'Oversharing!');
                     window.StageUI.setFace('08_kaget_peringatan', 'Tunggu! Itu bisa menunjukkan di mana dan kapan aku berada.');
                 }
             };
