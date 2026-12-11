@@ -1,74 +1,40 @@
 @extends('layouts.game')
 
-@section('title', 'Hasil Permainan — Oversharing Filter')
+@section('title', 'Akhir Cerita — Pikir Sebelum Posting')
 
-@section('content')
-<div class="max-w-2xl mx-auto animate-pop">
-    <div class="bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg text-center space-y-6">
+@section('fullpage')
+    <div class="box card">
+        <img id="endingImg" src="{{ asset('assets/potret/13_tekad_tamat.png') }}" alt="Naya" style="width:min(256px,56vw)">
+        <h2 id="endingTitle">Naya menemukan jalan keluar</h2>
+        <p id="endingQuote">Aku tidak harus diam. Aku cuma perlu berpikir sebelum posting.</p>
+        <p class="muted" id="endingScoreText">
+            Skor akhir 0 dari 400. Sebelum posting, tanyakan: bisakah ini dipakai untuk menemukanku, menipuku, atau merugikan orang lain?
+        </p>
 
-        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/25">
-            <i class="bi bi-trophy-fill text-4xl"></i>
-        </div>
-
-        <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                Semua Stage Selesai!
-            </span>
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3" id="rankTitle">Penjaga Privasi Digital</h1>
-            <p class="text-sm text-slate-600 mt-1" id="rankDesc">Kamu telah menyelesaikan seluruh tantangan anti-oversharing.</p>
-        </div>
-
-        <!-- Total Score Box -->
-        <div class="bg-slate-900 text-white rounded-2xl p-6 border-2 border-slate-700">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Skor Akhir</div>
-            <div class="text-5xl font-extrabold text-emerald-400 mt-1">
-                <span id="finalTotalScore">0</span>
-                <span class="text-lg text-slate-400 font-bold">/ 400</span>
+        <div class="score-grid">
+            <div class="score-cell">
+                <small class="muted">Stage 1</small>
+                <div class="num" id="scoreS1">0</div>
+            </div>
+            <div class="score-cell">
+                <small class="muted">Stage 2</small>
+                <div class="num" id="scoreS2">0</div>
+            </div>
+            <div class="score-cell">
+                <small class="muted">Stage 3</small>
+                <div class="num" id="scoreS3">0</div>
+            </div>
+            <div class="score-cell">
+                <small class="muted">Stage 4</small>
+                <div class="num" id="scoreS4">0</div>
             </div>
         </div>
 
-        <!-- Per-Stage Breakdown -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] font-bold text-slate-500">Stage 1</div>
-                <div class="text-xs font-bold text-slate-800">Coret Sensitif</div>
-                <div class="text-xl font-extrabold text-indigo-600 mt-1" id="scoreS1">0</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] font-bold text-slate-500">Stage 2</div>
-                <div class="text-xs font-bold text-slate-800">Pilih Kata</div>
-                <div class="text-xl font-extrabold text-indigo-600 mt-1" id="scoreS2">0</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] font-bold text-slate-500">Stage 3</div>
-                <div class="text-xs font-bold text-slate-800">Periksa Post</div>
-                <div class="text-xl font-extrabold text-indigo-600 mt-1" id="scoreS3">0</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] font-bold text-slate-500">Stage 4</div>
-                <div class="text-xs font-bold text-slate-800">Suaramu Ceritamu</div>
-                <div class="text-xl font-extrabold text-indigo-600 mt-1" id="scoreS4">0</div>
-            </div>
+        <div class="row">
+            <a class="btn main" href="{{ route('stage.show', 1) }}" onclick="window.MiniGame.resetProgress()">Main lagi dari Stage 1</a>
+            <a class="btn" href="{{ route('welcome') }}">Kembali ke menu</a>
         </div>
-
-        <!-- Actions -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <a href="{{ route('stage.show', 1) }}"
-               onclick="window.MiniGame.resetProgress()"
-               class="game-btn-3d w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base border-b-4 border-emerald-700">
-                <i class="bi bi-arrow-clockwise text-lg"></i>
-                <span>Main Lagi dari Stage 1</span>
-            </a>
-
-            <a href="{{ route('welcome') }}"
-               class="game-btn-3d w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm sm:text-base border-2 border-slate-300">
-                <i class="bi bi-house-door-fill"></i>
-                <span>Kembali ke Start Menu</span>
-            </a>
-        </div>
-
     </div>
-</div>
 @endsection
 
 @section('scripts')
@@ -76,26 +42,25 @@
     document.addEventListener('DOMContentLoaded', () => {
         const scores = window.MiniGame.getScores();
         const total = window.MiniGame.getTotalScore();
+        const avg = total / 4;
+        const win = avg >= 75;
+
+        window.setScene(win ? 'fajar' : 'luka');
 
         document.getElementById('scoreS1').textContent = scores[1] ?? 0;
         document.getElementById('scoreS2').textContent = scores[2] ?? 0;
         document.getElementById('scoreS3').textContent = scores[3] ?? 0;
         document.getElementById('scoreS4').textContent = scores[4] ?? 0;
-        document.getElementById('finalTotalScore').textContent = total;
 
-        const rankTitle = document.getElementById('rankTitle');
-        const rankDesc = document.getElementById('rankDesc');
-
-        if (total >= 340) {
-            rankTitle.textContent = 'Master Penjaga Privasi!';
-            rankDesc.textContent = 'Luar biasa! Kamu sangat teliti menyaring informasi sensitif di berbagai media.';
-        } else if (total >= 220) {
-            rankTitle.textContent = 'Pengguna Media Sosial Cerdas';
-            rankDesc.textContent = 'Bagus! Kamu sudah cukup paham cara menghindari oversharing, tetap waspada ya.';
-        } else {
-            rankTitle.textContent = 'Perlu Lebih Waspada';
-            rankDesc.textContent = 'Masih ada beberapa data sensitif yang lolos. Coba ulangi agar makin jago menjaga privasi!';
-        }
+        document.getElementById('endingImg').src = window.GAME_ASSETS.ch[win ? '13_tekad_tamat' : '02_menangis_kilas_balik'];
+        document.getElementById('endingTitle').textContent = win
+            ? 'Naya menemukan jalan keluar'
+            : 'Luka lama terbuka kembali';
+        document.getElementById('endingQuote').textContent = win
+            ? 'Aku tidak harus diam. Aku cuma perlu berpikir sebelum posting.'
+            : 'Aku masih tersesat. Tapi sekarang aku tahu jalan mana yang melukaiku.';
+        document.getElementById('endingScoreText').textContent =
+            `Skor akhir ${total} dari 400 (rata-rata ${Math.round(avg)}). Sebelum posting, tanyakan: bisakah ini dipakai untuk menemukanku, menipuku, atau merugikan orang lain?`;
     });
 </script>
 @endsection

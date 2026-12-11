@@ -3,137 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Start Menu — Oversharing Filter (Mini PBL)</title>
-
-    <!-- Tailwind CSS CDN & Bootstrap Icons -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            background-color: #0f172a;
-            background-image:
-                radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.25) 0px, transparent 50%),
-                radial-gradient(at 85% 80%, rgba(16, 185, 129, 0.2) 0px, transparent 50%),
-                radial-gradient(#334155 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 26px 26px;
-        }
-        .start-btn-3d {
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
-        }
-        .start-btn-3d:active {
-            transform: translateY(3px);
-        }
-    </style>
+    <title>Pikir Sebelum Posting — Oversharing Filter (Mini PBL)</title>
+    <link rel="stylesheet" href="{{ asset('css/game.css') }}">
 </head>
-<body class="min-h-screen text-slate-100 flex items-center justify-center p-4 sm:p-6">
+<body>
+<div id="game">
+    <img id="bg" src="{{ asset('assets/latar/judul.png') }}" alt="">
+    <canvas id="fx" width="240" height="135"></canvas>
 
-    <div class="w-full max-w-2xl">
-        <!-- Main Start Menu Card -->
-        <div class="bg-slate-900/90 backdrop-blur-xl border-2 border-slate-700/80 rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
-
-            <!-- Game Badge -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold tracking-wider uppercase mb-5">
-                <i class="bi bi-controller"></i>
-                <span>Mini PBL • Game Edukasi Digital</span>
-            </div>
-
-            <!-- Title & Logo Icon -->
-            <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 border-2 border-white/20">
-                <i class="bi bi-shield-check text-4xl text-white"></i>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
-                Oversharing Filter
-            </h1>
-            <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto leading-relaxed mb-8">
-                Uji kepekaanmu menjaga privasi di media sosial! Selesaikan 4 stage untuk menyaring informasi sensitif sebelum dibagikan ke publik.
-            </p>
-
-            <!-- Primary START Button (Redirects to Stage 1) -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
-                <a href="{{ route('stage.show', 1) }}"
-                   onclick="localStorage.removeItem('minipbl_game_scores_v1');"
-                   class="start-btn-3d w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-lg border-b-4 border-emerald-700 shadow-lg shadow-emerald-500/25">
-                    <i class="bi bi-play-fill text-2xl"></i>
-                    <span>START GAME</span>
-                </a>
-
-                <button type="button"
-                        onclick="toggleStageSelector()"
-                        class="start-btn-3d w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-base border border-slate-600 border-b-4 border-b-slate-950">
-                    <i class="bi bi-map"></i>
-                    <span>Daftar Stage</span>
-                </button>
-            </div>
-
-            <!-- Stage Overview / Quick Preview Panel (Collapsible) -->
-            <div id="stageListPanel" class="hidden text-left border-t border-slate-800 pt-6 mt-2">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">
-                        4 Stage Tersedia
-                    </h2>
-                    <span class="text-xs text-slate-500">Klik stage untuk langsung mencoba</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <a href="{{ route('stage.show', 1) }}"
-                       class="group flex items-start gap-3 p-3.5 rounded-2xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700 hover:border-indigo-400 transition">
-                        <span class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center justify-center font-extrabold shrink-0">1</span>
-                        <div>
-                            <div class="font-bold text-sm text-white group-hover:text-indigo-300">Coret Kata Sensitif</div>
-                            <div class="text-xs text-slate-400 mt-0.5">Coret kalimat sensitif pada text box caption.</div>
-                        </div>
-                    </a>
-
-                    <a href="{{ route('stage.show', 2) }}"
-                       class="group flex items-start gap-3 p-3.5 rounded-2xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700 hover:border-indigo-400 transition">
-                        <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center font-extrabold shrink-0">2</span>
-                        <div>
-                            <div class="font-bold text-sm text-white group-hover:text-indigo-300">Pilih Kata Yang Aman</div>
-                            <div class="text-xs text-slate-400 mt-0.5">Pilih kata aman lewat 2 pop-up opsi.</div>
-                        </div>
-                    </a>
-
-                    <a href="{{ route('stage.show', 3) }}"
-                       class="group flex items-start gap-3 p-3.5 rounded-2xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700 hover:border-indigo-400 transition">
-                        <span class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-500/30 flex items-center justify-center font-extrabold shrink-0">3</span>
-                        <div>
-                            <div class="font-bold text-sm text-white group-hover:text-indigo-300">Periksa Ulang Postingan</div>
-                            <div class="text-xs text-slate-400 mt-0.5">Cek foto, caption, info tambahan &amp; metadata.</div>
-                        </div>
-                    </a>
-
-                    <a href="{{ route('stage.show', 4) }}"
-                       class="group flex items-start gap-3 p-3.5 rounded-2xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700 hover:border-indigo-400 transition">
-                        <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-extrabold shrink-0">4</span>
-                        <div>
-                            <div class="font-bold text-sm text-white group-hover:text-indigo-300">Suaramu Ceritamu</div>
-                            <div class="text-xs text-slate-400 mt-0.5">Dengar 3 audio &amp; bungkam yang oversharing.</div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Simple How-To Hint -->
-            <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
-                <span><i class="bi bi-check-circle-fill text-emerald-400 mr-1"></i> 4 Stage Interaktif</span>
-                <span><i class="bi bi-clock-fill text-indigo-400 mr-1"></i> Tanpa Batas Waktu</span>
-                <span><i class="bi bi-trophy-fill text-amber-400 mr-1"></i> Skor &amp; Evaluasi Langsung</span>
-            </div>
-        </div>
+    <div id="menus">
+        <img id="shade" src="{{ asset('assets/monster/1_lidah_tinta.png') }}" alt="">
+        <img id="hero" src="{{ asset('assets/tubuh/tudung.png') }}" alt="Naya">
     </div>
 
-    <script>
-        function toggleStageSelector() {
-            const panel = document.getElementById('stageListPanel');
-            if (panel) {
-                panel.classList.toggle('hidden');
+    <div class="screen" id="page"></div>
+</div>
+
+<script src="{{ asset('js/game-assets.js') }}"></script>
+<script>
+    const setScene = window.initPixelFx('judul');
+    const pageEl = document.getElementById('page');
+    const menusEl = document.getElementById('menus');
+
+    const STAGE_URLS = {
+        1: @json(route('stage.show', 1)),
+        2: @json(route('stage.show', 2)),
+        3: @json(route('stage.show', 3)),
+        4: @json(route('stage.show', 4))
+    };
+
+    const STORY = [
+        ['01_trauma_awal', 'Dulu, setiap kali kesepian, Naya menumpahkan segalanya ke ruang publik: suasana hati, lokasi, konflik keluarga, rahasia.'],
+        ['02_menangis_kilas_balik', 'Satu unggahan yang terlalu terbuka memicu kejaran, fitnah, dan pengkhianatan.'],
+        ['03_takut_panik', 'Kini setiap godaan untuk bercerita tanpa batas menjelma monster.'],
+        ['12_melawan', 'Empat monster menunggu di dalam labirin. Kali ini Naya memilih melawan.']
+    ];
+
+    function renderTitle() {
+        setScene('judul');
+        menusEl.hidden = false;
+        pageEl.style.cssText = 'align-items:flex-start;text-align:left;padding-left:7vw';
+        pageEl.innerHTML = `
+            <h1>Pikir<br>Sebelum<br>Posting</h1>
+            <p class="muted">Labirin di dalam kepala Naya &bull; Oversharing Filter</p>
+            <div class="menu">
+                <button type="button" class="main" id="btnStart">Masuki labirin</button>
+                <button type="button" id="btnStages">Daftar stage</button>
+                <button type="button" id="btnHow">Cara bermain</button>
+                <button type="button" id="btnGallery">Galeri</button>
+            </div>
+        `;
+
+        document.getElementById('btnStart').onclick = () => {
+            window.MiniGame.resetProgress();
+            renderStory(0);
+        };
+        document.getElementById('btnStages').onclick = renderStages;
+        document.getElementById('btnHow').onclick = renderHow;
+        document.getElementById('btnGallery').onclick = renderGallery;
+    }
+
+    function renderStory(index) {
+        menusEl.hidden = true;
+        setScene(index === 1 || index === 2 ? 'luka' : 'judul');
+        pageEl.style.cssText = '';
+        pageEl.innerHTML = `
+            <div class="box card">
+                <img src="${window.GAME_ASSETS.ch[STORY[index][0]]}" alt="Naya" style="width:min(256px,60vw)">
+                <p>${STORY[index][1]}</p>
+                <div class="row">
+                    <a class="btn" href="${STAGE_URLS[1]}">Lewati</a>
+                    <button type="button" class="main" id="btnNextStory">Lanjut</button>
+                </div>
+            </div>
+        `;
+        document.getElementById('btnNextStory').onclick = () => {
+            if (index < STORY.length - 1) {
+                renderStory(index + 1);
+            } else {
+                window.location.href = STAGE_URLS[1];
             }
-        }
-    </script>
+        };
+    }
+
+    function renderStages() {
+        menusEl.hidden = true;
+        setScene('judul');
+        pageEl.style.cssText = '';
+        pageEl.innerHTML = `
+            <div class="box card">
+                <h2>Pilih Stage Labirin</h2>
+                <p class="muted">Klik salah satu stage untuk langsung mencoba atau lanjutkan dari awal.</p>
+                <div class="stage-grid">
+                    <a class="stage-link" href="${STAGE_URLS[1]}">
+                        <span class="muted">Stage 1 &bull; Lidah Tinta</span>
+                        <strong>Coret Kata Yang Sensitif</strong>
+                    </a>
+                    <a class="stage-link" href="${STAGE_URLS[2]}">
+                        <span class="muted">Stage 2 &bull; Si Dua Mulut</span>
+                        <strong>Pilih Kata Yang Aman</strong>
+                    </a>
+                    <a class="stage-link" href="${STAGE_URLS[3]}">
+                        <span class="muted">Stage 3 &bull; Mata Pengintai</span>
+                        <strong>Periksa Ulang Postingan</strong>
+                    </a>
+                    <a class="stage-link" href="${STAGE_URLS[4]}">
+                        <span class="muted">Stage 4 &bull; Gema</span>
+                        <strong>Suaramu Ceritamu</strong>
+                    </a>
+                </div>
+                <div class="row">
+                    <button type="button" class="main" id="btnBack">Kembali</button>
+                </div>
+            </div>
+        `;
+        document.getElementById('btnBack').onclick = renderTitle;
+    }
+
+    function renderHow() {
+        menusEl.hidden = true;
+        setScene('judul');
+        pageEl.style.cssText = '';
+        pageEl.innerHTML = `
+            <div class="box card">
+                <h2>Cara bermain</h2>
+                <p>
+                    Stage 1: coret kalimat yang sensitif.<br>
+                    Stage 2: pilih kata yang aman lewat 2 pop-up opsi.<br>
+                    Stage 3: periksa ulang tiga postingan.<br>
+                    Stage 4: bungkam audio yang oversharing.
+                </p>
+                <p class="muted">Jawaban kurang tepat mengisi bar Luka lama. Semua nama dan data di game ini rekaan.</p>
+                <button type="button" class="main" id="btnBack">Kembali</button>
+            </div>
+        `;
+        document.getElementById('btnBack').onclick = renderTitle;
+    }
+
+    function renderGallery() {
+        menusEl.hidden = true;
+        setScene('judul');
+        pageEl.style.cssText = 'justify-content:flex-start';
+        const formatGroup = (obj, prefix) => Object.entries(obj)
+            .map(([k, v]) => `<figure><img src="${v}" alt=""><figcaption>${prefix}${k.replace(/^\d+_/, '').replace(/_/g, ' ')}</figcaption></figure>`)
+            .join('');
+
+        pageEl.innerHTML = `
+            <h2>Galeri</h2>
+            <div class="gal">
+                ${formatGroup(window.GAME_ASSETS.ch, '')}
+                ${formatGroup(window.GAME_ASSETS.body, 'tubuh ')}
+                ${formatGroup(window.GAME_ASSETS.mon, '')}
+                ${formatGroup(window.GAME_ASSETS.bg, 'latar ')}
+            </div>
+            <button type="button" class="main" id="btnBack">Kembali</button>
+        `;
+        document.getElementById('btnBack').onclick = renderTitle;
+    }
+
+    renderTitle();
+</script>
 </body>
 </html>
