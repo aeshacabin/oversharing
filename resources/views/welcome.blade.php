@@ -33,6 +33,8 @@
         3: @json(route('stage.show', 3)),
         4: @json(route('stage.show', 4))
     };
+    const ONBOARDING_URL = @json(route('onboarding.category'));
+    const AUTO_START_STORY = @json((bool) session('start_story', false));
 
     const STORY = [
         ['01_trauma_awal', 'Dulu, setiap kali kesepian, Naya menumpahkan segalanya ke ruang publik: suasana hati, lokasi, konflik keluarga, rahasia.'],
@@ -94,7 +96,7 @@
             window.Sfx.play('good');
             window.spawnFxBurst('#c0405a', 22, 0.25, 0.55);
             window.MiniGame.resetProgress();
-            renderStory(0);
+            window.location.href = ONBOARDING_URL;
         };
         document.getElementById('btnStages').onclick = () => { window.Sfx.play('click'); renderStages(); };
         document.getElementById('btnHow').onclick = () => { window.Sfx.play('click'); renderHow(); };
@@ -213,6 +215,10 @@
     }
 
     renderTitle();
+    if (AUTO_START_STORY) {
+        window.MiniGame.resetProgress();
+        renderStory(0);
+    }
 </script>
 </body>
 </html>

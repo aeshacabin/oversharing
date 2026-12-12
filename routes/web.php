@@ -7,6 +7,12 @@ Route::get('/', function () {
     return view('welcome');
 })->name('welcome');
 
+Route::get('/onboarding', [GameController::class, 'categories'])->name('onboarding.category');
+Route::get('/onboarding/{category}', [GameController::class, 'identityForm'])
+    ->whereIn('category', ['mahasiswa', 'dosen', 'staf'])
+    ->name('onboarding.form');
+Route::post('/onboarding', [GameController::class, 'storeIdentity'])->name('onboarding.store');
+
 Route::get('/stage/{stage}', [GameController::class, 'show'])
     ->whereNumber('stage')
     ->name('stage.show');
