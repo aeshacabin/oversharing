@@ -1086,6 +1086,1511 @@ figure img {
     }
 }
 
+/* =========================================================
+   OMORI Battle UI, Ink Arsiran & Chatbox (Stage 1)
+   ========================================================= */
+@keyframes turbBoil {
+    0% { filter: url(#omori-turb-0); }
+    33% { filter: url(#omori-turb-1); }
+    66% { filter: url(#omori-turb-2); }
+    100% { filter: url(#omori-turb-0); }
+}
+
+@keyframes turbBoilHeavy {
+    0% { filter: url(#omori-turb-heavy-0); }
+    33% { filter: url(#omori-turb-heavy-1); }
+    66% { filter: url(#omori-turb-heavy-2); }
+    100% { filter: url(#omori-turb-heavy-0); }
+}
+
+@keyframes charPop {
+    0% {
+        opacity: 0;
+        transform: translateY(5px) scale(1.18);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes charJitter {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(var(--jx, 0.7px), var(--jy, 0.7px)) rotate(var(--jr, 0.8deg));
+    }
+    50% {
+        transform: translate(calc(var(--jx, 0.7px) * -0.8), calc(var(--jy, 0.7px) * 0.7)) rotate(calc(var(--jr, 0.8deg) * -0.9));
+    }
+    75% {
+        transform: translate(calc(var(--jx, 0.7px) * 0.5), calc(var(--jy, 0.7px) * -1)) rotate(calc(var(--jr, 0.8deg) * 0.6));
+    }
+}
+
+@keyframes handBob {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+@keyframes hatchDraw {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes hatchErase {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: 100; }
+}
+
+#play.omori-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: rgba(3, 2, 8, .54);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+        "topbar"
+        "arena"
+        "actions"
+        "chat";
+    gap: 10px;
+    padding: 12px 18px;
+}
+
+.omori-dark-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(ellipse at 50% 44%, rgba(6, 4, 14, .34) 18%, rgba(2, 1, 7, .88) 68%, rgba(0, 0, 0, .97) 100%);
+}
+
+@keyframes stageIrisIn {
+    from { opacity: 0; filter: brightness(.2); }
+    to { opacity: 1; filter: brightness(1); }
+}
+
+@keyframes slideDownIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeftIn {
+    from { opacity: 0; transform: translateX(-34px) rotate(-2deg); }
+    to { opacity: 1; transform: translateX(0) rotate(0); }
+}
+
+@keyframes slideRightIn {
+    from { opacity: 0; transform: translateX(34px) rotate(2deg); }
+    to { opacity: 1; transform: translateX(0) rotate(0); }
+}
+
+@keyframes monEmergeIn {
+    from { opacity: 0; transform: translate(-50%, -34%) scale(.82); filter: brightness(.15); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: brightness(1); }
+}
+
+@keyframes bookOpenIn {
+    from { opacity: 0; transform: perspective(900px) rotateX(24deg) translateY(22px) scale(.9); }
+    to { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); }
+}
+
+@keyframes slideUpIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bookPageFlip {
+    0% { transform: perspective(900px) rotateY(0deg) scale(1); }
+    45% { transform: perspective(900px) rotateY(-12deg) scale(.97); filter: brightness(1.08); }
+    100% { transform: perspective(900px) rotateY(0deg) scale(1); }
+}
+
+@keyframes bookmarkSway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(3deg); }
+}
+
+@keyframes wordAppear {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#play.omori-stage.stage-entering {
+    animation: stageIrisIn .45s ease-out both;
+}
+.stage-entering .omori-topbar {
+    animation: slideDownIn .36s cubic-bezier(.16, 1, .3, 1) .06s both;
+}
+.stage-entering .omori-mon-wrap {
+    animation: monEmergeIn .65s cubic-bezier(.16, 1, .3, 1) .08s both;
+}
+.stage-entering .naya-card {
+    animation: slideLeftIn .46s cubic-bezier(.16, 1, .3, 1) .14s both;
+}
+.stage-entering .monster-card {
+    animation: slideRightIn .46s cubic-bezier(.16, 1, .3, 1) .18s both;
+}
+.stage-entering .omori-prompt-box {
+    animation: slideDownIn .4s cubic-bezier(.16, 1, .3, 1) .20s both;
+}
+.stage-entering .omori-book {
+    animation: bookOpenIn .52s cubic-bezier(.16, 1, .3, 1) .24s both;
+}
+.stage-entering .omori-actions {
+    animation: slideUpIn .42s cubic-bezier(.16, 1, .3, 1) .32s both;
+}
+.stage-entering .omori-chat-wrap {
+    animation: slideUpIn .44s cubic-bezier(.16, 1, .3, 1) .38s both;
+}
+
+.omori-topbar {
+    grid-area: topbar;
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 4px 6px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.omori-topbar .row {
+    justify-self: end;
+}
+
+.stage-progress-wrap {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: min(400px, 60vw);
+}
+
+.stage-progress-meta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--pale);
+    text-shadow: 1px 1px 0 #000;
+}
+
+.stage-progress-bar {
+    width: 100%;
+    height: 24px;
+    background: #090611;
+    --sketch-border: #e85574;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .85);
+    overflow: visible;
+}
+
+.stage-progress-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    overflow: hidden;
+    background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .04) 0 4px, transparent 4px 8px);
+}
+
+.stage-progress-fill {
+    height: 100%;
+    width: 1%;
+    transition: width .55s cubic-bezier(.22, 1, .36, 1);
+    background-color: #7d0f26;
+    background-image:
+        repeating-linear-gradient(-45deg, rgba(255, 76, 112, .85) 0px, rgba(255, 76, 112, .85) 3px, transparent 3px, transparent 7px),
+        repeating-linear-gradient(45deg, rgba(45, 4, 14, .78) 0px, rgba(45, 4, 14, .78) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-20deg, rgba(220, 32, 68, .7) 0px, rgba(220, 32, 68, .7) 2px, transparent 2px, transparent 9px);
+    animation: turbBoil .38s steps(1) infinite;
+}
+
+.stage-progress-pct {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+    z-index: 2;
+}
+
+.omori-topbar #slots {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-slot {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+    margin-left: 0;
+    border: 2px solid var(--line);
+    background: #0e0b18;
+    color: var(--pale);
+    box-shadow: 0 0 0 2px #000;
+    transition: transform .14s ease, border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+
+.icon-slot svg, .icon-btn svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    fill: currentColor;
+}
+
+.icon-slot .slot-badge {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 15px;
+    height: 15px;
+    background: #000;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 10px;
+    line-height: 13px;
+    text-align: center;
+}
+
+.icon-slot.now {
+    border-color: #fff;
+    color: #fff;
+    background: #3b1424;
+    transform: translateY(-1px);
+}
+
+.icon-slot.done {
+    border-color: var(--ok);
+    background: #14362c;
+    color: var(--ok);
+}
+
+.icon-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background: #0e0b18;
+    border: 2px solid var(--line);
+    box-shadow: 0 0 0 2px #000;
+    font-size: 15px;
+    color: #fff;
+}
+
+.icon-score svg {
+    width: 16px;
+    height: 16px;
+    fill: #ffd866;
+    display: block;
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+    background: rgba(14, 11, 24, .9);
+    border: 2px solid var(--line);
+    border-radius: 10px 8px 11px 9px;
+    color: #fff;
+}
+
+.icon-btn:hover:not(:disabled) {
+    animation: turbBoil .38s steps(1) infinite;
+}
+
+.icon-btn .icon-off {
+    display: none;
+}
+
+.icon-btn.is-muted {
+    border-color: var(--red);
+    background: #260d18;
+}
+
+.icon-btn.is-muted .icon-on {
+    display: none;
+}
+
+.icon-btn.is-muted .icon-off {
+    display: block;
+    color: #ff7088;
+}
+
+.stage-curtains {
+    position: absolute;
+    inset: 0;
+    z-index: 35;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.curtain-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 52%;
+    background: repeating-linear-gradient(90deg, #16040a 0px, #2e0a15 16px, #1b050c 30px, #0d0206 42px);
+    border-bottom: 6px solid #7a5c32;
+    box-shadow: inset 0 -18px 28px rgba(0, 0, 0, .75), 0 0 32px #000;
+    transition: transform 1.05s cubic-bezier(.65, 0, .2, 1);
+}
+
+.curtain-left {
+    left: 0;
+    transform-origin: top left;
+    border-right: 3px solid #090204;
+}
+
+.curtain-right {
+    right: 0;
+    transform-origin: top right;
+    border-left: 3px solid #090204;
+}
+
+.stage-curtains.is-open .curtain-left {
+    transform: translateX(-106%) skewX(4deg);
+}
+
+.stage-curtains.is-open .curtain-right {
+    transform: translateX(106%) skewX(-4deg);
+}
+
+.omori-arena {
+    grid-area: arena;
+    position: relative;
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr) 236px;
+    align-items: stretch;
+    gap: 14px;
+    min-height: 0;
+}
+
+.omori-mon-wrap {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    transform: translate(-50%, -50%);
+    height: min(70%, 380px);
+    max-width: 52%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 2;
+    animation: turbBoil .58s steps(1) infinite;
+}
+
+.omori-center-mon {
+    position: static !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    width: auto;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .92));
+    transition: opacity .45s ease, transform .55s cubic-bezier(.16, 1, .3, 1), filter .45s ease;
+}
+
+.omori-center-mon.is-peeking {
+    pointer-events: auto;
+}
+
+.omori-danger-tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 38%, rgba(150, 12, 34, 0) 35%, rgba(140, 8, 28, var(--danger, 0)) 100%);
+    transition: background .5s ease;
+}
+
+/* Progressive Background Arsiran Layer */
+.bg-arsiran-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .92;
+}
+
+.bg-hatch-group {
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+
+.bg-hatch-group.is-active {
+    opacity: 1;
+    animation: turbBoilHeavy .46s steps(1) infinite;
+}
+
+.bg-hatch-group path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.bg-hatch-group.is-active path {
+    animation: hatchDraw .55s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) forwards;
+}
+
+.bg-stroke-dark {
+    stroke: #07050c;
+    stroke-width: 7;
+}
+
+.bg-stroke-red {
+    stroke: #6e1024;
+    stroke-width: 4.5;
+    opacity: .72;
+}
+
+.bg-stroke-heavy {
+    stroke: #06040b;
+    stroke-width: 4.5;
+    opacity: .92;
+}
+
+.bg-stroke-mid {
+    stroke: #170d24;
+    stroke-width: 2.8;
+    opacity: .82;
+}
+
+.bg-stroke-red-dense {
+    stroke: #9e1532;
+    stroke-width: 2.6;
+    opacity: .78;
+}
+
+@keyframes stickySwayLeft {
+    0%, 100% { transform: rotate(-2.8deg) translateY(0); }
+    50% { transform: rotate(-1.1deg) translateY(-4px); }
+}
+
+@keyframes stickySwayRight {
+    0%, 100% { transform: rotate(2.8deg) translateY(0); }
+    50% { transform: rotate(1.1deg) translateY(-4px); }
+}
+
+.left-col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: start;
+    z-index: 3;
+}
+
+.omori-card {
+    background: #f5efe6;
+    color: #12101c;
+    border: 3px solid #12101c;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 5px #000;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 3;
+    align-self: start;
+    cursor: pointer;
+    transition: transform .14s ease;
+}
+
+.omori-card.sticky-note {
+    position: relative;
+    background: #ebe8f0;
+    color: #12101c;
+    border: 3px solid #000;
+    box-shadow: 0 0 0 2px #fff, 5px 12px 24px rgba(0, 0, 0, .82);
+    padding: 24px 8px 8px;
+    gap: 8px;
+    margin-top: 12px;
+    transform-origin: top center;
+}
+
+.omori-card.sticky-note::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #c2bdd0 0%, #8e889e 50%, #0d0815 51%);
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+    pointer-events: none;
+}
+
+.sticky-tape {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 58px;
+    height: 14px;
+    background: rgba(235, 228, 200, .62);
+    border: 1px solid rgba(20, 16, 30, .5);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .35);
+    pointer-events: none;
+    z-index: 6;
+}
+
+.naya-card.sticky-note {
+    background: #f0ede4;
+    animation: stickySwayLeft 4.4s ease-in-out infinite;
+}
+
+.monster-card.sticky-note {
+    background: #e7e3ee;
+    animation: stickySwayRight 4.9s ease-in-out infinite;
+}
+
+.monster-card.sticky-note::after {
+    background: linear-gradient(135deg, #b2a8c2 0%, #7c728e 50%, #0d0815 51%);
+}
+
+.omori-card.sticky-note:hover {
+    animation-play-state: paused;
+    transform: rotate(0deg) scale(1.04) translateY(-2px);
+}
+
+.omori-card-name {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #12101c;
+    padding-top: 1px;
+}
+
+.omori-card.sticky-note .emotion-tag {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 84%;
+    background: #000;
+    color: #fff;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 3px #000;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 1px 1px 0 #000;
+    z-index: 5;
+    transition: border-color .25s ease, color .25s ease;
+}
+
+.omori-card.sticky-note .emotion-tag.mood-bimbang { border-color: #fff; color: #fff; }
+.omori-card.sticky-note .emotion-tag.mood-lega { border-color: #9ce6cf; color: #c7f7e6; }
+.omori-card.sticky-note .emotion-tag.mood-curiga { border-color: #ffd166; color: #ffe6a3; }
+.omori-card.sticky-note .emotion-tag.mood-melawan { border-color: #82b8ff; color: #cce2ff; }
+.omori-card.sticky-note .emotion-tag.mood-terluka { border-color: #ff6b8b; color: #ffd4de; }
+.omori-card.sticky-note .emotion-tag.mood-monster { border-color: #d9c8eb; color: #fff; }
+
+.omori-card.sticky-note .card-portrait {
+    position: relative;
+    border: 3px solid #000;
+    background-color: #100c1c;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow .3s ease, filter .3s ease, background .3s ease;
+}
+
+.omori-card.sticky-note .card-portrait,
+.card-portrait.mood-bimbang,
+.card-portrait.mood-lega,
+.card-portrait.mood-curiga,
+.card-portrait.mood-melawan,
+.card-portrait.mood-terluka,
+.omori-card.monster-card .card-portrait {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .58) 26%, rgba(255, 255, 255, .14) 48%, rgba(255, 255, 255, 0) 68%),
+        radial-gradient(circle, rgba(255, 255, 255, .42) 1px, transparent 1.25px) 0 0 / 5px 5px,
+        radial-gradient(circle, rgba(0, 0, 0, .55) 1px, transparent 1.25px) 2.5px 2.5px / 5px 5px,
+        linear-gradient(180deg, #000000 0%, #1a1a1a 24%, #6a6a6a 56%, #d8d8d8 82%, #ffffff 100%);
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, .45);
+    filter: none;
+}
+
+@keyframes portraitArsiran {
+    0%, 100% { background-position: 0 0, 0 0; opacity: .30; }
+    33% { background-position: 2px -1px, -1px 2px; opacity: .36; }
+    66% { background-position: -1px 2px, 2px -1px; opacity: .33; }
+}
+
+.omori-card.sticky-note .card-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: multiply;
+    background-image:
+        repeating-linear-gradient(-45deg, rgba(16, 12, 24, .34) 0px, rgba(16, 12, 24, .34) 1px, transparent 1px, transparent 6px),
+        repeating-linear-gradient(45deg, rgba(16, 12, 24, .18) 0px, rgba(16, 12, 24, .18) 1px, transparent 1px, transparent 9px);
+    animation: portraitArsiran .54s steps(1) infinite;
+}
+
+#play.omori-stage #face {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    object-fit: contain;
+    object-position: bottom center;
+    position: relative;
+    z-index: 2;
+    animation: turbBoil .54s steps(1) infinite;
+}
+
+.card-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+.omori-card.monster-card .card-portrait img {
+    object-fit: contain;
+    padding: 6px;
+    background: transparent;
+    position: relative;
+    z-index: 2;
+    animation: turbBoil .54s steps(1) infinite;
+}
+
+@keyframes lanternReadyGlow {
+    0%, 100% { box-shadow: 0 0 14px rgba(246, 196, 83, .32), 0 8px 22px rgba(0, 0, 0, .88); }
+    50% { box-shadow: 0 0 24px rgba(255, 214, 102, .62), 0 8px 24px rgba(0, 0, 0, .92); }
+}
+
+.skill-lantern-btn {
+    width: 100%;
+    background: #0b0814;
+    color: #f6eed8;
+    border: 0;
+    --sketch-border: #6b647d;
+    border-radius: 12px 9px 13px 10px;
+    padding: 10px 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .82);
+    transition: transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.skill-lantern-btn:disabled {
+    opacity: .68;
+    cursor: not-allowed;
+    filter: saturate(.45);
+}
+
+.skill-lantern-btn.is-ready {
+    --sketch-border: #f6c453;
+    background: radial-gradient(circle at 18% 20%, #2e2209 0%, #0d0914 78%);
+    box-shadow: 0 0 18px rgba(246, 196, 83, .38), 0 8px 22px rgba(0, 0, 0, .88);
+    animation: lanternReadyGlow 1.8s ease-in-out infinite;
+    cursor: pointer;
+}
+
+.skill-lantern-btn.is-ready:hover {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.skill-lantern-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lantern-icon {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    color: #f6c453;
+    background: rgba(246, 196, 83, .12);
+    border: 1.5px solid rgba(246, 196, 83, .45);
+    border-radius: 7px;
+}
+
+.lantern-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: #fff6db;
+    line-height: 1.2;
+}
+
+.lantern-status {
+    font-size: 11px;
+    color: #c9c0d8;
+    margin-top: 1px;
+}
+
+.skill-lantern-btn.is-ready .lantern-status {
+    color: #ffd978;
+    font-weight: 700;
+}
+
+.lantern-charge-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    width: 100%;
+}
+
+.charge-pip {
+    height: 9px;
+    background: #1a1526;
+    border: 2px solid #000;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8);
+    border-radius: 3px;
+    transition: background .25s ease, box-shadow .25s ease;
+}
+
+.charge-pip.filled {
+    background: linear-gradient(90deg, #e09a2b 0%, #ffe07d 100%);
+    box-shadow: 0 0 8px rgba(255, 214, 102, .7);
+}
+
+.omori-stat-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 2px solid #9c98a8;
+    padding-top: 6px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.stat-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+}
+
+.stat-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.stat-icon.hp { color: #e6392e; }
+.stat-icon.ink { color: #45b6be; }
+
+.stat-track {
+    flex: 1;
+    height: 22px;
+    background: #14111c;
+    border: 2px solid #000;
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.stat-fill.hp {
+    background: linear-gradient(180deg, #ff594d 0%, #d92d20 100%);
+}
+
+.stat-fill.ink {
+    background: linear-gradient(180deg, #62d4dc 0%, #3aa3ad 100%);
+}
+
+.stat-val {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+.card-meter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: #12101c;
+    padding-top: 2px;
+}
+
+.card-meter-row .meter {
+    margin-left: 4px;
+}
+
+.card-meter-row .meter i {
+    width: 7px;
+    height: 11px;
+}
+
+.omori-center-col {
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 4px;
+    gap: 10px;
+    min-height: 0;
+}
+
+/* Animated Little Notebook */
+@keyframes outlineJitter {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(.7px, -.6px); }
+    50% { transform: translate(-.7px, .6px); }
+    75% { transform: translate(.5px, .7px); }
+}
+
+.sketch-frame {
+    position: relative;
+    border-radius: 14px 10px 16px 9px / 9px 14px 10px 15px;
+}
+
+.sketch-frame::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border: 3px solid var(--sketch-border, #e8e2f5);
+    border-radius: inherit;
+    box-shadow: 0 0 0 2px #000;
+    pointer-events: none;
+    z-index: 6;
+    animation: turbBoilHeavy .36s steps(1) infinite, outlineJitter .48s steps(2) infinite;
+}
+
+.omori-book {
+    position: relative;
+    width: min(540px, 100%);
+    margin: 0 auto;
+    padding: 8px 10px 10px 18px;
+    background: #231932;
+    border: 2px solid #0b0812;
+    border-radius: 10px 14px 12px 8px;
+    --sketch-border: #8b7db0;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, .92);
+    transform-origin: center bottom;
+}
+
+.omori-book.page-flip {
+    animation: bookPageFlip .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+.book-ribbon {
+    position: absolute;
+    top: -6px;
+    right: 24px;
+    width: 16px;
+    height: 34px;
+    background: #c0405a;
+    border: 2px solid #000;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    transform-origin: top center;
+    animation: bookmarkSway 3.4s ease-in-out infinite;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.book-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 16px;
+    background: linear-gradient(90deg, #130d1d 0%, #2f2344 70%, #0e0916 100%);
+    border-right: 2px solid #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 12px 0;
+    pointer-events: none;
+}
+
+.book-ring {
+    width: 12px;
+    height: 5px;
+    background: #cfc9de;
+    border: 1px solid #000;
+    margin-left: 6px;
+}
+
+.book-pages {
+    position: relative;
+    background-color: #f4ede0;
+    background-image:
+        linear-gradient(90deg, transparent 24px, rgba(192, 64, 90, .32) 24px, rgba(192, 64, 90, .32) 25px, transparent 25px),
+        repeating-linear-gradient(to bottom, transparent 0 33px, rgba(114, 102, 145, .22) 33px 34px);
+    color: #161224;
+    border: 2px solid #161224;
+    box-shadow: 4px 4px 0 #cfc4b0, 6px 6px 0 #120d1c;
+    padding: 12px 16px 14px 34px;
+    max-height: 250px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.book-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #544a6e;
+    border-bottom: 2px dashed #a89fba;
+    padding-bottom: 4px;
+}
+
+.book-sentence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 5px;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.book-pages .fb {
+    color: var(--ink);
+}
+
+/* Per-Word Ink Hatching (Arsiran) Buttons */
+.word-ink {
+    position: relative;
+    display: inline-block;
+    background: rgba(255, 255, 255, .45);
+    border: 1px dashed transparent;
+    box-shadow: none;
+    color: #161224;
+    padding: 1px 5px;
+    margin: 0;
+    font: inherit;
+    line-height: 1.45;
+    overflow: hidden;
+    cursor: pointer;
+    vertical-align: baseline;
+    transition: background-color .14s ease, border-color .14s ease, transform .1s ease;
+}
+
+.stage-entering .word-ink {
+    animation: wordAppear .28s ease-out var(--wd, 0s) backwards;
+}
+
+.word-ink:hover:not(:disabled) {
+    background: rgba(192, 64, 90, .14);
+    border-color: #4a4468;
+    color: #000;
+    transform: translateY(-1px);
+}
+
+.word-ink:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.word-ink .sent-label {
+    position: relative;
+    z-index: 1;
+    transition: opacity .22s ease .1s;
+}
+
+@keyframes lanternWordPulse {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(246, 196, 83, .52), inset 0 0 5px rgba(255, 232, 148, .42);
+    }
+    50% {
+        box-shadow: 0 0 14px rgba(255, 214, 92, .85), inset 0 0 8px rgba(255, 240, 178, .72);
+    }
+}
+
+.word-ink.lantern-hint {
+    background: rgba(255, 214, 92, .34);
+    border: 1.5px solid #e09a2b;
+    box-shadow: 0 0 10px rgba(246, 196, 83, .65), inset 0 0 6px rgba(255, 232, 148, .55);
+    color: #161006;
+    animation: lanternWordPulse 1.2s ease-in-out infinite;
+}
+
+.word-ink.cut {
+    background: rgba(158, 28, 54, .12);
+    border-color: #8a1830;
+}
+
+.word-ink.cut .sent-label {
+    opacity: .32;
+}
+
+.word-ink .arsiran-svg {
+    position: absolute;
+    inset: -3px -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 6px);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+}
+
+.word-ink.cut .arsiran-svg {
+    opacity: 1;
+    animation: turbBoilHeavy .42s steps(1) infinite;
+}
+
+.word-ink.uncutting .arsiran-svg {
+    opacity: 1;
+}
+
+.word-ink.cut .hatch-1 {
+    animation: hatchDraw .26s cubic-bezier(.25, .9, .3, 1) forwards;
+}
+
+.word-ink.cut .hatch-2 {
+    animation: hatchDraw .26s cubic-bezier(.25, .9, .3, 1) .10s forwards;
+}
+
+.word-ink.cut .hatch-3 {
+    animation: hatchDraw .24s ease-out .19s forwards;
+}
+
+.word-ink.uncutting .hatch-1,
+.word-ink.uncutting .hatch-2,
+.word-ink.uncutting .hatch-3 {
+    animation: hatchErase .2s ease-in forwards;
+}
+
+.arsiran-svg path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.arsiran-svg .hatch-1 {
+    stroke: #110d18;
+    stroke-width: 5.5;
+}
+
+.arsiran-svg .hatch-2 {
+    stroke: #9e1c36;
+    stroke-width: 4.5;
+}
+
+.arsiran-svg .hatch-3 {
+    stroke: #191326;
+    stroke-width: 3.5;
+}
+
+/* Dark Turbulent & Jitter Icon Action Buttons */
+@keyframes actionJitter {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(.9px, -.8px) rotate(.6deg); }
+    50% { transform: translate(-.8px, .7px) rotate(-.6deg); }
+    75% { transform: translate(.6px, .8px) rotate(.4deg); }
+}
+
+.omori-actions {
+    grid-area: actions;
+    width: auto;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    z-index: 4;
+}
+
+.omori-icon-action {
+    position: relative;
+    width: 68px;
+    height: 54px;
+    padding: 0;
+    background: #09070f;
+    border: 3px solid #d6d2e0;
+    border-radius: 12px 9px 13px 10px;
+    box-shadow: 0 0 0 3px #000, 0 6px 18px rgba(0, 0, 0, .85);
+    color: #fff;
+    display: inline-grid;
+    place-items: center;
+    animation: turbBoilHeavy .36s steps(1) infinite, actionJitter .48s steps(2) infinite;
+}
+
+.omori-icon-action svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+    fill: currentColor;
+}
+
+.omori-icon-action.action-sword {
+    background: #140810;
+    border-color: #e85574;
+    color: #ffd4de;
+}
+
+.omori-icon-action.action-sword:hover:not(:disabled) {
+    background: #280d1e;
+    border-color: #fff;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+.omori-icon-action.action-sword.is-next {
+    background: #0c1b16;
+    border-color: #8fbfae;
+    color: #c7f7e6;
+}
+
+.omori-icon-action.action-sword.is-next:hover {
+    background: #153127;
+    border-color: #fff;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+.omori-icon-action.action-recycle {
+    background: #090b18;
+    border-color: #7c8cd6;
+    color: #d0d8ff;
+}
+
+.omori-icon-action.action-recycle:hover:not(:disabled) {
+    background: #141936;
+    border-color: #fff;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+/* Guide Tutorial Pop-up & Result Reviews */
+.guide-card {
+    background: radial-gradient(circle at 50% 0%, #1c0f26 0%, #090611 72%);
+    color: #fff;
+    border: 0;
+    --sketch-border: #e85574;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .94);
+    width: min(520px, 100%);
+    padding: 24px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    animation: cardIn .24s cubic-bezier(.16, 1, .3, 1);
+}
+
+.guide-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: #36101e;
+    border: 2px solid #e85574;
+    border-radius: 999px;
+    color: #ffd4de;
+}
+
+.guide-steps {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.guide-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(17, 13, 28, .88);
+    border: 2px solid var(--line);
+    border-radius: 10px 7px 11px 8px;
+    padding: 9px 12px;
+    font-size: 15px;
+}
+
+.guide-step-num {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    display: inline-grid;
+    place-items: center;
+    background: #4a1626;
+    border: 2px solid var(--red);
+    border-radius: 7px 5px 8px 6px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.guide-chat-wrap {
+    width: min(760px, 100%);
+    position: relative;
+    animation: cardIn .22s cubic-bezier(.16, 1, .3, 1);
+}
+
+.guide-chat-wrap .omori-chatbox {
+    min-height: 136px;
+    padding: 18px 46px 28px 20px;
+}
+
+.guide-actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 12px;
+}
+
+.guide-step-meta {
+    font-size: 13px;
+    color: #d5cee6;
+    letter-spacing: .04em;
+}
+
+.guide-skip-btn {
+    background: #0d0a16;
+    color: #e2dcf0;
+    border: 2px solid #7d7594;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.guide-skip-btn:hover {
+    background: #231b38;
+    border-color: #fff;
+    color: #fff;
+}
+
+.result-review-wrap {
+    width: 100%;
+    max-height: 240px;
+    overflow: auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: #07050d;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+}
+
+.result-review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+/* OMORI Chatbox (Image 2 style with organic turbulent outline) */
+.omori-chat-wrap {
+    grid-area: chat;
+    width: min(860px, 100%);
+    margin: 0 auto;
+    position: relative;
+    z-index: 4;
+}
+
+.omori-nameplate {
+    display: inline-block;
+    background: #090611;
+    color: #fff;
+    border: 0;
+    border-radius: 10px 8px 10px 6px;
+    --sketch-border: #e85574;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .85);
+    padding: 4px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.omori-chatbox {
+    position: relative;
+    background: rgba(5, 4, 10, .95);
+    color: #fff;
+    border: 0;
+    --sketch-border: #f0ecf8;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .9);
+    padding: 13px 52px 15px 18px;
+    min-height: 82px;
+    cursor: pointer;
+}
+
+#stageIntro .card,
+#over .card {
+    border-radius: 14px 10px 16px 9px / 9px 14px 10px 15px;
+}
+
+/* Blackout Transition Overlay */
+.blackout-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .85s ease-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blackout-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.omori-say {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #fff;
+    animation: turbBoil .42s steps(1) infinite;
+}
+
+.omori-say[data-mood="afraid"],
+.omori-say[data-mood="tense"] {
+    animation: turbBoilHeavy .32s steps(1) infinite;
+}
+
+.omori-word {
+    display: inline-block;
+    white-space: nowrap;
+    margin-right: 0.34em;
+}
+
+.omori-char {
+    display: inline-block;
+    opacity: 0;
+}
+
+.omori-char.is-shown {
+    opacity: 1;
+    animation: charPop .12s ease-out, charJitter .34s steps(2) var(--jd, 0s) infinite;
+}
+
+.omori-cursor-hand {
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    width: 28px;
+    height: 22px;
+    animation: handBob .7s steps(2) infinite;
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    #play.omori-stage {
+        position: relative;
+        min-height: 100vh;
+        grid-template-rows: auto auto auto auto;
+        padding: 10px 12px;
+    }
+    .omori-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    .stage-progress-wrap {
+        order: 2;
+        width: 100%;
+    }
+    .omori-topbar .row {
+        order: 1;
+        margin-left: auto;
+    }
+    .omori-arena {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto;
+        gap: 10px;
+    }
+    .omori-mon-wrap {
+        top: 110px;
+        height: 210px;
+        opacity: .42;
+    }
+    .left-col-stack {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .monster-card {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .omori-card.sticky-note {
+        padding: 20px 6px 6px;
+    }
+    .omori-center-col {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation: none !important;

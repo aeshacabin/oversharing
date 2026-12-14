@@ -1,7 +1,7 @@
 @php
     $stageNum = $currentStage ?? 1;
     $monsters = [
-        1 => ['key' => '1_lidah_tinta', 'name' => 'Lidah Tinta', 'bg' => 'tinta', 'tagline' => 'Ia ingin kamu menumpahkan semuanya.'],
+        1 => ['key' => '1_lidah_tinta_omori', 'name' => 'Lidah Tinta', 'bg' => 'tinta', 'tagline' => 'Ia ingin kamu menumpahkan semuanya.'],
         2 => ['key' => '2_si_dua_mulut', 'name' => 'Si Dua Mulut', 'bg' => 'topeng', 'tagline' => 'Wajah ramahnya menyembunyikan kata yang berbahaya.'],
         3 => ['key' => '3_mata_pengintai', 'name' => 'Mata Pengintai', 'bg' => 'mata', 'tagline' => 'Ia membaca foto, lokasi, dan jammu.'],
         4 => ['key' => '4_gema', 'name' => 'Gema', 'bg' => 'gema', 'tagline' => 'Sekali terdengar, tidak bisa ditarik lagi.'],
@@ -19,6 +19,34 @@
     @yield('styles')
 </head>
 <body>
+<svg class="svg-filters" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+        <filter id="omori-turb-0">
+            <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="1" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="omori-turb-1">
+            <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="2" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="omori-turb-2">
+            <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="3" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="omori-turb-heavy-0">
+            <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="2" seed="4" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="omori-turb-heavy-1">
+            <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="2" seed="5" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="omori-turb-heavy-2">
+            <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="2" seed="6" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
 <div id="game">
     <img id="bg" src="{{ asset('assets/latar/' . ($isResultPage ? 'fajar' : $mon['bg']) . '.png') }}" alt="">
     <canvas id="fx" width="240" height="135"></canvas>
@@ -43,47 +71,53 @@
         </div>
 
         <!-- Main Play Grid -->
-        <div id="play" hidden>
-            <div id="hud" class="box">
-                <div class="hud-group">
-                    <span>
-                        Stage
-                        <span id="slots">
-                            @for ($i = 1; $i <= 4; $i++)
-                                <a href="{{ route('stage.show', $i) }}"
-                                   class="slot {{ $i === $stageNum ? 'now' : '' }}"
-                                   data-stage="{{ $i }}"
-                                   title="Stage {{ $i }}">{{ $i }}</a>
-                            @endfor
+        @hasSection('custom_stage')
+            <div id="play" class="omori-stage" hidden>
+                @yield('custom_stage')
+            </div>
+        @else
+            <div id="play" hidden>
+                <div id="hud" class="box">
+                    <div class="hud-group">
+                        <span>
+                            Stage
+                            <span id="slots">
+                                @for ($i = 1; $i <= 4; $i++)
+                                    <a href="{{ route('stage.show', $i) }}"
+                                       class="slot {{ $i === $stageNum ? 'now' : '' }}"
+                                       data-stage="{{ $i }}"
+                                       title="Stage {{ $i }}">{{ $i }}</a>
+                                @endfor
+                            </span>
                         </span>
-                    </span>
-                    <span>Luka lama <span class="meter" id="luka"></span></span>
-                    <span>Skor <strong id="hudTotalScore">0</strong></span>
+                        <span>Luka lama <span class="meter" id="luka"></span></span>
+                        <span>Skor <strong id="hudTotalScore">0</strong></span>
+                    </div>
+                    <div class="row">
+                        <button type="button" id="sfxBtn" style="padding:6px 10px;font-size:14px">Suara: ON</button>
+                        <button type="button" id="pauseBtn">Jeda</button>
+                    </div>
                 </div>
-                <div class="row">
-                    <button type="button" id="sfxBtn" style="padding:6px 10px;font-size:14px">Suara: ON</button>
-                    <button type="button" id="pauseBtn">Jeda</button>
+
+                <div id="world">
+                    <div id="mname" class="box">{{ $mon['name'] }}</div>
+                    <img id="mon" src="{{ asset('assets/monster/' . $mon['key'] . '.png') }}" alt="Monster {{ $mon['name'] }}" title="Klik untuk melihat bisikan monster">
+                    <img id="ch" src="{{ asset('assets/tubuh/berdiri.png') }}" alt="Naya" title="Klik untuk menyemangati Naya">
+                </div>
+
+                <div id="dialog" class="box" aria-live="polite" title="Klik untuk menampilkan teks penuh">
+                    <img id="face" src="{{ asset('assets/potret/05_datar.png') }}" alt="Naya">
+                    <div>
+                        <b>Naya</b>
+                        <p id="say">...</p>
+                    </div>
+                </div>
+
+                <div id="task" class="box">
+                    @yield('content')
                 </div>
             </div>
-
-            <div id="world">
-                <div id="mname" class="box">{{ $mon['name'] }}</div>
-                <img id="mon" src="{{ asset('assets/monster/' . $mon['key'] . '.png') }}" alt="Monster {{ $mon['name'] }}" title="Klik untuk melihat bisikan monster">
-                <img id="ch" src="{{ asset('assets/tubuh/berdiri.png') }}" alt="Naya" title="Klik untuk menyemangati Naya">
-            </div>
-
-            <div id="dialog" class="box" aria-live="polite" title="Klik untuk menampilkan teks penuh">
-                <img id="face" src="{{ asset('assets/potret/05_datar.png') }}" alt="Naya">
-                <div>
-                    <b>Naya</b>
-                    <p id="say">...</p>
-                </div>
-            </div>
-
-            <div id="task" class="box">
-                @yield('content')
-            </div>
-        </div>
+        @endif
 
         <!-- Pause Overlay -->
         <div class="screen" id="over" hidden>
@@ -151,6 +185,10 @@
             },
 
             setFace(portraitKey, sayText) {
+                if (typeof window.onCustomFace === 'function') {
+                    window.onCustomFace(portraitKey, sayText);
+                    return;
+                }
                 const faceEl = document.getElementById('face');
                 const chEl = document.getElementById('ch');
                 const sayEl = document.getElementById('say');
@@ -280,7 +318,17 @@
 
         if (sfxBtn) {
             const syncSfxLabel = () => {
-                sfxBtn.textContent = window.Sfx.isMuted() ? 'Suara: OFF' : 'Suara: ON';
+                const muted = window.Sfx.isMuted();
+                if (sfxBtn.dataset.iconOnly === '1') {
+                    sfxBtn.classList.toggle('is-muted', muted);
+                    sfxBtn.setAttribute('aria-label', muted ? 'Nyalakan suara' : 'Matikan suara');
+                    sfxBtn.setAttribute('title', muted ? 'Suara: OFF (klik untuk nyalakan)' : 'Suara: ON (klik untuk matikan)');
+                } else {
+                    sfxBtn.textContent = muted ? 'Suara: OFF' : 'Suara: ON';
+                }
+                if (typeof window.onSfxStateChange === 'function') {
+                    window.onSfxStateChange(muted);
+                }
             };
             syncSfxLabel();
             sfxBtn.onclick = () => {
@@ -295,6 +343,12 @@
                 window.spawnFxBurst('#aeb4cc', 20, 0.5, 0.5);
                 introEl.hidden = true;
                 playEl.hidden = false;
+                playEl.classList.remove('stage-entering');
+                void playEl.offsetWidth;
+                playEl.classList.add('stage-entering');
+                if (typeof window.onStageEnter === 'function') {
+                    window.onStageEnter();
+                }
             };
         }
 
@@ -324,6 +378,9 @@
                 window.Sfx.play('click');
                 window.StageUI.hush();
                 overEl.hidden = false;
+                if (typeof window.onPauseStateChange === 'function') {
+                    window.onPauseStateChange(true);
+                }
                 if (resumeBtn) resumeBtn.focus();
             };
         }
@@ -332,6 +389,9 @@
             resumeBtn.onclick = () => {
                 window.Sfx.play('click');
                 overEl.hidden = true;
+                if (typeof window.onPauseStateChange === 'function') {
+                    window.onPauseStateChange(false);
+                }
             };
         }
 
@@ -342,6 +402,9 @@
                 if (typeof window.onStageReset === 'function') {
                     window.onStageReset();
                     if (overEl) overEl.hidden = true;
+                    if (typeof window.onPauseStateChange === 'function') {
+                        window.onPauseStateChange(false);
+                    }
                 } else {
                     window.location.reload();
                 }

@@ -30,6 +30,8 @@
             </div>
         </div>
 
+        <div id="stageReviewsBox" class="result-review-wrap" hidden></div>
+
         <div class="row">
             <a class="btn main" href="{{ route('stage.show', 1) }}" onclick="window.MiniGame.resetProgress()">Main lagi dari Stage 1</a>
             <a class="btn" href="{{ route('welcome') }}">Kembali ke menu</a>
@@ -64,6 +66,55 @@
 
         window.Sfx.play(win ? 'win' : 'lose');
         window.spawnFxBurst(win ? '#ffd8a0' : '#ff8098', 30, 0.5, 0.38);
+
+        const reviews = window.MiniGame.getStageReviews();
+        const reviewBox = document.getElementById('stageReviewsBox');
+        const entries = Object.keys(reviews).sort((a, b) => Number(a) - Number(b));
+        if (reviewBox && entries.length > 0) {
+            reviewBox.innerHTML = '';
+            entries.forEach((key) => {
+                const rev = reviews[key];
+                if (!rev || !Array.isArray(rev.items)) return;
+
+                const section = document.createElement('div');
+                const head = document.createElement('div');
+                head.className = 'result-review-head';
+
+                const titleEl = document.createElement('strong');
+                titleEl.textContent = rev.stageTitle || `Stage ${key}`;
+                const scoreEl = document.createElement('span');
+                scoreEl.className = rev.score >= 75 ? 'ok' : 'bad';
+                scoreEl.textContent = `Skor: ${rev.score}/100`;
+                head.append(titleEl, scoreEl);
+                section.appendChild(head);
+
+                if (rev.summary) {
+                    const sumEl = document.createElement('p');
+                    sumEl.className = 'muted';
+                    sumEl.style.fontSize = '13px';
+                    sumEl.style.marginBottom = '6px';
+                    sumEl.textContent = rev.summary;
+                    section.appendChild(sumEl);
+                }
+
+                rev.items.forEach((item) => {
+                    const row = document.createElement('div');
+                    row.className = 'fb-item';
+                    const st = document.createElement('strong');
+                    st.className = item.ok ? 'ok' : 'bad';
+                    st.textContent = item.title;
+                    const dt = document.createElement('div');
+                    dt.textContent = item.detail;
+                    row.append(st, dt);
+                    section.appendChild(row);
+                });
+
+                reviewBox.appendChild(section);
+            });
+            if (reviewBox.children.length > 0) {
+                reviewBox.hidden = false;
+            }
+        }
     });
 </script>
 @endsection

@@ -22,7 +22,8 @@ window.GAME_ASSETS = {
         "tudung": "/assets/tubuh/tudung.png"
     },
     mon: {
-        "1_lidah_tinta": "/assets/monster/1_lidah_tinta.png",
+        "1_lidah_tinta": "/assets/monster/1_lidah_tinta_omori.png",
+        "1_lidah_tinta_omori": "/assets/monster/1_lidah_tinta_omori.png",
         "2_si_dua_mulut": "/assets/monster/2_si_dua_mulut.png",
         "3_mata_pengintai": "/assets/monster/3_mata_pengintai.png",
         "4_gema": "/assets/monster/4_gema.png"
@@ -81,6 +82,8 @@ window.Sfx = (function () {
     const MUTE_KEY = 'minipbl_sfx_muted_v1';
     let ctx = null;
     let lastTypeTime = 0;
+    let lastTalkTime = 0;
+    let lastMonsterTalkTime = 0;
 
     function getCtx() {
         if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
@@ -124,6 +127,55 @@ window.Sfx = (function () {
         osc.stop(now + dur + 0.01);
     }
 
+    function glideTone(startFreq, endFreq, dur, type, gainVal, delay) {
+        if (isMuted()) return;
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime + (delay || 0);
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+        gain.gain.setValueAtTime(gainVal || 0.02, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+    }
+
+    function noiseBurst(dur, filterFreq, gainVal, delay, q) {
+        if (isMuted()) return;
+        const c = getCtx();
+        if (!c) return;
+        const start = c.currentTime + (delay || 0);
+        const length = Math.max(1, Math.floor(c.sampleRate * dur));
+        const buffer = c.createBuffer(1, length, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+            data[i] = Math.random() * 2 - 1;
+        }
+
+        const src = c.createBufferSource();
+        src.buffer = buffer;
+
+        const filter = c.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(filterFreq || 1600, start);
+        filter.Q.setValueAtTime(q || 1.8, start);
+
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(gainVal || 0.04, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(c.destination);
+        src.start(start);
+        src.stop(start + dur + 0.01);
+    }
+
     return {
         isMuted,
         toggle() {
@@ -142,6 +194,42 @@ window.Sfx = (function () {
                     if (now - lastTypeTime < 55) return;
                     lastTypeTime = now;
                     tone(420 + Math.random() * 90, 0.025, 'triangle', 0.015, 0);
+                } else if (name === 'talk') {
+                    const now = performance.now();
+                    if (now - lastTalkTime < 36) return;
+                    lastTalkTime = now;
+                    tone(510 + Math.random() * 75, 0.032, 'triangle', 0.024, 0);
+                } else if (name === 'talkMonster') {
+                    const now = performance.now();
+                    if (now - lastMonsterTalkTime < 48) return;
+                    lastMonsterTalkTime = now;
+                    tone(175 + Math.random() * 45, 0.045, 'sawtooth', 0.024, 0);
+                } else if (name === 'scribble') {
+                    noiseBurst(0.075, 1900, 0.055, 0, 2.2);
+                    noiseBurst(0.075, 2400, 0.055, 0.085, 2.2);
+                    noiseBurst(0.075, 1650, 0.055, 0.17, 2.2);
+                } else if (name === 'erase') {
+                    noiseBurst(0.11, 950, 0.035, 0, 1.4);
+                } else if (name === 'curtain') {
+                    noiseBurst(0.36, 480, 0.04, 0, 0.9);
+                    noiseBurst(0.28, 320, 0.03, 0.14, 1.1);
+                } else if (name === 'ambientWhisper') {
+                    noiseBurst(0.55, 920, 0.022, 0, 3.2);
+                    noiseBurst(0.48, 640, 0.018, 0.22, 2.8);
+                    glideTone(340, 210, 0.65, 'sine', 0.014, 0.05);
+                } else if (name === 'ambientCreak') {
+                    glideTone(165, 92, 0.34, 'sawtooth', 0.014, 0);
+                    glideTone(124, 78, 0.26, 'triangle', 0.018, 0.14);
+                    noiseBurst(0.08, 420, 0.016, 0.04, 2.5);
+                } else if (name === 'ambientDrip') {
+                    glideTone(760, 1240, 0.08, 'sine', 0.026, 0);
+                    glideTone(720, 1120, 0.07, 'sine', 0.012, 0.24);
+                    glideTone(680, 1020, 0.06, 'sine', 0.006, 0.46);
+                } else if (name === 'lantern') {
+                    tone(523, 0.12, 'triangle', 0.045, 0);
+                    tone(659, 0.14, 'triangle', 0.045, 0.07);
+                    tone(784, 0.16, 'triangle', 0.045, 0.14);
+                    tone(1046, 0.28, 'sine', 0.04, 0.21);
                 } else if (name === 'good') {
                     tone(523.25, 0.08, 'square', 0.035, 0);
                     tone(659.25, 0.12, 'square', 0.035, 0.07);
@@ -162,9 +250,109 @@ window.Sfx = (function () {
     };
 })();
 
+window.OmoriChat = (function () {
+    let activeTimer = null;
+    let activeChars = [];
+    let activeCursorEl = null;
+
+    function clearTimer() {
+        if (activeTimer) {
+            clearTimeout(activeTimer);
+            activeTimer = null;
+        }
+    }
+
+    function getAmplitude(mood) {
+        if (mood === 'afraid') return { px: 1.6, deg: 2.2 };
+        if (mood === 'tense') return { px: 1.2, deg: 1.5 };
+        return { px: 0.75, deg: 0.9 };
+    }
+
+    return {
+        isTyping() {
+            return activeTimer !== null;
+        },
+
+        complete() {
+            clearTimer();
+            activeChars.forEach((span) => span.classList.add('is-shown'));
+            if (activeCursorEl) activeCursorEl.hidden = false;
+        },
+
+        speak(el, speakerEl, cursorEl, speaker, text, opts = {}) {
+            clearTimer();
+            if (!el) return;
+
+            const voice = opts.voice || 'talk';
+            const mood = opts.mood || 'normal';
+            const speed = opts.speed || 24;
+            const amp = getAmplitude(mood);
+
+            if (speakerEl) speakerEl.textContent = speaker || 'NAYA';
+            el.dataset.mood = mood;
+            activeCursorEl = cursorEl || null;
+            if (activeCursorEl) activeCursorEl.hidden = true;
+
+            el.innerHTML = '';
+            activeChars = [];
+
+            const tokens = String(text || '').trim().split(/\s+/).filter(Boolean);
+            tokens.forEach((word) => {
+                const wordEl = document.createElement('span');
+                wordEl.className = 'omori-word';
+                for (const ch of word) {
+                    const chEl = document.createElement('span');
+                    chEl.className = 'omori-char';
+                    chEl.textContent = ch;
+                    const jx = ((Math.random() * 2 - 1) * amp.px).toFixed(2);
+                    const jy = ((Math.random() * 2 - 1) * amp.px).toFixed(2);
+                    const jr = ((Math.random() * 2 - 1) * amp.deg).toFixed(2);
+                    const jd = (-(0.05 + Math.random() * 0.4)).toFixed(2);
+                    chEl.style.setProperty('--jx', `${jx}px`);
+                    chEl.style.setProperty('--jy', `${jy}px`);
+                    chEl.style.setProperty('--jr', `${jr}deg`);
+                    chEl.style.setProperty('--jd', `${jd}s`);
+                    wordEl.appendChild(chEl);
+                    activeChars.push(chEl);
+                }
+                el.appendChild(wordEl);
+            });
+
+            if (window.matchMedia('(prefers-reduced-motion:reduce)').matches || activeChars.length === 0) {
+                activeChars.forEach((span) => span.classList.add('is-shown'));
+                if (activeCursorEl) activeCursorEl.hidden = false;
+                return;
+            }
+
+            let index = 0;
+            function revealNext() {
+                if (index >= activeChars.length) {
+                    activeTimer = null;
+                    if (activeCursorEl) activeCursorEl.hidden = false;
+                    return;
+                }
+                const chEl = activeChars[index++];
+                chEl.classList.add('is-shown');
+                const ch = chEl.textContent;
+                if (ch && ch.trim()) {
+                    window.Sfx.play(voice);
+                }
+                let delay = speed;
+                if (ch === '.' || ch === '!' || ch === '?') delay += 110;
+                else if (ch === ',') delay += 55;
+
+                activeTimer = setTimeout(revealNext, delay);
+            }
+
+            revealNext();
+        }
+    };
+})();
+
 window.MiniGame = {
     STORAGE_KEY: 'minipbl_game_scores_v1',
     DONE_KEY: 'minipbl_game_done_v1',
+    REVIEW_KEY: 'minipbl_game_reviews_v1',
     _lastTotal: null,
 
     getScores() {
@@ -185,6 +373,21 @@ window.MiniGame = {
         }
     },
 
+    getStageReviews() {
+        try {
+            const raw = localStorage.getItem(this.REVIEW_KEY);
+            return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+            return {};
+        }
+    },
+
+    saveStageReview(stage, reviewObj) {
+        const reviews = this.getStageReviews();
+        reviews[stage] = reviewObj;
+        localStorage.setItem(this.REVIEW_KEY, JSON.stringify(reviews));
+    },
+
     saveStageScore(stage, score) {
         const scores = this.getScores();
         const done = this.getDoneMap();
@@ -203,6 +406,7 @@ window.MiniGame = {
     resetProgress() {
         localStorage.removeItem(this.STORAGE_KEY);
         localStorage.removeItem(this.DONE_KEY);
+        localStorage.removeItem(this.REVIEW_KEY);
         this._lastTotal = 0;
         this.renderHud(window.CURRENT_STAGE);
     },
