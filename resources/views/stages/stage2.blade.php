@@ -1,33 +1,13 @@
 @extends('layouts.game')
 
-@section('title', 'Stage 2: Waspada Bisikan Pop-Up — Pikir Sebelum Posting')
+@section('title', 'Stage 2: Pilih Kata Yang Aman — Pikir Sebelum Posting')
 
 @section('styles')
 <style>
     .stage2-caption-wrap {
-        font-size: clamp(15px, 1.42vw, 19px);
-        line-height: 1.85;
+        font-size: clamp(14.5px, 1.35vw, 18px);
+        line-height: 1.9;
         color: #16161d;
-    }
-
-    .stage2-difficulty-pill {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 2px 8px;
-        border: 2px solid #16161d;
-        background: #ece7dc;
-        color: #16161d;
-        margin-left: 8px;
-        vertical-align: middle;
-    }
-
-    .stage2-difficulty-pill.is-hard {
-        background: #f5d0d6;
-        color: #5b1121;
-        border-color: #7c162b;
     }
 
     .stage2-blank {
@@ -36,7 +16,7 @@
         gap: 6px;
         font: inherit;
         font-weight: 700;
-        padding: 2px 10px;
+        padding: 2px 9px;
         margin: 2px 3px;
         border: 2px dashed #4a4563;
         border-radius: 6px;
@@ -55,77 +35,67 @@
         box-shadow: 0 2px 0 rgba(22, 22, 29, 0.2);
     }
 
-    .stage2-blank.is-filled {
-        border-style: solid;
+    .stage2-blank.is-active-slot {
         border-color: #16161d;
-        background: rgba(255, 255, 255, 0.85);
-        color: #16161d;
+        background: rgba(255, 229, 153, 0.35);
+        box-shadow: 0 0 0 2px rgba(22, 22, 29, 0.22);
     }
 
-    .stage2-blank.is-safe-reveal {
+    .stage2-blank.is-filled-safe {
+        border-style: solid;
         border-color: #227a56;
         background: rgba(143, 191, 174, 0.34);
         color: #124933;
     }
 
-    .stage2-blank.is-danger-reveal {
+    .stage2-blank.is-filled-danger {
+        border-style: solid;
         border-color: #b52b45;
         background: rgba(255, 112, 136, 0.28);
         color: #7c162b;
-        text-decoration: line-through;
+    }
+
+    .stage2-blank.is-hint-ready {
+        box-shadow: 0 0 0 3px rgba(217, 154, 43, 0.52);
+        border-color: #c27b0e;
+        animation: hintPulseGlow 1.5s ease-in-out infinite;
+    }
+
+    @keyframes hintPulseGlow {
+        0%, 100% { box-shadow: 0 0 0 2px rgba(217, 154, 43, 0.45); }
+        50%      { box-shadow: 0 0 0 5px rgba(217, 154, 43, 0.72); }
+    }
+
+    .stage2-blank.slot-stamped {
+        animation: slotStampPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slotStampPop {
+        0%   { transform: scale(0.92); }
+        55%  { transform: scale(1.05); }
+        100% { transform: scale(1); }
     }
 
     .stage2-blank:disabled {
         cursor: default;
-        opacity: 0.92;
+        opacity: 0.94;
     }
 
     .stage2-slot-tag {
         display: inline-block;
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        padding: 1px 6px;
+        padding: 1px 5px;
         border: 1.5px solid currentColor;
         border-radius: 4px;
         opacity: 0.85;
     }
 
-    .stage2-popup-bar {
-        margin-top: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-
-    .stage2-popup-trigger {
-        font-size: 13px;
-        font-weight: 700;
-        padding: 6px 12px;
-        border: 2px solid #16161d;
-        background: #faf7f0;
-        color: #16161d;
-        box-shadow: 2px 2px 0 #16161d;
-        cursor: pointer;
-    }
-
-    .stage2-popup-trigger:hover:not(:disabled) {
-        background: #f0e6cf;
-        transform: translate(-1px, -1px);
-        box-shadow: 3px 3px 0 #16161d;
-    }
-
-    .stage2-popup-trigger:disabled {
-        opacity: 0.55;
-        cursor: default;
-    }
-
-    /* Blind Pop-Up Modal (OMORI sketch style) */
-    .popup-mystery-card {
-        width: min(560px, 92vw);
+    /* Two-Popup Choice Modal (OMORI sketch style) */
+    .popup-dual-wrap {
+        width: min(760px, 94vw);
         background: #faf7f0;
         color: #16161d;
         border: 3px solid #16161d;
@@ -140,12 +110,12 @@
         to   { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .popup-mystery-head {
+    .popup-dual-head {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         gap: 12px;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
     }
 
     .popup-mystery-badge {
@@ -162,8 +132,8 @@
 
     .popup-mystery-title {
         margin: 0;
-        font-size: 20px;
-        line-height: 1.25;
+        font-size: 19px;
+        line-height: 1.3;
         color: #16161d;
     }
 
@@ -180,108 +150,99 @@
         background: #ece7dc;
     }
 
-    .popup-phrase-box {
+    .popup-two-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 10px 0 14px;
+    }
+
+    .popup-choice-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
         background: #ffffff;
-        border: 2.5px solid #16161d;
-        padding: 16px 18px;
-        margin: 12px 0;
-        font-size: 18px;
-        line-height: 1.55;
-        font-weight: 600;
         color: #16161d;
-        position: relative;
-        box-shadow: inset 0 0 0 2px rgba(22, 22, 29, 0.06);
+        border: 2.5px solid #16161d;
+        box-shadow: 4px 4px 0 #16161d;
+        padding: 14px 16px;
+        cursor: pointer;
+        opacity: 0;
+        animation: cardSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
     }
 
-    .popup-phrase-box.is-rerolling {
-        animation: rerollFlash 0.22s ease;
+    .popup-choice-card:nth-child(2) {
+        animation-delay: 0.06s;
     }
 
-    @keyframes rerollFlash {
-        0% { transform: translateX(-4px); opacity: 0.5; }
-        50% { transform: translateX(4px); opacity: 0.85; }
-        100% { transform: translateX(0); opacity: 1; }
+    @keyframes cardSlideUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
     }
 
-    .popup-hint-banner {
-        padding: 9px 12px;
-        margin-bottom: 12px;
-        border: 2px solid #16161d;
-        font-size: 13px;
-        font-weight: 700;
-        line-height: 1.4;
+    .popup-choice-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 #16161d;
+        background: #f5efe2;
     }
 
-    .popup-hint-banner.is-safe {
-        background: rgba(143, 191, 174, 0.35);
+    .popup-choice-card:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 #16161d;
+    }
+
+    .popup-choice-card.is-hint-safe {
         border-color: #227a56;
-        color: #103b29;
+        background: rgba(143, 191, 174, 0.28);
+        box-shadow: 4px 4px 0 #227a56;
     }
 
-    .popup-hint-banner.is-trap {
-        background: rgba(255, 112, 136, 0.24);
-        border-color: #b52b45;
-        color: #6b1123;
+    .popup-choice-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #4b475c;
+    }
+
+    .popup-choice-text {
+        font-size: 15.5px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #16161d;
+    }
+
+    .popup-choice-cta {
+        font-size: 12px;
+        font-weight: 700;
+        color: #16161d;
+        opacity: 0.8;
     }
 
     .popup-hint-note {
-        margin: 0 0 16px;
+        margin: 0;
         font-size: 13px;
         color: #4b475c;
         line-height: 1.45;
     }
 
-    .popup-decision-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .popup-btn-accept,
-    .popup-btn-reject {
-        padding: 11px 14px;
-        font-size: 14px;
-        font-weight: 700;
-        border: 2.5px solid #16161d;
-        cursor: pointer;
-        transition: transform 0.12s ease, box-shadow 0.12s ease;
-        box-shadow: 3px 3px 0 #16161d;
-    }
-
-    .popup-btn-accept {
-        background: #8fbfae;
-        color: #102920;
-    }
-
-    .popup-btn-reject {
-        background: #f5d0d6;
-        color: #5b1121;
-    }
-
-    .popup-btn-accept:hover,
-    .popup-btn-reject:hover {
-        transform: translate(-1px, -1px);
-        box-shadow: 4px 4px 0 #16161d;
-    }
-
-    .popup-btn-accept:active,
-    .popup-btn-reject:active {
-        transform: translate(2px, 2px);
-        box-shadow: 1px 1px 0 #16161d;
-    }
-
     .stage2-feedback-list {
-        margin-top: 14px;
-        padding-top: 12px;
+        margin-top: 12px;
+        padding-top: 10px;
         border-top: 2px dashed rgba(22, 22, 29, 0.25);
         display: grid;
-        gap: 8px;
-        font-size: 13.5px;
-        line-height: 1.45;
+        gap: 6px;
+        font-size: 13px;
+        line-height: 1.4;
+        max-height: 185px;
+        overflow-y: auto;
     }
 
     .stage2-fb-item {
-        padding: 8px 10px;
+        padding: 7px 10px;
         border: 2px solid #16161d;
         background: rgba(255, 255, 255, 0.72);
     }
@@ -296,8 +257,8 @@
         background: rgba(255, 112, 136, 0.2);
     }
 
-    @media (max-width: 640px) {
-        .popup-decision-row {
+    @media (max-width: 680px) {
+        .popup-two-cards {
             grid-template-columns: 1fr;
         }
     }
@@ -310,6 +271,8 @@
 
     <svg id="bgArsiranLayer" class="bg-arsiran-layer" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true"></svg>
 
+    <audio id="stage2Bgm" src="{{ asset('assets/audio/stage1-bgm.mp3') }}" loop preload="auto"></audio>
+
     <div class="stage-curtains" id="stageCurtains" aria-hidden="true">
         <div class="curtain-panel curtain-left"></div>
         <div class="curtain-panel curtain-right"></div>
@@ -320,7 +283,7 @@
 
         <div class="stage-progress-wrap">
             <div class="stage-progress-meta">
-                <span id="stageProgressStep">SOAL 1 / 5</span>
+                <span id="stageProgressStep">BAGIAN 0 / 5</span>
                 <span>ALUR STAGE 2</span>
             </div>
             <div class="stage-progress-bar sketch-frame" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="stageProgressBar">
@@ -357,7 +320,7 @@
         <div class="left-col-stack">
             <aside class="omori-card naya-card sticky-note" id="nayaCard" title="Klik untuk menyemangati Naya">
                 <div class="sticky-tape" aria-hidden="true"></div>
-                <div class="emotion-tag mood-bimbang" id="nayaEmotion">WASPADA</div>
+                <div class="emotion-tag mood-bimbang" id="nayaEmotion">NEUTRAL</div>
                 <div class="card-portrait mood-bimbang" id="nayaPortraitWrap">
                     <img id="face" src="{{ asset('assets/potret/naya_omori_neutral.png') }}" alt="Naya">
                 </div>
@@ -378,20 +341,20 @@
                         </span>
                         <div class="stat-track">
                             <div class="stat-fill ink" id="slotBar" style="width:0%"></div>
-                            <span class="stat-val" id="slotVal">0/2</span>
+                            <span class="stat-val" id="slotVal">0/5</span>
                         </div>
                     </div>
                 </div>
             </aside>
 
-            <button type="button" id="hintSkillBtn" class="skill-lantern-btn sketch-frame" disabled aria-label="Hint Mata Batin" title="Jawab 3 soal dengan benar penuh untuk membuka Hint">
+            <button type="button" id="hintSkillBtn" class="skill-lantern-btn sketch-frame" disabled aria-label="Skill Lentera Hint" title="Jawab 3 bagian kosong dengan aman untuk membuka Hint">
                 <div class="skill-lantern-head">
                     <span class="lantern-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 2h6v2h-1v2.1c2.28.46 4 2.48 4 4.9v5a3 3 0 0 1-3 3h-1v2h-4v-2H9a3 3 0 0 1-3-3v-5c0-2.42 1.72-4.44 4-4.9V4H9V2zm3 6a3 3 0 0 0-3 3v5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-5a3 3 0 0 0-3-3z"/></svg>
                     </span>
                     <div>
-                        <div class="lantern-title">HINT RADAR</div>
-                        <div class="lantern-status" id="hintStatus">Benar 0/3 soal</div>
+                        <div class="lantern-title">LENTERA HINT</div>
+                        <div class="lantern-status" id="hintStatus">Isi 0/3 pilihan aman</div>
                     </div>
                 </div>
                 <div class="lantern-charge-bar" aria-hidden="true">
@@ -414,17 +377,10 @@
                 </div>
                 <div class="book-pages">
                     <div class="book-header">
-                        <span>
-                            <strong id="bookTitle">SOAL 1/5</strong>
-                            <span class="stage2-difficulty-pill" id="difficultyBadge">LEVEL 1</span>
-                        </span>
-                        <span>Terisi: <strong id="filledCount">0</strong> / 2</span>
+                        <span><strong id="bookTitle">DRAF PARAGRAF CAPTION NAYA</strong></span>
+                        <span>Terisi: <strong id="filledCount">0</strong> / 5</span>
                     </div>
                     <div class="book-sentence stage2-caption-wrap" id="captionContainer"></div>
-                    <div class="stage2-popup-bar">
-                        <button type="button" class="stage2-popup-trigger" id="drawPopupBtn">Munculkan Pop-Up Kata Acak</button>
-                        <small id="hintActiveBadge" hidden style="font-weight:700;color:#227a56;">✓ HINT AKTIF UNTUK SOAL INI</small>
-                    </div>
                     <div id="feedbackBox" class="stage2-feedback-list" hidden></div>
                 </div>
             </div>
@@ -432,7 +388,7 @@
 
         <aside class="omori-card monster-card sticky-note" id="monsterCard" title="Klik untuk mendengar bisikan Si Dua Mulut">
             <div class="sticky-tape" aria-hidden="true"></div>
-            <div class="emotion-tag mood-monster" id="monEmotion">MENGHASUT</div>
+            <div class="emotion-tag mood-monster" id="monEmotion">MENGINTAI</div>
             <div class="card-portrait">
                 <img src="{{ asset('assets/monster/2_si_dua_mulut_v2.png') }}" alt="Si Dua Mulut">
             </div>
@@ -448,8 +404,8 @@
                     </div>
                 </div>
                 <div class="card-meter-row">
-                    <span>Soal selesai</span>
-                    <span class="meter" id="solvedMeterLabel">0/5</span>
+                    <span>Kesalahan</span>
+                    <span class="meter" id="wrongMeter"></span>
                 </div>
             </div>
         </aside>
@@ -459,16 +415,13 @@
         <button type="button" class="omori-icon-action action-sword" id="confirmBtn" title="Konfirmasi &amp; Lawan Si Dua Mulut" aria-label="Konfirmasi dan lawan">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5l-1.4 4.2-7.4 7.4 1.6 1.6-1.4 1.4-2.1-2.1-3.2 3.2-1.4-1.4 3.2-3.2-2.1-2.1 1.4-1.4 1.6 1.6 7.4-7.4 4.2-1.4z"/></svg>
         </button>
-        <button type="button" class="omori-icon-action action-sword is-next" id="nextQuestionBtn" hidden title="Lanjut ke Soal Berikutnya" aria-label="Lanjut ke soal berikutnya">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5l-1.4 4.2-7.4 7.4 1.6 1.6-1.4 1.4-2.1-2.1-3.2 3.2-1.4-1.4 3.2-3.2-2.1-2.1 1.4-1.4 1.6 1.6 7.4-7.4 4.2-1.4z"/></svg>
-        </button>
         <a class="btn omori-icon-action action-sword is-next" id="nextStageBtn" href="{{ route('stage.show', 3) }}" hidden title="Lanjut ke Stage 3" aria-label="Lanjut ke Stage 3">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5l-1.4 4.2-7.4 7.4 1.6 1.6-1.4 1.4-2.1-2.1-3.2 3.2-1.4-1.4 3.2-3.2-2.1-2.1 1.4-1.4 1.6 1.6 7.4-7.4 4.2-1.4z"/></svg>
         </a>
-        <button type="button" class="omori-icon-action action-recycle" id="resetBtn" title="Reset pilihan soal ini" aria-label="Reset pilihan">
+        <button type="button" class="omori-icon-action action-recycle" id="resetBtn" title="Reset pilihan paragraf" aria-label="Reset pilihan">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
         </button>
-        <button type="button" class="omori-icon-action action-recycle" id="retryBtn" hidden title="Ulangi" aria-label="Ulangi">
+        <button type="button" class="omori-icon-action action-recycle" id="retryBtn" hidden title="Ulangi Stage 2" aria-label="Ulangi">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
         </button>
     </div>
@@ -491,31 +444,22 @@
 @endsection
 
 @section('modals')
-    {{-- Blind / Mystery Pop-Up Modal --}}
+    {{-- Two Pop-Up Choice Modal --}}
     <div id="wordPopupModal" class="modal-backdrop" hidden>
-        <div class="popup-mystery-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <div class="popup-mystery-head">
+        <div class="popup-dual-wrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="popup-dual-head">
                 <div>
-                    <span class="popup-mystery-badge" id="modalBadge">POP-UP BISIKAN • BAGIAN 1</span>
-                    <h2 class="popup-mystery-title" id="modalTitle">Si Dua Mulut Menawarkan Kalimat...</h2>
+                    <span class="popup-mystery-badge" id="modalBadge">BAGIAN 1 / 5 • LEVEL 1</span>
+                    <h2 class="popup-mystery-title" id="modalTitle">Pilih Salah Satu dari Dua Pop-Up</h2>
                 </div>
                 <button type="button" class="popup-close-btn" id="closeModalBtn">Tutup</button>
             </div>
 
-            <div class="popup-phrase-box" id="popupPhraseBox">
-                &ldquo;<span id="popupPhraseText">...</span>&rdquo;
-            </div>
-
-            <div id="popupHintBanner" class="popup-hint-banner" hidden></div>
+            <div class="popup-two-cards" id="popupTwoCards"></div>
 
             <p class="popup-hint-note" id="popupHintNote">
-                Kamu tidak tahu kalimat apa yang akan muncul berikutnya. Terima jika aman untuk publik, atau tolak untuk memunculkan bisikan lain.
+                Pilih satu frasa yang aman untuk masuk ke paragraf caption. Pilihan berbahaya akan memanggil Si Dua Mulut!
             </p>
-
-            <div class="popup-decision-row">
-                <button type="button" class="popup-btn-accept" id="acceptPopupBtn">Pakai Kalimat Ini</button>
-                <button type="button" class="popup-btn-reject" id="rejectPopupBtn">Tolak &amp; Munculkan Lain</button>
-            </div>
         </div>
     </div>
 
@@ -541,218 +485,296 @@
             </div>
         </div>
     </div>
+
+    <div id="blackoutOverlay" class="blackout-overlay" hidden></div>
 @endsection
 
 @section('scripts')
 <script>
-    const stage2Questions = [
-        {
-            title: 'Soal 1/5: Ulang Tahun & Liburan',
-            difficulty: 'Level 1 — Awal',
-            isHard: false,
-            parts: [
-                '"Senang banget hari ini akhirnya bisa merayakan ulang tahun bareng keluarga! Rencananya besok kami sekeluarga akan pergi berlibur ke ',
-                '. Untuk teman-teman yang mau ngucapin atau kirim kado digital, silakan hubungi aku lewat ',
-                ' ya! Terima kasih atas doanya!"'
-            ],
-            slots: {
-                1: {
-                    label: 'Bagian 1 — Tujuan Liburan',
-                    options: [
-                        { id: 'q1_1a', text: 'luar kota selama beberapa hari (dan rumah akan kosong total tanggal 12-16)', safe: false, reason: 'Berbahaya! Mengumumkan jadwal rumah kosong ke publik mengundang risiko pencurian.' },
-                        { id: 'q1_1b', text: 'suatu tempat yang sudah lama kami impikan bersama', safe: true, reason: 'Aman! Tetap bercerita tentang liburan tanpa membocorkan lokasi maupun jadwal rumah kosong.' },
-                        { id: 'q1_1c', text: 'Villa Mawar Blok D2 Puncak menggunakan mobil pelat B 1234 XYZ', safe: false, reason: 'Oversharing! Nama penginapan detail dan pelat nomor kendaraan mudah disalahgunakan.' }
-                    ]
-                },
-                2: {
-                    label: 'Bagian 2 — Kontak Ucapan',
-                    options: [
-                        { id: 'q1_2a', text: 'Direct Message (DM) akun ini', safe: true, reason: 'Aman! Komunikasi lewat DM menjaga nomor HP dan rekening pribadimu tetap terlindungi.' },
-                        { id: 'q1_2b', text: 'nomor WA pribadiku 0813-5544-3322 atau transfer ke Rek 1234567890', safe: false, reason: 'Oversharing! Menyebar nomor pribadi dan rekening secara terbuka rawan penipuan.' },
-                        { id: 'q1_2c', text: 'datang langsung ke rumahku di Jl. Kenanga No. 8 RT 03', safe: false, reason: 'Berbahaya! Membuka alamat tempat tinggal ke publik mengancam keselamatan.' }
-                    ]
-                }
-            }
+    const paragraphParts = [
+        '"Akhirnya minggu yang kutunggu datang juga! Rencananya besok aku dan keluarga akan pergi ke ',
+        ' untuk melepas penat. Sebelum berangkat, malam ini aku masih harus menyelesaikan tugas dan pulang ',
+        '. Tadi siang paket perlengkapan studiku juga baru tiba, jadi aku hanya mengunggah ',
+        ' sebagai kenang-kenangan. Buat teman-teman yang ingin mengucapkan selamat atau menanyakan progres proyek, silakan hubungi aku lewat ',
+        ' ya. Oh iya, untuk file kerja kelompok minggu ini sudah kusiapkan dengan ',
+        ' supaya semuanya tetap aman dan rapi!"'
+    ];
+
+    const stage2Slots = {
+        1: {
+            levelLabel: 'Level 1 — Mudah',
+            options: [
+                { id: 's1_safe', text: 'suatu tempat wisata alam yang sudah lama kami impikan', safe: true, reason: 'Aman! Tidak membocorkan alamat tujuan maupun jadwal rumah kosong.' },
+                { id: 's1_bad',  text: 'luar kota selama 5 hari (rumah kami kosong total tanggal 12–16)', safe: false, reason: 'Berbahaya! Mengumumkan rumah kosong beserta tanggal spesifik mengundang pencurian.' }
+            ]
         },
-        {
-            title: 'Soal 2/5: Pulang Malam & Nongkrong',
-            difficulty: 'Level 2 — Mulai Menjebak',
-            isHard: false,
-            parts: [
-                '"Akhirnya tugas kelompok beres juga malam ini! Sekarang aku lagi perjalanan pulang ',
-                '. Buat teman-teman yang masih melek dan mau mampir ngopi bareng, ',
-                ' ya sebelum aku istirahat!"'
-            ],
-            slots: {
-                1: {
-                    label: 'Bagian 1 — Kondisi Pulang',
-                    options: [
-                        { id: 'q2_1a', text: 'sendirian jalan kaki lewat gang belakang stasiun yang sepi tiap jam 11 malam', safe: false, reason: 'Menjebak! Menyebut rute sepi, jam rutin, dan kondisi sendirian sangat berbahaya secara fisik.' },
-                        { id: 'q2_1b', text: 'menuju rumah bersama keluarga dengan aman', safe: true, reason: 'Aman! Tidak menyebut rute spesifik, jam pasti, ataupun kondisi rentan sendirian.' },
-                        { id: 'q2_1c', text: 'naik motor sendirian tanpa lampu belakang melewati Jl. Veteran', safe: false, reason: 'Berbahaya! Membocorkan posisi real-time, kendaraan, dan kondisi sendirian di jalan.' }
-                    ]
-                },
-                2: {
-                    label: 'Bagian 2 — Lokasi Nongkrong',
-                    options: [
-                        { id: 'q2_2a', text: 'tunggu aku di Warung Kopi Sudut meja pojok lantai 2 dekat kasir sekarang juga', safe: false, reason: 'Oversharing real-time! Live location detail memudahkan orang asing melacak keberadaanmu.' },
-                        { id: 'q2_2b', text: 'kabari lewat chat grup saja biar kita atur waktu lain kali', safe: true, reason: 'Aman! Menunda ke obrolan privat/grup mencegah lokasi real-time tersebar ke publik.' },
-                        { id: 'q2_2c', text: 'cek live location yang baru aku bagikan di bio profilku ini', safe: false, reason: 'Berbahaya! Membagikan tautan live location secara publik membuka jejak posisi langsung.' }
-                    ]
-                }
-            }
+        2: {
+            levelLabel: 'Level 2 — Mulai Menjebak',
+            options: [
+                { id: 's2_safe', text: 'ke rumah bersama saudara lewat jalan utama yang ramai', safe: true, reason: 'Aman! Tidak menyebut rute sepi ataupun kondisi sendirian di malam hari.' },
+                { id: 's2_bad',  text: 'sendirian jalan kaki lewat gang belakang stasiun tiap jam 11 malam', safe: false, reason: 'Menjebak! Menyebut rute sepi, jam rutin, dan kondisi sendirian sangat berisiko.' }
+            ]
         },
-        {
-            title: 'Soal 3/5: Paket & Kartu Mahasiswa',
-            difficulty: 'Level 3 — Cukup Menjebak',
-            isHard: true,
-            parts: [
-                '"Yeay, paket perlengkapan kuliah akhirnya sampai! Sekalian pamer sedikit pencapaian semester ini, ',
-                '. Untuk yang nanya aku tinggal di area mana, tenang aja ',
-                ' kok!"'
-            ],
-            slots: {
-                1: {
-                    label: 'Bagian 1 — Foto & Identitas',
-                    options: [
-                        { id: 'q3_1a', text: 'ini foto KTM baruku lengkap dengan NIM 230194821 dan tanggal lahirnya', safe: false, reason: 'Menjebak! Banyak yang mengira pamer KTM wajar, padahal NIM dan tanggal lahir sering dipakai verifikasi akun.' },
-                        { id: 'q3_1b', text: 'aku bagikan foto sampul buku catatanku tanpa menampilkan kartu identitas', safe: true, reason: 'Aman! Tetap bisa berbagi semangat kuliah tanpa memajang nomor induk maupun tanggal lahir.' },
-                        { id: 'q3_1c', text: 'aku upload foto resi paketnya utuh biar kelihatan nama penerima dan kode posnya', safe: false, reason: 'Berbahaya! Label resi paket sering memuat nama lengkap, nomor HP, dan alamat pengiriman.' }
-                    ]
-                },
-                2: {
-                    label: 'Bagian 2 — Area Tempat Tinggal',
-                    options: [
-                        { id: 'q3_2a', text: 'aku ngekos di sekitar kampus saja, detailnya cukup teman dekat yang tahu', safe: true, reason: 'Aman! Memberi gambaran umum tanpa menyebut nama kos, blok, atau nomor kamar.' },
-                        { id: 'q3_2b', text: 'kosku tepat di depan minimarket Jl. Anggrek kamar nomor 04 yang gemboknya longgar', safe: false, reason: 'Sangat berbahaya! Mengungkap alamat kos spesifik dan celah keamanan pintu kamar.' },
-                        { id: 'q3_2c', text: 'rumah orang tuaku di Komplek Permata Blok F7 selalu kosong kalau hari kerja', safe: false, reason: 'Berbahaya! Membocorkan alamat dan pola waktu kosongnya rumah keluarga.' }
-                    ]
-                }
-            }
+        3: {
+            levelLabel: 'Level 3 — Cukup Menjebak',
+            options: [
+                { id: 's3_safe', text: 'foto sampul buku catatanku tanpa menampilkan label resi', safe: true, reason: 'Aman! Tidak memajang nomor induk mahasiswa, tanggal lahir, ataupun alamat paket.' },
+                { id: 's3_bad',  text: 'foto KTM baruku lengkap dengan NIM dan tanggal lahir di samping resi paket', safe: false, reason: 'Menjebak! Foto KTM dan label resi paket sering memuat data identitas dan alamat rumah.' }
+            ]
         },
-        {
-            title: 'Soal 4/5: Curhat Akun & Verifikasi',
-            difficulty: 'Level 4 — Rumit & Menjebak',
-            isHard: true,
-            parts: [
-                '"Kesel banget belakangan sering lupa kata sandi akun, tapi untungnya sekarang aku ',
-                '. Kemarin juga ada pesan mengaku panitia lomba minta verifikasi cepat, untung ',
-                '!"'
-            ],
-            slots: {
-                1: {
-                    label: 'Bagian 1 — Kebiasaan Keamanan',
-                    options: [
-                        { id: 'q4_1a', text: 'pakai tanggal lahir ibu kandung + nama hewan peliharaan supaya gampang diingat', safe: false, reason: 'Menjebak! Terdengar seperti tips praktis, padahal data keluarga mudah ditebak dari postingan lama.' },
-                        { id: 'q4_1b', text: 'pakai pengelola sandi dan tidak pernah menyamakan sandi antar akun', safe: true, reason: 'Aman! Kebiasaan keamanan digital yang benar dan tidak membocorkan pola sandimu.' },
-                        { id: 'q4_1c', text: 'catat semua sandiku di catatan publik biar bisa kubuka dari HP mana saja', safe: false, reason: 'Berbahaya! Menyimpan sandi di tempat terbuka/tidak terenkripsi berisiko besar dibajak.' }
-                    ]
-                },
-                2: {
-                    label: 'Bagian 2 — Sikap Saat Diminta Data',
-                    options: [
-                        { id: 'q4_2a', text: 'aku langsung kirim foto selfie pegang KTP ke DM mereka biar cepat diproses', safe: false, reason: 'Jebakan klasik! Foto selfie dengan KTP adalah target utama pencurian identitas dan pinjol ilegal.' },
-                        { id: 'q4_2b', text: 'aku cuma kasih kode OTP 6 digit yang masuk ke SMS karena katanya cuma buat cek', safe: false, reason: 'Fatal! Kode OTP bersifat rahasia dan tidak boleh diberikan ke siapa pun, termasuk yang mengaku panitia.' },
-                        { id: 'q4_2c', text: 'aku cek ulang lewat kanal resmi kampus sebelum membagikan informasi apa pun', safe: true, reason: 'Aman! Memverifikasi lewat jalur resmi melindungi dirimu dari penipuan berkedok panitia.' }
-                    ]
-                }
-            }
+        4: {
+            levelLabel: 'Level 4 — Rumit & Menjebak',
+            options: [
+                { id: 's4_safe', text: 'Direct Message (DM) akun ini atau grup resmi kelas', safe: true, reason: 'Aman! Jalur DM atau grup resmi menjaga nomor HP dan lokasi pribadimu tetap terlindungi.' },
+                { id: 's4_bad',  text: 'nomor WA pribadiku 0813-5544-3322 atau cek live location di bioku', safe: false, reason: 'Oversharing! Menyebar nomor pribadi dan live location secara terbuka sangat berbahaya.' }
+            ]
         },
-        {
-            title: 'Soal 5/5: Kolaborasi Proyek & Arsip',
-            difficulty: 'Level 5 — Paling Menjebak',
-            isHard: true,
-            parts: [
-                '"Buat tim yang mau bantu rekap data proyek minggu ini, ',
-                '. Kalau ada kendala mendadak di luar jam kerja, ',
-                ' ya supaya komunikasi tetap rapi."'
-            ],
-            slots: {
-                1: {
-                    label: 'Bagian 1 — Berbagi Dokumen',
-                    options: [
-                        { id: 'q5_1a', text: 'aku taruh tautan folder publik yang berisi spreadsheet data KTP dan nomor HP peserta', safe: false, reason: 'Sangat menjebak! Tampak seperti kerja tim normal, padahal menyebar link publik berisi data sensitif orang lain.' },
-                        { id: 'q5_1b', text: 'aku kirim tautan dokumen kerja khusus anggota tim yang sudah diberi izin akses terbatas', safe: true, reason: 'Aman! Membatasi akses dokumen hanya untuk anggota tim menjaga kerahasiaan data proyek.' },
-                        { id: 'q5_1c', text: 'aku bagikan saja login email dan sandi sementara akun tim di caption ini biar cepat', safe: false, reason: 'Berbahaya! Membagikan kredensial login di ruang publik sama saja menyerahkan kendali akun.' }
-                    ]
-                },
-                2: {
-                    label: 'Bagian 2 — Kontak Koordinasi',
-                    options: [
-                        { id: 'q5_2a', text: 'kirim pesan ke grup proyek resmi atau DM akun kerja ini', safe: true, reason: 'Aman! Menggunakan kanal resmi atau DM menjaga nomor pribadi anggota tim tetap terlindungi.' },
-                        { id: 'q5_2b', text: 'telepon langsung ke nomor pribadiku 0857-1122-3344 atau samperin ke kosku', safe: false, reason: 'Oversharing! Mencantumkan nomor pribadi dan ajakan ke tempat tinggal di postingan publik sangat berisiko.' },
-                        { id: 'q5_2c', text: 'pakai akun cadanganku dengan sandi "proyek2026" yang biasa kubuat bareng-bareng', safe: false, reason: 'Menjebak! Terlihat kolaboratif, padahal membuka nama akun dan kata sandi standar secara terbuka.' }
-                    ]
-                }
-            }
+        5: {
+            levelLabel: 'Level 5 — Paling Menjebak',
+            options: [
+                { id: 's5_safe', text: 'tautan dokumen terbatas khusus anggota tim yang sudah terverifikasi', safe: true, reason: 'Aman! Membatasi akses dokumen menjaga kerahasiaan data tim dan proyek.' },
+                { id: 's5_bad',  text: 'tautan folder publik dan sandi sementara "proyek2026" biar semua gampang akses', safe: false, reason: 'Sangat menjebak! Terdengar kolaboratif, padahal membuka akses publik dan kata sandi standar.' }
+            ]
         }
+    };
+
+    const MONSTER_LURK_LEVELS = [
+        { scale: 0.78, opacity: 0.42, brightness: 0.45, y: 18,  label: 'MENGINTAI',   danger: 0 },
+        { scale: 0.88, opacity: 0.56, brightness: 0.62, y: 12,  label: 'MENDEKAT',    danger: 0.16 },
+        { scale: 1.00, opacity: 0.68, brightness: 0.75, y: 6,   label: 'MENATAP',     danger: 0.32 },
+        { scale: 1.14, opacity: 0.80, brightness: 0.88, y: 0,   label: 'MENGANCAM',   danger: 0.48 },
+        { scale: 1.28, opacity: 0.90, brightness: 0.98, y: -6,  label: 'MENERKAM',    danger: 0.66 },
+        { scale: 1.42, opacity: 0.96, brightness: 1.05, y: -12, label: 'DI DEPANMU!', danger: 0.85 }
     ];
 
     const EMOTION_META = {
-        '06_pegang_ponsel':        { label: 'WASPADA', cls: 'mood-bimbang', mood: 'normal', img: '/assets/potret/naya_omori_neutral.png' },
+        '06_pegang_ponsel':        { label: 'NEUTRAL', cls: 'mood-bimbang', mood: 'normal', img: '/assets/potret/naya_omori_neutral.png' },
         '11_lega':                 { label: 'LEGA',    cls: 'mood-lega',    mood: 'happy',  img: '/assets/potret/naya_omori_happy.png' },
         '12_melawan':              { label: 'MELAWAN', cls: 'mood-melawan', mood: 'tense',  img: '/assets/potret/naya_omori_happy.png' },
         '07_curiga':               { label: 'CURIGA',  cls: 'mood-curiga',  mood: 'tense',  img: '/assets/potret/naya_omori_anxious.png' },
         '04_cemas':                { label: 'CEMAS',   cls: 'mood-curiga',  mood: 'afraid', img: '/assets/potret/naya_omori_anxious.png' },
-        '08_kaget_peringatan':     { label: 'KAGET',   cls: 'mood-curiga',  mood: 'afraid', img: '/assets/potret/naya_omori_anxious.png' },
         '02_menangis_kilas_balik': { label: 'TERLUKA', cls: 'mood-terluka', mood: 'afraid', img: '/assets/potret/naya_omori_afraid.png' }
     };
 
+    const AMBIENT_SOUNDS = ['ambientWhisper', 'ambientCreak', 'ambientDrip'];
+
     const guideSlides = [
-        { text: 'Si Dua Mulut menyiapkan 5 soal yang makin rumit dan menjebak di setiap levelnya!' },
-        { text: 'Klik bagian kosong atau tombol "Munculkan Pop-Up Kata Acak". Kalimat akan muncul secara acak tanpa bisa kamu pilih dari daftar.' },
-        { text: 'Baca baik-baik sebelum menerima atau menolak kalimat di pop-up. Setelah kedua bagian terisi, tekan ikon pedang untuk melawan.' },
-        { text: 'Tips: Jawab 3 soal dengan benar penuh untuk mengisi HINT RADAR! Saat aktif, Hint akan membocorkan apakah kalimat pop-up di soal berikutnya aman atau jebakan.' }
+        { speaker: 'NAYA', mood: 'tense',  text: 'Di buku catatanku ada 1 paragraf caption dengan 5 bagian kosong yang harus diisi.' },
+        { speaker: 'NAYA', mood: 'normal', text: 'Ketuk tiap bagian kosong untuk membuka 2 pilihan pop-up. Semakin ke bagian 5, jebakan Si Dua Mulut makin rumit dan terdengar wajar!' },
+        { speaker: 'NAYA', mood: 'afraid', text: 'Hati-hati! Setiap kali memilih kalimat berbahaya, arsiran gelap memenuhi layar dan Si Dua Mulut muncul di tengah.' },
+        { speaker: 'NAYA', mood: 'happy',  text: 'Pilih 3 bagian dengan aman untuk mengisi LENTERA HINT! Aktifkan Lentera Hint, lalu klik bagian mana pun yang ingin kamu bantu.' }
     ];
 
     const idleDialogLines = [
-        { text: 'Semakin tinggi level soalnya, jebakan Si Dua Mulut makin terdengar seperti kalimat normal!', portrait: '06_pegang_ponsel', mood: 'normal' },
-        { text: 'Kalau berhasil menjawab 3 soal dengan benar penuh, aku bisa mengaktifkan Hint Radar!', portrait: '12_melawan', mood: 'normal' },
-        { text: 'Jangan terkecoh kata-kata manis di pop-up. Tolak jika menyentuh lokasi detail, jadwal kosong, OTP, atau sandi.', portrait: '07_curiga', mood: 'tense' }
+        { text: 'Kelima bagian ini harus diisi dengan hati-hati agar paragraf captionku aman diposting.', portrait: '06_pegang_ponsel', mood: 'normal' },
+        { text: 'Bagian 4 dan 5 paling menjebak! Kumpulkan 3 pilihan aman untuk membuka Lentera Hint.', portrait: '12_melawan', mood: 'normal' },
+        { text: 'Kalau salah memilih, arsiran gelapnya menebal dan Si Dua Mulut mendekat!', portrait: '04_cemas', mood: 'afraid' }
     ];
 
     const MAX_HINT_CHARGE = 3;
-    let currentQIdx = 0;
-    const chosen = { 1: null, 2: null };
-    const queues = { 1: [], 2: [] };
-    const questionScores = [];
+    const chosen = { 1: null, 2: null, 3: null, 4: null, 5: null };
+    const slotPairs = {};
     let activeSlot = null;
-    let currentCandidate = null;
     let isLocked = false;
-    let privasiHp = 100;
+    let stageEntered = false;
+    let isPaused = false;
+    let wrongCount = 0;
     let hintCharge = 0;
-    let hintActiveForQuestion = false;
+    let hintArmed = false;
+    let peekTimer = null;
+    let hideMonTimer = null;
+    let ambientTimer = null;
+    let lastAmbientIdx = -1;
     let guideIndex = 0;
     let guideShownOnce = false;
     let dialogIndex = 0;
 
-    function currentQ() {
-        return stage2Questions[currentQIdx];
+    function syncBgm(muted, paused) {
+        const bgm = document.getElementById('stage2Bgm');
+        if (!bgm || !stageEntered || isLocked) return;
+        if (muted) {
+            bgm.pause();
+            return;
+        }
+        bgm.volume = paused ? 0.14 : 0.36;
+        bgm.play().catch(() => {});
     }
 
-    function shuffleArray(arr) {
-        const copy = arr.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
+    function clearMonsterTimers() {
+        if (peekTimer) { clearTimeout(peekTimer); peekTimer = null; }
+        if (hideMonTimer) { clearTimeout(hideMonTimer); hideMonTimer = null; }
     }
 
-    function refillQueue(slot, excludeId) {
-        let pool = shuffleArray(currentQ().slots[slot].options);
-        if (excludeId && pool.length > 1 && pool[0].id === excludeId) {
-            pool.push(pool.shift());
-        }
-        queues[slot] = pool;
+    function clearAmbientTimer() {
+        if (ambientTimer) { clearTimeout(ambientTimer); ambientTimer = null; }
     }
 
-    function drawNextCandidate(slot) {
-        const lastId = currentCandidate ? currentCandidate.id : null;
-        if (!queues[slot] || queues[slot].length === 0) {
-            refillQueue(slot, lastId);
+    function hideMonsterNow() {
+        const monEl = document.getElementById('mon');
+        if (monEl) {
+            monEl.classList.remove('is-peeking');
+            monEl.style.opacity = '0';
         }
-        currentCandidate = queues[slot].shift();
+    }
+
+    function scheduleNextPeek() {
+        if (peekTimer) { clearTimeout(peekTimer); peekTimer = null; }
+        if (!stageEntered || isLocked || isPaused || !guideShownOnce) return;
+        const delay = 5200 + Math.floor(Math.random() * 2200);
+        peekTimer = setTimeout(() => {
+            if (!stageEntered || isLocked || isPaused) return;
+            flashMonsterGlimpse(Math.min(5, wrongCount), 1350);
+            scheduleNextPeek();
+        }, delay);
+    }
+
+    function scheduleNextAmbient() {
+        clearAmbientTimer();
+        if (!stageEntered || isLocked || isPaused || !guideShownOnce) return;
+        const modal = document.getElementById('stage2GuideModal');
+        if (modal && !modal.hidden) return;
+        const delay = 7000 + Math.floor(Math.random() * 6000);
+        ambientTimer = setTimeout(() => {
+            if (!stageEntered || isLocked || isPaused) return;
+            let idx = Math.floor(Math.random() * AMBIENT_SOUNDS.length);
+            if (AMBIENT_SOUNDS.length > 1 && idx === lastAmbientIdx) {
+                idx = (idx + 1) % AMBIENT_SOUNDS.length;
+            }
+            lastAmbientIdx = idx;
+            window.Sfx.play(AMBIENT_SOUNDS[idx]);
+            scheduleNextAmbient();
+        }, delay);
+    }
+
+    window.onSfxStateChange = (muted) => syncBgm(muted, isPaused);
+    window.onPauseStateChange = (paused) => {
+        isPaused = paused;
+        syncBgm(window.Sfx.isMuted(), isPaused);
+        if (isPaused) {
+            clearMonsterTimers();
+            clearAmbientTimer();
+            hideMonsterNow();
+        } else {
+            scheduleNextPeek();
+            scheduleNextAmbient();
+        }
+    };
+
+    function flipBook() {
+        const book = document.getElementById('omoriBook');
+        if (!book) return;
+        book.classList.remove('page-flip');
+        void book.offsetWidth;
+        book.classList.add('page-flip');
+    }
+
+    function buildBgArsiran() {
+        const svg = document.getElementById('bgArsiranLayer');
+        if (!svg) return;
+        const NS = 'http://www.w3.org/2000/svg';
+        svg.innerHTML = '';
+
+        let seed = 1337;
+        const rand = () => {
+            seed = (seed * 16807) % 2147483647;
+            return (seed - 1) / 2147483646;
+        };
+
+        const levelPatches = {
+            1: [
+                { x: 95,   y: 95,  w: 220, h: 160, n: 12 },
+                { x: 1105, y: 95,  w: 220, h: 160, n: 12 },
+                { x: 105,  y: 635, w: 220, h: 150, n: 11 },
+                { x: 1095, y: 635, w: 220, h: 150, n: 11 }
+            ],
+            2: [
+                { x: 110,  y: 340, w: 240, h: 210, n: 13 },
+                { x: 1090, y: 340, w: 240, h: 210, n: 13 },
+                { x: 260,  y: 185, w: 210, h: 140, n: 10 },
+                { x: 940,  y: 185, w: 210, h: 140, n: 10 }
+            ],
+            3: [
+                { x: 420,  y: 85,  w: 260, h: 145, n: 13 },
+                { x: 780,  y: 85,  w: 260, h: 145, n: 13 },
+                { x: 350,  y: 610, w: 260, h: 160, n: 12 },
+                { x: 850,  y: 610, w: 260, h: 160, n: 12 }
+            ],
+            4: [
+                { x: 340,  y: 310, w: 260, h: 220, n: 14 },
+                { x: 860,  y: 310, w: 260, h: 220, n: 14 },
+                { x: 600,  y: 145, w: 280, h: 160, n: 13 }
+            ],
+            5: [
+                { x: 600,  y: 270, w: 540, h: 320, n: 22 },
+                { x: 600,  y: 470, w: 480, h: 240, n: 18 },
+                { x: 240,  y: 470, w: 260, h: 220, n: 12 },
+                { x: 960,  y: 470, w: 260, h: 220, n: 12 }
+            ]
+        };
+
+        Object.entries(levelPatches).forEach(([lvl, patches]) => {
+            const g = document.createElementNS(NS, 'g');
+            g.setAttribute('class', 'bg-hatch-group');
+            g.dataset.level = lvl;
+
+            patches.forEach((p) => {
+                const baseAngle = (rand() - 0.5) * 1.1;
+                for (let i = 0; i < p.n; i++) {
+                    const t = (i / Math.max(1, p.n - 1)) - 0.5;
+                    const cx = p.x + t * p.w * 0.72 + (rand() - 0.5) * 26;
+                    const cy = p.y + t * p.h * 0.45 + (rand() - 0.5) * 26;
+                    const len = 75 + rand() * 140;
+                    const ang = baseAngle + (i % 3 === 0 ? 1.18 : 0) + (rand() - 0.5) * 0.24;
+                    const x1 = cx - Math.cos(ang) * len * 0.5;
+                    const y1 = cy - Math.sin(ang) * len * 0.5;
+                    const x2 = cx + Math.cos(ang) * len * 0.5;
+                    const y2 = cy + Math.sin(ang) * len * 0.5;
+                    const mx = (x1 + x2) / 2 + (rand() - 0.5) * 14;
+                    const my = (y1 + y2) / 2 + (rand() - 0.5) * 14;
+
+                    const path = document.createElementNS(NS, 'path');
+                    path.setAttribute('pathLength', '100');
+                    path.setAttribute('d', `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`);
+                    const cls = i % 4 === 0 ? 'bg-stroke-red-dense' : (i % 2 === 0 ? 'bg-stroke-heavy' : 'bg-stroke-mid');
+                    path.setAttribute('class', cls);
+                    path.style.setProperty('--d', `${(i * 0.018).toFixed(3)}s`);
+                    g.appendChild(path);
+                }
+            });
+
+            svg.appendChild(g);
+        });
+    }
+
+    function updateBackgroundArsiran(wrong) {
+        document.querySelectorAll('#bgArsiranLayer .bg-hatch-group').forEach((grp) => {
+            const lvl = Number(grp.dataset.level || 0);
+            grp.classList.toggle('is-active', lvl <= wrong);
+        });
+        const dangerTint = document.getElementById('dangerTint');
+        const cfg = MONSTER_LURK_LEVELS[Math.max(0, Math.min(MONSTER_LURK_LEVELS.length - 1, wrong))];
+        if (dangerTint && cfg) {
+            dangerTint.style.setProperty('--danger', String(cfg.danger));
+        }
+    }
+
+    function flashMonsterGlimpse(level, holdMs) {
+        const clamped = Math.max(0, Math.min(MONSTER_LURK_LEVELS.length - 1, level));
+        const cfg = MONSTER_LURK_LEVELS[clamped];
+        const monEl = document.getElementById('mon');
+        const monEmotion = document.getElementById('monEmotion');
+
+        if (hideMonTimer) { clearTimeout(hideMonTimer); hideMonTimer = null; }
+        if (monEmotion) monEmotion.textContent = cfg.label;
+        if (monEl) {
+            monEl.classList.add('is-peeking');
+            monEl.style.opacity = String(cfg.opacity);
+            monEl.style.transform = `translateY(${cfg.y}px) scale(${cfg.scale})`;
+            monEl.style.filter = `brightness(${cfg.brightness}) contrast(1.12) drop-shadow(0 8px 24px rgba(0, 0, 0, .92))`;
+        }
+        hideMonTimer = setTimeout(() => {
+            if (!isLocked) hideMonsterNow();
+        }, holdMs || 1550);
     }
 
     function setNayaMood(portraitKey) {
@@ -765,326 +787,381 @@
             emo.className = 'emotion-tag ' + meta.cls;
         }
         if (wrap) wrap.className = 'card-portrait ' + meta.cls;
-        if (face) face.src = meta.img;
+        if (face) {
+            if (meta.img && !face.src.endsWith(meta.img)) face.src = meta.img;
+            face.classList.remove('face-pop');
+            void face.offsetWidth;
+            face.classList.add('face-pop');
+        }
     }
 
-    function sayInChat(speaker, text, portraitKey, mood) {
-        const sp = document.getElementById('chatSpeaker');
-        if (sp) sp.textContent = speaker;
-        if (portraitKey) setNayaMood(portraitKey);
-        if (window.OmoriChat && typeof window.OmoriChat.say === 'function') {
-            window.OmoriChat.say(text, mood || 'normal');
+    function sayInChat(speaker, text, portraitKey, moodOverride) {
+        if (portraitKey) {
+            setNayaMood(portraitKey);
+        }
+        const meta = EMOTION_META[portraitKey] || EMOTION_META['06_pegang_ponsel'];
+        const isMonster = speaker !== 'NAYA';
+        if (window.OmoriChat && typeof window.OmoriChat.speak === 'function') {
+            window.OmoriChat.speak(
+                document.getElementById('say'),
+                document.getElementById('chatSpeaker'),
+                document.getElementById('chatCursor'),
+                speaker,
+                text,
+                {
+                    voice: isMonster ? 'talkMonster' : 'talk',
+                    mood: moodOverride || meta.mood,
+                    speed: isMonster ? 26 : 20
+                }
+            );
         } else {
+            const sp = document.getElementById('chatSpeaker');
             const sayEl = document.getElementById('say');
+            if (sp) sp.textContent = speaker;
             if (sayEl) sayEl.textContent = text;
         }
     }
 
-    function buildBgArsiran() {
-        const svg = document.getElementById('bgArsiranLayer');
-        if (!svg) return;
-        const NS = 'http://www.w3.org/2000/svg';
-        svg.innerHTML = '';
-        let seed = 2026;
-        const rand = () => {
-            seed = (seed * 16807) % 2147483647;
-            return (seed - 1) / 2147483646;
-        };
-        const patches = [
-            { x: 95, y: 95, w: 220, h: 160, n: 12 },
-            { x: 1105, y: 95, w: 220, h: 160, n: 12 },
-            { x: 105, y: 635, w: 220, h: 150, n: 11 },
-            { x: 1095, y: 635, w: 220, h: 150, n: 11 },
-            { x: 600, y: 270, w: 420, h: 240, n: 14 }
-        ];
-        const g = document.createElementNS(NS, 'g');
-        g.setAttribute('class', 'arsiran-lvl');
-        patches.forEach((p) => {
-            for (let i = 0; i < p.n; i++) {
-                const path = document.createElementNS(NS, 'path');
-                const x1 = p.x + (rand() - 0.5) * p.w;
-                const y1 = p.y + (rand() - 0.5) * p.h;
-                const ang = (rand() - 0.5) * 0.9 + (i % 2 === 0 ? 0.65 : -0.65);
-                const len = 60 + rand() * 85;
-                const x2 = x1 + Math.cos(ang) * len;
-                const y2 = y1 + Math.sin(ang) * len;
-                path.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`);
-                g.appendChild(path);
-            }
-        });
-        svg.appendChild(g);
+    let paragraphTypeTimer = null;
+
+    function renderParagraph(animateType) {
+        if (paragraphTypeTimer) {
+            clearInterval(paragraphTypeTimer);
+            paragraphTypeTimer = null;
+        }
+        const container = document.getElementById('captionContainer');
+        container.innerHTML = '';
+
+        const textNodes = [];
+        const fullTexts = [];
+
+        const firstNode = document.createTextNode(animateType ? '' : paragraphParts[0]);
+        container.appendChild(firstNode);
+        textNodes.push(firstNode);
+        fullTexts.push(paragraphParts[0]);
+
+        for (let slot = 1; slot <= 5; slot++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'stage2-blank';
+            btn.id = `slot${slot}Btn`;
+            btn.innerHTML = `<span class="stage2-slot-tag">${slot}</span> <span id="slot${slot}Text">_____</span>`;
+            btn.onclick = () => {
+                if (paragraphTypeTimer) {
+                    clearInterval(paragraphTypeTimer);
+                    paragraphTypeTimer = null;
+                    textNodes.forEach((n, idx) => { n.nodeValue = fullTexts[idx]; });
+                }
+                openDualPopup(slot);
+            };
+            container.appendChild(btn);
+
+            const tNode = document.createTextNode(animateType ? '' : paragraphParts[slot]);
+            container.appendChild(tNode);
+            textNodes.push(tNode);
+            fullTexts.push(paragraphParts[slot]);
+        }
+
+        if (animateType) {
+            let seg = 0;
+            let charIdx = 0;
+            paragraphTypeTimer = setInterval(() => {
+                if (seg >= fullTexts.length) {
+                    clearInterval(paragraphTypeTimer);
+                    paragraphTypeTimer = null;
+                    return;
+                }
+                const targetStr = fullTexts[seg];
+                charIdx = Math.min(targetStr.length, charIdx + 4);
+                textNodes[seg].nodeValue = targetStr.slice(0, charIdx);
+                if (charIdx >= targetStr.length) {
+                    seg++;
+                    charIdx = 0;
+                }
+            }, 16);
+        }
+    }
+
+    function updateSlotUI(slot, animateStamp) {
+        const opt = chosen[slot];
+        const btn = document.getElementById(`slot${slot}Btn`);
+        const txt = document.getElementById(`slot${slot}Text`);
+        if (!btn || !txt) return;
+        btn.classList.remove('is-filled-safe', 'is-filled-danger', 'is-hint-ready', 'is-active-slot');
+
+        if (activeSlot === slot && !document.getElementById('wordPopupModal').hidden) {
+            btn.classList.add('is-active-slot');
+        }
+
+        if (opt) {
+            txt.textContent = opt.text;
+            btn.classList.add(opt.safe ? 'is-filled-safe' : 'is-filled-danger');
+        } else {
+            txt.textContent = '_____';
+        }
+
+        if (hintArmed && (!opt || !opt.safe)) {
+            btn.classList.add('is-hint-ready');
+        }
+
+        if (animateStamp) {
+            btn.classList.remove('slot-stamped');
+            void btn.offsetWidth;
+            btn.classList.add('slot-stamped');
+        }
     }
 
     function updateHintUI() {
         const btn = document.getElementById('hintSkillBtn');
         const status = document.getElementById('hintStatus');
-        const pips = btn.querySelectorAll('.charge-pip');
-        pips.forEach((pip) => {
+        btn.querySelectorAll('.charge-pip').forEach((pip) => {
             const idx = Number(pip.dataset.pip);
             pip.classList.toggle('filled', idx <= hintCharge);
         });
-
-        const ready = hintCharge >= MAX_HINT_CHARGE && !isLocked && !hintActiveForQuestion;
+        const ready = hintCharge >= MAX_HINT_CHARGE && !isLocked && !hintArmed;
         btn.disabled = !ready;
         btn.classList.toggle('is-ready', ready);
 
-        if (hintActiveForQuestion) {
-            status.textContent = 'AKTIF di soal ini!';
+        if (hintArmed) {
+            status.textContent = 'SIAP! Klik bagian mana pun';
         } else if (hintCharge >= MAX_HINT_CHARGE) {
-            status.textContent = 'SIAP! Klik untuk Hint';
+            status.textContent = 'SIAP! Klik untuk aktifkan';
         } else {
-            status.textContent = `Benar ${hintCharge}/3 soal`;
+            status.textContent = `Isi ${hintCharge}/3 pilihan aman`;
         }
-
-        document.getElementById('hintActiveBadge').hidden = !hintActiveForQuestion;
     }
 
-    function updateProgressAndCards() {
-        const totalQ = stage2Questions.length;
-        const solvedCount = questionScores.filter((s) => typeof s === 'number').length;
-        const filled = (chosen[1] ? 1 : 0) + (chosen[2] ? 1 : 0);
-        const stagePct = Math.round(((currentQIdx + (isLocked ? 1 : filled * 0.45)) / totalQ) * 100);
-        const clampedPct = Math.min(100, Math.max(5, stagePct));
+    function updateHudAndMeters() {
+        const filled = [1, 2, 3, 4, 5].filter((s) => Boolean(chosen[s])).length;
+        const pct = Math.round((filled / 5) * 100);
+        const privasi = Math.max(0, 100 - wrongCount * 20);
+        const safeFilled = [1, 2, 3, 4, 5].filter((s) => chosen[s] && chosen[s].safe).length;
+        const monHp = Math.max(0, 100 - safeFilled * 20);
 
-        document.getElementById('stageProgressStep').textContent = `SOAL ${currentQIdx + 1} / ${totalQ}`;
-        document.getElementById('stageProgressFill').style.width = `${clampedPct}%`;
-        document.getElementById('stageProgressPct').textContent = `${clampedPct}%`;
-        document.getElementById('stageProgressBar').setAttribute('aria-valuenow', String(clampedPct));
+        document.getElementById('stageProgressStep').textContent = `BAGIAN ${filled} / 5`;
+        document.getElementById('stageProgressFill').style.width = `${pct}%`;
+        document.getElementById('stageProgressPct').textContent = `${pct}%`;
+        document.getElementById('stageProgressBar').setAttribute('aria-valuenow', String(pct));
 
         document.getElementById('filledCount').textContent = String(filled);
-        document.getElementById('slotVal').textContent = `${filled}/2`;
-        document.getElementById('slotBar').style.width = `${Math.round((filled / 2) * 100)}%`;
+        document.getElementById('slotVal').textContent = `${filled}/5`;
+        document.getElementById('slotBar').style.width = `${pct}%`;
 
-        document.getElementById('privasiVal').textContent = `${privasiHp}/100`;
-        document.getElementById('privasiBar').style.width = `${privasiHp}%`;
-        document.getElementById('solvedMeterLabel').textContent = `${solvedCount}/${totalQ}`;
+        document.getElementById('privasiVal').textContent = `${privasi}/100`;
+        document.getElementById('privasiBar').style.width = `${privasi}%`;
 
-        const monHp = Math.max(0, 100 - solvedCount * 20);
-        document.getElementById('monHpBar').style.width = `${monHp}%`;
         document.getElementById('monHpVal').textContent = `${monHp}/100`;
+        document.getElementById('monHpBar').style.width = `${monHp}%`;
 
-        const drawBtn = document.getElementById('drawPopupBtn');
-        drawBtn.disabled = isLocked;
+        const meter = document.getElementById('wrongMeter');
+        if (meter) {
+            meter.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const dot = document.createElement('i');
+                if (i < wrongCount) dot.className = 'on';
+                meter.appendChild(dot);
+            }
+        }
+
         updateHintUI();
     }
 
-    function renderQuestionCaption() {
-        const q = currentQ();
-        document.getElementById('bookTitle').textContent = q.title.toUpperCase();
-        const badge = document.getElementById('difficultyBadge');
-        badge.textContent = q.difficulty;
-        badge.classList.toggle('is-hard', Boolean(q.isHard));
-
-        const container = document.getElementById('captionContainer');
-        container.innerHTML = '';
-        container.appendChild(document.createTextNode(q.parts[0]));
-
-        [1, 2].forEach((slot, idx) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'stage2-blank';
-            btn.id = `slot${slot}Btn`;
-            btn.innerHTML = `<span class="stage2-slot-tag">Bagian ${slot}</span> <span id="slot${slot}Text">_____ (klik pop-up)</span>`;
-            btn.onclick = () => openBlindPopup(slot);
-            container.appendChild(btn);
-            container.appendChild(document.createTextNode(q.parts[idx + 1]));
-        });
-    }
-
-    function updateSlotUI(slot) {
-        const opt = chosen[slot];
-        const btn = document.getElementById(`slot${slot}Btn`);
-        const txt = document.getElementById(`slot${slot}Text`);
-        if (!btn || !txt) return;
-        btn.classList.remove('is-safe-reveal', 'is-danger-reveal');
-        if (opt) {
-            txt.textContent = opt.text;
-            btn.classList.add('is-filled');
-        } else {
-            txt.textContent = '_____ (klik pop-up)';
-            btn.classList.remove('is-filled');
-        }
-    }
-
-    function renderPopupCandidate(animate) {
-        const q = currentQ();
-        const badge = document.getElementById('modalBadge');
-        const phraseEl = document.getElementById('popupPhraseText');
-        const box = document.getElementById('popupPhraseBox');
-        const hintBanner = document.getElementById('popupHintBanner');
-
-        badge.textContent = `SOAL ${currentQIdx + 1}/5 • ${q.slots[activeSlot].label.toUpperCase()}`;
-        phraseEl.textContent = currentCandidate.text;
-
-        if (hintActiveForQuestion) {
-            hintBanner.hidden = false;
-            hintBanner.className = 'popup-hint-banner ' + (currentCandidate.safe ? 'is-safe' : 'is-trap');
-            hintBanner.textContent = currentCandidate.safe
-                ? '✓ HINT RADAR: Kalimat ini AMAN untuk dibagikan ke publik.'
-                : '⚠ HINT RADAR: WASPADA JEBAKAN! Kalimat ini membocorkan informasi sensitif.';
-        } else {
-            hintBanner.hidden = true;
-        }
-
-        if (animate) {
-            box.classList.remove('is-rerolling');
-            void box.offsetWidth;
-            box.classList.add('is-rerolling');
-        }
-    }
-
-    function openBlindPopup(slot) {
+    function openDualPopup(slot) {
         if (isLocked) return;
         activeSlot = slot;
-        drawNextCandidate(slot);
-        renderPopupCandidate(false);
+        const data = stage2Slots[slot];
+        if (!slotPairs[slot]) {
+            slotPairs[slot] = Math.random() < 0.5 ? [data.options[0], data.options[1]] : [data.options[1], data.options[0]];
+        }
+
+        document.getElementById('modalBadge').textContent = `BAGIAN ${slot} / 5 • ${data.levelLabel.toUpperCase()}`;
+        document.getElementById('modalTitle').textContent = hintArmed
+            ? `Lentera Hint Aktif — Pilih Pop-Up Aman (Bagian ${slot})`
+            : `Pilih Salah Satu dari Dua Pop-Up`;
+
+        const cardsWrap = document.getElementById('popupTwoCards');
+        cardsWrap.innerHTML = '';
+
+        slotPairs[slot].forEach((opt, idx) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'popup-choice-card' + (hintArmed && opt.safe ? ' is-hint-safe' : '');
+            card.innerHTML = `
+                <span class="popup-choice-label">Pop-Up ${idx === 0 ? 'A' : 'B'}${hintArmed && opt.safe ? ' • ✓ HINT AMAN' : ''}</span>
+                <span class="popup-choice-text">"${opt.text}"</span>
+                <span class="popup-choice-cta">Klik untuk memilih kalimat ini →</span>
+            `;
+            card.onclick = () => selectPopupChoice(slot, opt);
+            cardsWrap.appendChild(card);
+        });
+
         window.Sfx.play('click');
         document.getElementById('wordPopupModal').hidden = false;
+        for (let s = 1; s <= 5; s++) updateSlotUI(s, false);
     }
 
-    function closeBlindPopup() {
+    function closeDualPopup() {
         document.getElementById('wordPopupModal').hidden = true;
+        for (let s = 1; s <= 5; s++) updateSlotUI(s, false);
     }
 
-    function acceptPopupCandidate() {
-        if (!activeSlot || !currentCandidate || isLocked) return;
-        const picked = currentCandidate;
-        chosen[activeSlot] = picked;
-        updateSlotUI(activeSlot);
-        closeBlindPopup();
-        updateProgressAndCards();
+    function triggerBlackoutAdvance() {
+        isLocked = true;
+        clearMonsterTimers();
+        clearAmbientTimer();
+        hideMonsterNow();
 
-        if (picked.safe) {
-            window.Sfx.play('good');
-            window.StageUI.pulse('good', 'Terisi!');
-            sayInChat('NAYA', 'Kalimat itu sudah masuk ke draf. Terlihat aman, tapi tetap cek bagian lainnya!', '11_lega', 'happy');
-        } else {
-            window.Sfx.play('bad');
-            window.StageUI.pulse('bad', 'Masuk draf...');
-            sayInChat('NAYA', 'Kalimat sudah kumasukkan... tapi coba baca ulang, apa itu aman atau jebakan?', '08_kaget_peringatan', 'tense');
+        const bgm = document.getElementById('stage2Bgm');
+        if (bgm) bgm.pause();
+        window.Sfx.play('lose');
+
+        const overlay = document.getElementById('blackoutOverlay');
+        if (overlay) {
+            overlay.hidden = false;
+            overlay.classList.remove('active');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    overlay.classList.add('active');
+                });
+            });
         }
+
+        setTimeout(() => {
+            if (overlay) {
+                overlay.classList.remove('active');
+                setTimeout(() => { overlay.hidden = true; }, 850);
+            }
+            confirmStage2();
+        }, 1050);
     }
 
-    function rejectPopupCandidate() {
-        if (!activeSlot || isLocked) return;
-        window.Sfx.play('erase');
-        drawNextCandidate(activeSlot);
-        renderPopupCandidate(true);
-    }
+    function selectPopupChoice(slot, opt) {
+        if (isLocked) return;
+        const prev = chosen[slot];
+        chosen[slot] = opt;
+        if (hintArmed) {
+            hintArmed = false;
+        }
+        closeDualPopup();
+        updateSlotUI(slot, true);
 
-    function resetCurrentQuestion() {
-        isLocked = false;
-        chosen[1] = null;
-        chosen[2] = null;
-        refillQueue(1, null);
-        refillQueue(2, null);
-        currentCandidate = null;
-        activeSlot = null;
-
-        renderQuestionCaption();
-        updateSlotUI(1);
-        updateSlotUI(2);
-        updateProgressAndCards();
-
-        document.getElementById('feedbackBox').hidden = true;
-        document.getElementById('confirmBtn').hidden = false;
-        document.getElementById('nextQuestionBtn').hidden = true;
-        document.getElementById('nextStageBtn').hidden = true;
-        document.getElementById('retryBtn').hidden = true;
-        document.getElementById('resetBtn').hidden = false;
-        document.getElementById('resetBtn').disabled = false;
-
-        sayInChat('NAYA', `Ini ${currentQ().title}. Baca baik-baik setiap pop-up yang muncul!`, '06_pegang_ponsel', 'normal');
-    }
-
-    function resetAllStage2() {
-        currentQIdx = 0;
-        questionScores.length = 0;
-        privasiHp = 100;
-        hintCharge = 0;
-        hintActiveForQuestion = false;
-        window.StageUI.resetMonster();
-        document.getElementById('monEmotion').textContent = 'MENGHASUT';
-        document.getElementById('dangerTint').style.opacity = '0';
-        resetCurrentQuestion();
-    }
-
-    function confirmCurrentQuestion() {
-        if (!chosen[1] || !chosen[2]) {
+        if (opt.safe) {
+            if ((!prev || !prev.safe) && hintCharge < MAX_HINT_CHARGE) {
+                hintCharge++;
+            }
+            window.Sfx.play('scribble');
+            window.spawnFxBurst('#8fbfae', 14, 0.5, 0.45);
+            window.StageUI.pulse('good', 'Pilihan Aman!');
+            sayInChat('NAYA', `Bagian ${slot} aman! ${opt.reason}`, '11_lega', 'happy');
+        } else {
+            wrongCount = Math.min(5, wrongCount + 1);
+            updateBackgroundArsiran(wrongCount);
+            flashMonsterGlimpse(wrongCount, 1550);
             window.Sfx.play('bad');
-            sayInChat('NAYA', 'Masih ada bagian kosong! Munculkan pop-up untuk mengisi Bagian 1 dan Bagian 2 dulu.', '07_curiga', 'tense');
+            window.spawnFxBurst('#ff7088', 18, 0.5, 0.45);
+            const gameEl = document.getElementById('game');
+            if (gameEl) {
+                gameEl.classList.remove('shake-screen');
+                void gameEl.offsetWidth;
+                gameEl.classList.add('shake-screen');
+            }
+            window.StageUI.pulse('bad', 'Oversharing!');
+            sayInChat('SI DUA MULUT', `Bagian ${slot} terlalu terbuka! ${opt.reason}`, '04_cemas', 'afraid');
+
+            if (wrongCount >= 5) {
+                updateHudAndMeters();
+                triggerBlackoutAdvance();
+                return;
+            }
+        }
+
+        updateHudAndMeters();
+    }
+
+    function confirmStage2() {
+        const filled = [1, 2, 3, 4, 5].filter((s) => Boolean(chosen[s])).length;
+        if (filled < 5 && wrongCount < 5) {
+            window.Sfx.play('bad');
+            sayInChat('NAYA', 'Masih ada bagian paragraf yang kosong! Lengkapi semua 5 bagian dulu.', '07_curiga', 'tense');
             return;
         }
 
         isLocked = true;
-        document.getElementById('slot1Btn').disabled = true;
-        document.getElementById('slot2Btn').disabled = true;
+        clearMonsterTimers();
+        clearAmbientTimer();
+        const bgm = document.getElementById('stage2Bgm');
+        if (bgm) bgm.pause();
+
+        for (let s = 1; s <= 5; s++) {
+            const b = document.getElementById(`slot${s}Btn`);
+            if (b) b.disabled = true;
+            delete slotPairs[s];
+        }
         document.getElementById('resetBtn').disabled = true;
 
-        let good = 0;
-        [1, 2].forEach((slot) => {
-            const btn = document.getElementById(`slot${slot}Btn`);
-            if (chosen[slot].safe) {
-                good++;
-                btn.classList.add('is-safe-reveal');
-            } else {
-                btn.classList.add('is-danger-reveal');
-            }
-        });
+        const safeCount = [1, 2, 3, 4, 5].filter((s) => chosen[s] && chosen[s].safe).length;
+        const score = safeCount * 20;
+        window.MiniGame.saveStageScore(2, score);
+        window.StageUI.reactMonster(safeCount / 5);
 
-        const qScore = good * 10; // 5 soal x 20 poin = 100 poin maksimal
-        questionScores[currentQIdx] = qScore;
-
-        if (good === 2) {
-            if (!hintActiveForQuestion && hintCharge < MAX_HINT_CHARGE) {
-                hintCharge++;
-            }
-            window.Sfx.play('good');
-            window.StageUI.pulse('good', 'Soal Sempurna!');
-            sayInChat('NAYA', 'Berhasil! Kedua bagian aman dari jebakan Si Dua Mulut.', '11_lega', 'happy');
-        } else if (good === 1) {
-            privasiHp = Math.max(20, privasiHp - 15);
-            window.Sfx.play('bad');
-            window.StageUI.pulse('bad', 'Masih ada celah!');
-            sayInChat('NAYA', 'Ada satu bagian yang terjebak! Aku harus lebih teliti di soal berikutnya.', '04_cemas', 'tense');
+        if (safeCount === 5) {
+            document.getElementById('monEmotion').textContent = 'HANCUR';
+            sayInChat('NAYA', 'Sempurna! Kelima bagian paragraf aman dan Si Dua Mulut tidak bisa menjebakku.', '11_lega', 'happy');
+        } else if (safeCount >= 3) {
+            document.getElementById('monEmotion').textContent = 'TERGUNCANG';
+            sayInChat('NAYA', `${safeCount} dari 5 bagian sudah aman, tapi masih ada celah privasi yang harus kuperbaiki.`, '12_melawan', 'tense');
         } else {
-            privasiHp = Math.max(10, privasiHp - 25);
-            window.Sfx.play('lose');
-            window.StageUI.pulse('bad', 'Terjebak!');
-            sayInChat('NAYA', 'Aduh, dua-duanya membocorkan data sensitif! Si Dua Mulut tertawa...', '02_menangis_kilas_balik', 'afraid');
+            document.getElementById('monEmotion').textContent = 'MENANG';
+            sayInChat('NAYA', 'Aduh, terlalu banyak informasi pribadi yang bocor di caption ini...', '02_menangis_kilas_balik', 'afraid');
         }
-
-        document.getElementById('dangerTint').style.opacity = privasiHp <= 40 ? '0.4' : (privasiHp <= 70 ? '0.2' : '0');
-
-        const totalScore = questionScores.reduce((acc, v) => acc + (v || 0), 0);
-        window.MiniGame.saveStageScore(2, totalScore);
 
         const fb = document.getElementById('feedbackBox');
         fb.hidden = false;
-        fb.innerHTML = `
-            <div><strong>Hasil Soal ${currentQIdx + 1}/5: ${good} dari 2 aman (+${qScore} poin, Total Stage 2: ${totalScore}/100)</strong></div>
-            <div class="stage2-fb-item ${chosen[1].safe ? 'is-ok' : 'is-bad'}">
-                <strong>Bagian 1 (${chosen[1].safe ? 'Aman' : 'Oversharing'}):</strong> ${chosen[1].reason}
-            </div>
-            <div class="stage2-fb-item ${chosen[2].safe ? 'is-ok' : 'is-bad'}">
-                <strong>Bagian 2 (${chosen[2].safe ? 'Aman' : 'Oversharing'}):</strong> ${chosen[2].reason}
-            </div>
-        `;
+        fb.innerHTML = `<div><strong>Hasil Paragraf: ${safeCount}/5 bagian aman (Skor: ${score}/100)</strong></div>` +
+            [1, 2, 3, 4, 5].map((s) => {
+                const c = chosen[s];
+                if (!c) return `<div class="stage2-fb-item is-bad"><strong>Bagian ${s}:</strong> Belum diisi.</div>`;
+                return `<div class="stage2-fb-item ${c.safe ? 'is-ok' : 'is-bad'}"><strong>Bagian ${s} (${c.safe ? 'Aman' : 'Oversharing'}):</strong> ${c.reason}</div>`;
+            }).join('');
 
         document.getElementById('confirmBtn').hidden = true;
         document.getElementById('resetBtn').hidden = true;
         document.getElementById('retryBtn').hidden = false;
+        document.getElementById('nextStageBtn').hidden = false;
+        updateHudAndMeters();
+    }
 
-        const isLast = currentQIdx >= stage2Questions.length - 1;
-        if (isLast) {
-            window.StageUI.reactMonster(totalScore / 100);
-            document.getElementById('monEmotion').textContent = totalScore >= 80 ? 'HANCUR' : 'TERGUNCANG';
-            document.getElementById('nextStageBtn').hidden = false;
-        } else {
-            document.getElementById('nextQuestionBtn').hidden = false;
+    function resetStage2() {
+        isLocked = false;
+        wrongCount = 0;
+        hintCharge = 0;
+        hintArmed = false;
+        activeSlot = null;
+        for (let s = 1; s <= 5; s++) {
+            chosen[s] = null;
+            delete slotPairs[s];
         }
 
-        updateProgressAndCards();
+        renderParagraph(true);
+        for (let s = 1; s <= 5; s++) updateSlotUI(s, false);
+        updateBackgroundArsiran(0);
+        hideMonsterNow();
+        window.StageUI.resetMonster();
+        flipBook();
+
+        document.getElementById('monEmotion').textContent = 'MENGINTAI';
+        document.getElementById('feedbackBox').hidden = true;
+        document.getElementById('confirmBtn').hidden = false;
+        document.getElementById('resetBtn').hidden = false;
+        document.getElementById('resetBtn').disabled = false;
+        document.getElementById('retryBtn').hidden = true;
+        document.getElementById('nextStageBtn').hidden = true;
+
+        updateHudAndMeters();
+        syncBgm(window.Sfx.isMuted(), isPaused);
+        scheduleNextPeek();
+        scheduleNextAmbient();
+        sayInChat('NAYA', 'Lengkapi 5 bagian kosong di paragraf ini lewat dua pop-up pilihan. Jangan sampai terjebak!', '06_pegang_ponsel', 'normal');
     }
 
     function openGuideModal() {
@@ -1094,13 +1171,46 @@
     }
 
     function renderGuideSlide() {
-        const slide = guideSlides[guideIndex];
-        document.getElementById('guideStepMeta').textContent = `Briefing ${guideIndex + 1} / ${guideSlides.length} — Klik kotak dialog untuk lanjut`;
-        document.getElementById('guideSay').textContent = slide.text;
-        document.getElementById('guideCursor').hidden = false;
+        const slide = guideSlides[guideIndex] || guideSlides[0];
+        const actionHint = guideIndex >= guideSlides.length - 1 ? 'Klik kotak dialog untuk mulai!' : 'Klik kotak dialog untuk lanjut';
+        document.getElementById('guideStepMeta').textContent = `Briefing ${guideIndex + 1} / ${guideSlides.length} — ${actionHint}`;
+        if (window.OmoriChat && typeof window.OmoriChat.speak === 'function') {
+            window.OmoriChat.speak(
+                document.getElementById('guideSay'),
+                document.getElementById('guideSpeaker'),
+                document.getElementById('guideCursor'),
+                slide.speaker,
+                slide.text,
+                {
+                    voice: 'talk',
+                    mood: slide.mood,
+                    speed: 19
+                }
+            );
+        } else {
+            document.getElementById('guideSay').textContent = slide.text;
+            document.getElementById('guideCursor').hidden = false;
+        }
+    }
+
+    function closeGuideModal() {
+        if (window.OmoriChat && window.OmoriChat.isTyping()) {
+            window.OmoriChat.complete();
+        }
+        guideShownOnce = true;
+        document.getElementById('stage2GuideModal').hidden = true;
+        window.Sfx.play('click');
+        syncBgm(window.Sfx.isMuted(), isPaused);
+        scheduleNextPeek();
+        scheduleNextAmbient();
+        sayInChat('NAYA', 'Lengkapi 5 bagian kosong di paragraf ini lewat dua pop-up pilihan. Jangan sampai terjebak!', '06_pegang_ponsel', 'normal');
     }
 
     function advanceGuideSlide() {
+        if (window.OmoriChat && window.OmoriChat.isTyping()) {
+            window.OmoriChat.complete();
+            return;
+        }
         window.Sfx.play('click');
         if (guideIndex < guideSlides.length - 1) {
             guideIndex++;
@@ -1110,12 +1220,9 @@
         }
     }
 
-    function closeGuideModal() {
-        guideShownOnce = true;
-        document.getElementById('stage2GuideModal').hidden = true;
-    }
-
     window.onStageEnter = () => {
+        stageEntered = true;
+        syncBgm(window.Sfx.isMuted(), isPaused);
         const curtains = document.getElementById('stageCurtains');
         if (curtains) {
             curtains.hidden = false;
@@ -1128,39 +1235,47 @@
             });
             setTimeout(() => {
                 curtains.hidden = true;
-                if (!guideShownOnce) openGuideModal();
-            }, 1050);
+                flipBook();
+                renderParagraph(true);
+                for (let s = 1; s <= 5; s++) updateSlotUI(s, false);
+                if (!guideShownOnce) {
+                    openGuideModal();
+                } else {
+                    scheduleNextPeek();
+                    scheduleNextAmbient();
+                }
+            }, 1080);
         } else if (!guideShownOnce) {
             openGuideModal();
         }
     };
 
-    window.onStageReset = resetAllStage2;
+    window.onStageReset = resetStage2;
 
     document.addEventListener('DOMContentLoaded', () => {
         buildBgArsiran();
-        resetAllStage2();
-
-        document.getElementById('drawPopupBtn').onclick = () => {
-            const targetSlot = !chosen[1] ? 1 : (!chosen[2] ? 2 : 1);
-            openBlindPopup(targetSlot);
-        };
+        resetStage2();
 
         document.getElementById('hintSkillBtn').onclick = () => {
-            if (isLocked || hintCharge < MAX_HINT_CHARGE || hintActiveForQuestion) return;
+            if (isLocked || hintCharge < MAX_HINT_CHARGE || hintArmed) return;
+            const hasRemaining = [1, 2, 3, 4, 5].some((s) => !chosen[s] || !chosen[s].safe);
+            if (!hasRemaining) {
+                sayInChat('NAYA', 'Semua bagian sudah aman!', '11_lega', 'happy');
+                return;
+            }
             hintCharge = 0;
-            hintActiveForQuestion = true;
-            window.Sfx.play('lantern');
-            window.StageUI.pulse('good', 'Hint Aktif!');
+            hintArmed = true;
+            for (let s = 1; s <= 5; s++) updateSlotUI(s, false);
             updateHintUI();
-            sayInChat('NAYA', 'Hint Radar menyala! Sekarang setiap pop-up di soal ini akan langsung ditandai apakah aman atau jebakan.', '12_melawan', 'happy');
+            window.Sfx.play('lantern');
+            window.spawnFxBurst('#f5d061', 18, 0.25, 0.65);
+            window.StageUI.pulse('good', 'Hint Siap!');
+            sayInChat('NAYA', 'Lentera Hint menyala! Klik bagian kosong mana pun (misal Bagian 5) untuk melihat pilihan yang aman.', '12_melawan', 'happy');
         };
 
-        document.getElementById('acceptPopupBtn').onclick = acceptPopupCandidate;
-        document.getElementById('rejectPopupBtn').onclick = rejectPopupCandidate;
-        document.getElementById('closeModalBtn').onclick = closeBlindPopup;
+        document.getElementById('closeModalBtn').onclick = closeDualPopup;
         document.getElementById('wordPopupModal').onclick = (e) => {
-            if (e.target.id === 'wordPopupModal') closeBlindPopup();
+            if (e.target.id === 'wordPopupModal') closeDualPopup();
         };
 
         document.getElementById('openGuideBtn').onclick = () => {
@@ -1174,31 +1289,23 @@
                 advanceGuideSlide();
             }
         };
-        document.getElementById('skipGuideBtn').onclick = closeGuideModal;
+        document.getElementById('skipGuideBtn').onclick = () => {
+            window.Sfx.play('click');
+            closeGuideModal();
+        };
         document.getElementById('stage2GuideModal').onclick = (e) => {
             if (e.target.id === 'stage2GuideModal') closeGuideModal();
         };
 
         document.getElementById('resetBtn').onclick = () => {
             window.Sfx.play('erase');
-            resetCurrentQuestion();
+            resetStage2();
         };
         document.getElementById('retryBtn').onclick = () => {
             window.Sfx.play('click');
-            if (currentQIdx >= stage2Questions.length - 1 && isLocked) {
-                resetAllStage2();
-            } else {
-                questionScores[currentQIdx] = undefined;
-                resetCurrentQuestion();
-            }
+            resetStage2();
         };
-        document.getElementById('nextQuestionBtn').onclick = () => {
-            window.Sfx.play('good');
-            hintActiveForQuestion = false;
-            currentQIdx++;
-            resetCurrentQuestion();
-        };
-        document.getElementById('confirmBtn').onclick = confirmCurrentQuestion;
+        document.getElementById('confirmBtn').onclick = confirmStage2;
 
         document.getElementById('dialog').onclick = () => {
             if (window.OmoriChat && window.OmoriChat.isTyping()) {
@@ -1212,15 +1319,16 @@
         };
 
         const triggerMonsterLine = () => {
+            flashMonsterGlimpse(Math.min(5, wrongCount), 1550);
             window.StageUI.pulse('bad');
-            sayInChat('SI DUA MULUT', 'Makin tinggi soalnya, makin manis jebakanku... Yakin kamu bisa membedakannya?', '04_cemas', 'tense');
+            sayInChat('SI DUA MULUT', 'Dua pilihan di pop-up itu terlihat mirip bukan? Salah sedikit saja aku akan mendekat!', '04_cemas', 'tense');
         };
         document.getElementById('mon').onclick = triggerMonsterLine;
         document.getElementById('monsterCard').onclick = triggerMonsterLine;
 
         document.getElementById('nayaCard').onclick = () => {
             window.StageUI.pulse('good');
-            sayInChat('NAYA', 'Fokus! Jawab 3 soal dengan benar penuh agar Hint Radar bisa membantu di soal tersulit.', '12_melawan', 'normal');
+            sayInChat('NAYA', 'Baca setiap pop-up dengan teliti sebelum dimasukkan ke paragraf.', '12_melawan', 'normal');
         };
     });
 </script>
