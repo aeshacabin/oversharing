@@ -22,9 +22,12 @@ window.GAME_ASSETS = {
         "tudung": "/assets/tubuh/tudung.png"
     },
     mon: {
-        "1_lidah_tinta": "/assets/monster/1_lidah_tinta_omori.png",
-        "1_lidah_tinta_omori": "/assets/monster/1_lidah_tinta_omori.png",
-        "2_si_dua_mulut": "/assets/monster/2_si_dua_mulut.png",
+        "1_lidah_tinta": "/assets/monster/1_lidah_tinta_v2.png",
+        "1_lidah_tinta_v1": "/assets/monster/1_lidah_tinta_v1.png",
+        "1_lidah_tinta_v2": "/assets/monster/1_lidah_tinta_v2.png",
+        "2_si_dua_mulut": "/assets/monster/2_si_dua_mulut_v2.png",
+        "2_si_dua_mulut_v1": "/assets/monster/2_si_dua_mulut_v1.png",
+        "2_si_dua_mulut_v2": "/assets/monster/2_si_dua_mulut_v2.png",
         "3_mata_pengintai": "/assets/monster/3_mata_pengintai.png",
         "4_gema": "/assets/monster/4_gema.png"
     },

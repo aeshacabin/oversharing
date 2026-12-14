@@ -49,7 +49,7 @@
         <div class="omori-mon-wrap">
             <img id="mon"
                  class="omori-center-mon"
-                 src="{{ asset('assets/monster/1_lidah_tinta_omori.png') }}"
+                 src="{{ asset('assets/monster/1_lidah_tinta_v2.png') }}"
                  alt="Monster Lidah Tinta"
                  title="Klik untuk mendengar bisikan Lidah Tinta">
         </div>
@@ -126,7 +126,7 @@
             <div class="sticky-tape" aria-hidden="true"></div>
             <div class="emotion-tag mood-monster" id="monEmotion">MENGINTAI</div>
             <div class="card-portrait">
-                <img src="{{ asset('assets/monster/1_lidah_tinta_omori.png') }}" alt="Lidah Tinta">
+                <img src="{{ asset('assets/monster/1_lidah_tinta_v2.png') }}" alt="Lidah Tinta">
             </div>
             <div class="omori-card-name">LIDAH TINTA</div>
             <div class="omori-stat-strip">
