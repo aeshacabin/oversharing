@@ -399,6 +399,34 @@ window.MiniGame = {
         localStorage.setItem(this.STORAGE_KEY, JSON.stringify(scores));
         localStorage.setItem(this.DONE_KEY, JSON.stringify(done));
         this.renderHud(window.CURRENT_STAGE);
+        this.syncToServer(false);
+    },
+
+    async syncToServer(isFinal = false) {
+        if (!window.GAME_LOG_ENDPOINT) return null;
+        const tokenEl = document.querySelector('meta[name="csrf-token"]');
+        const csrf = tokenEl ? tokenEl.getAttribute('content') : '';
+        try {
+            const res = await fetch(window.GAME_LOG_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrf || ''
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    scores: this.getScores(),
+                    done: this.getDoneMap(),
+                    reviews: this.getStageReviews(),
+                    is_final: Boolean(isFinal)
+                })
+            });
+            if (!res.ok) return null;
+            return await res.json();
+        } catch (e) {
+            return null;
+        }
     },
 
     getTotalScore() {

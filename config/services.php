@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'python' => [
+        'binary' => env('PYTHON_BINARY', 'python'),
+        'script' => base_path('python/awareness_logger.py'),
+    ],
+
 ];

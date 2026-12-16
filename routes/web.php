@@ -18,3 +18,6 @@ Route::get('/stage/{stage}', [GameController::class, 'show'])
     ->name('stage.show');
 
 Route::get('/result', [GameController::class, 'result'])->name('game.result');
+
+Route::post('/game-log/score', [GameController::class, 'storeStageLog'])->name('game.log.score');
+Route::get('/game-log', [GameController::class, 'logs'])->name('game.log.index');

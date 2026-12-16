@@ -234,6 +234,7 @@
                     <p class="result-score-note" id="endingScoreText">
                         Skor akhir 0 dari 400. Sebelum posting, tanyakan: bisakah ini dipakai untuk menemukanku, menipuku, atau merugikan orang lain?
                     </p>
+                    <div id="awarenessBadge" style="margin-top:4px;padding:8px 12px;border:2px solid #58507a;background:#141122;color:#ebe7f7;font-size:13.5px;box-shadow:0 0 0 2px #000">Menilai kategori awareness...</div>
                 </div>
             </div>
 
@@ -304,6 +305,20 @@
 
         window.Sfx.play(win ? 'win' : 'lose');
         window.spawnFxBurst(win ? '#ffd8a0' : '#ff8098', 30, 0.5, 0.38);
+
+        const badgeEl = document.getElementById('awarenessBadge');
+        if (badgeEl) {
+            badgeEl.innerHTML = win
+                ? '<strong class="ok">Kategori: Aware terhadap Oversharing</strong>'
+                : '<strong class="bad">Kategori: Tidak Aware terhadap Oversharing</strong>';
+        }
+        window.MiniGame.syncToServer(true).then((res) => {
+            if (!badgeEl || !res || !res.ok) return;
+            const cls = res.is_aware ? 'ok' : 'bad';
+            const levelText = res.awareness_level ? ` — ${res.awareness_level}` : '';
+            const logText = res.log_id ? ` (Tercatat ke database #${res.log_id})` : '';
+            badgeEl.innerHTML = `<strong class="${cls}">Kategori: ${res.awareness_category}</strong><span>${levelText}${logText}</span>`;
+        });
 
         const reviews = window.MiniGame.getStageReviews();
         const reviewBox = document.getElementById('stageReviewsBox');
