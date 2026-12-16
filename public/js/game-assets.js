@@ -4,15 +4,15 @@ window.GAME_ASSETS = {
         "02_menangis_kilas_balik": "/assets/potret/02_menangis_kilas_balik_v3.png",
         "03_takut_panik": "/assets/potret/03_takut_panik_v3.png",
         "04_cemas": "/assets/potret/04_cemas_v3.png",
-        "05_datar": "/assets/potret/05_datar.png",
-        "06_pegang_ponsel": "/assets/potret/06_pegang_ponsel.png",
-        "07_curiga": "/assets/potret/07_curiga.png",
-        "08_kaget_peringatan": "/assets/potret/08_kaget_peringatan.png",
-        "09_mendengarkan": "/assets/potret/09_mendengarkan.png",
-        "10_terganggu_audio": "/assets/potret/10_terganggu_audio.png",
-        "11_lega": "/assets/potret/11_lega.png",
+        "05_datar": "/assets/potret/01_trauma_awal_v3.png",
+        "06_pegang_ponsel": "/assets/potret/01_trauma_awal_v3.png",
+        "07_curiga": "/assets/potret/04_cemas_v3.png",
+        "08_kaget_peringatan": "/assets/potret/03_takut_panik_v3.png",
+        "09_mendengarkan": "/assets/potret/01_trauma_awal_v3.png",
+        "10_terganggu_audio": "/assets/potret/03_takut_panik_v3.png",
+        "11_lega": "/assets/potret/11_lega_v3.png",
         "12_melawan": "/assets/potret/12_melawan_v3.png",
-        "13_tekad_tamat": "/assets/potret/13_tekad_tamat.png"
+        "13_tekad_tamat": "/assets/potret/11_lega_v3.png"
     },
     body: {
         "berdiri": "/assets/tubuh/berdiri.png",
@@ -207,6 +207,16 @@ window.Sfx = (function () {
                     if (now - lastMonsterTalkTime < 48) return;
                     lastMonsterTalkTime = now;
                     tone(175 + Math.random() * 45, 0.045, 'sawtooth', 0.024, 0);
+                } else if (name === 'storyVoice') {
+                    const now = performance.now();
+                    if (now - lastTalkTime < 38) return;
+                    lastTalkTime = now;
+                    tone(196 + Math.random() * 14, 0.034, 'square', 0.022, 0);
+                    tone(147, 0.028, 'triangle', 0.018, 0);
+                } else if (name === 'titleSlam') {
+                    tone(110, 0.42, 'square', 0.05, 0);
+                    tone(220, 0.42, 'triangle', 0.045, 0);
+                    tone(164.81, 0.46, 'triangle', 0.035, 0.03);
                 } else if (name === 'scribble') {
                     noiseBurst(0.075, 1900, 0.055, 0, 2.2);
                     noiseBurst(0.075, 2400, 0.055, 0.085, 2.2);

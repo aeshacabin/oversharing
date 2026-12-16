@@ -59,7 +59,7 @@
                 <div class="sticky-tape" aria-hidden="true"></div>
                 <div class="emotion-tag mood-bimbang" id="nayaEmotion">NEUTRAL</div>
                 <div class="card-portrait mood-bimbang" id="nayaPortraitWrap">
-                    <img id="face" src="{{ asset('assets/potret/naya_omori_neutral.png') }}" alt="Naya">
+                    <img id="face" src="{{ asset('assets/potret/naya_stage_neutral.png') }}" alt="Naya">
                 </div>
                 <div class="omori-card-name">NAYA</div>
                 <div class="omori-stat-strip">
@@ -361,12 +361,12 @@
     let lastAmbientIdx = -1;
 
     const EMOTION_META = {
-        '06_pegang_ponsel':        { label: 'NEUTRAL', cls: 'mood-bimbang', mood: 'normal', img: '/assets/potret/naya_omori_neutral.png' },
-        '11_lega':                 { label: 'LEGA',    cls: 'mood-lega',    mood: 'happy',  img: '/assets/potret/naya_omori_happy.png' },
-        '12_melawan':              { label: 'MELAWAN', cls: 'mood-melawan', mood: 'tense',  img: '/assets/potret/naya_omori_happy.png' },
-        '07_curiga':               { label: 'CURIGA',  cls: 'mood-curiga',  mood: 'tense',  img: '/assets/potret/naya_omori_anxious.png' },
-        '04_cemas':                { label: 'CEMAS',   cls: 'mood-curiga',  mood: 'afraid', img: '/assets/potret/naya_omori_anxious.png' },
-        '02_menangis_kilas_balik': { label: 'TERLUKA', cls: 'mood-terluka', mood: 'afraid', img: '/assets/potret/naya_omori_afraid.png' }
+        '06_pegang_ponsel':        { label: 'NEUTRAL', cls: 'mood-bimbang', mood: 'normal', img: '/assets/potret/naya_stage_neutral.png' },
+        '11_lega':                 { label: 'LEGA',    cls: 'mood-lega',    mood: 'happy',  img: '/assets/potret/naya_stage_lega.png' },
+        '12_melawan':              { label: 'MELAWAN', cls: 'mood-melawan', mood: 'tense',  img: '/assets/potret/naya_stage_melawan.png' },
+        '07_curiga':               { label: 'CURIGA',  cls: 'mood-curiga',  mood: 'tense',  img: '/assets/potret/naya_stage_curiga.png' },
+        '04_cemas':                { label: 'CEMAS',   cls: 'mood-curiga',  mood: 'afraid', img: '/assets/potret/naya_stage_cemas.png' },
+        '02_menangis_kilas_balik': { label: 'TERLUKA', cls: 'mood-terluka', mood: 'afraid', img: '/assets/potret/naya_stage_terluka.png' }
     };
 
     function currentWords() {

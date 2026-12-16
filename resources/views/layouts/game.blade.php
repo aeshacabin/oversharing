@@ -301,7 +301,7 @@
                 </div>
 
                 <div id="dialog" class="box" aria-live="polite" title="Klik untuk menampilkan teks penuh">
-                    <img id="face" src="{{ asset('assets/potret/05_datar.png') }}" alt="Naya">
+                    <img id="face" src="{{ asset('assets/potret/01_trauma_awal_v3.png') }}" alt="Naya">
                     <div>
                         <b>Naya</b>
                         <p id="say">...</p>

@@ -1771,6 +1771,7 @@ figure img {
     background: transparent;
     object-fit: contain;
     object-position: bottom center;
+    image-rendering: pixelated;
     position: relative;
     z-index: 2;
     animation: turbBoil .54s steps(1) infinite;

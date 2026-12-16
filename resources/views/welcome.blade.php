@@ -754,145 +754,417 @@
             }
         }
 
-        /* Prolog / Story bergaya Start Page */
-        .story-wrap {
-            width: min(760px, 92vw);
+        /* Prolog / Story Sinematik bergaya Undertale Intro */
+        #game.story-cinema-mode {
+            background: #000000;
+        }
+
+        #game.story-cinema-mode #bg,
+        #game.story-cinema-mode #bgArsiranLayer,
+        #game.story-cinema-mode .omori-dark-vignette,
+        #game.story-cinema-mode .mist-layer,
+        #game.story-cinema-mode #fx,
+        #game.story-cinema-mode #emberCanvas {
+            opacity: 0;
+            transition: opacity 0.65s ease;
+        }
+
+        .ut-intro-wrap {
+            width: min(640px, 92vw);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 18px;
-            z-index: 5;
+            gap: 24px;
+            z-index: 6;
+            padding: 12px 0;
         }
 
-        .story-header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 8px;
-            animation: titleDropIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .story-panel {
-            width: 100%;
-            padding: 22px 24px;
-            background: rgba(10, 8, 18, 0.92);
-            border: 2px solid #e8e2f5;
-            box-shadow: 0 0 0 2px #000, 0 14px 34px rgba(0, 0, 0, 0.94);
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            animation: menuBarRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .story-body {
-            display: grid;
-            grid-template-columns: 200px minmax(0, 1fr);
-            gap: 22px;
-            align-items: center;
-            text-align: left;
-        }
-
-        .story-portrait-frame {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            background: #120e1e;
-            border: 2px solid #58507a;
-            box-shadow: 0 0 0 2px #000, 0 8px 20px rgba(0, 0, 0, 0.85);
+        .ut-frame {
+            width: min(520px, 88vw);
+            aspect-ratio: 16 / 10;
+            background: #07050f;
+            border: 3px solid #6b647d;
+            box-shadow: 0 0 0 3px #000, inset 0 0 36px rgba(0, 0, 0, 0.9);
             overflow: hidden;
-            display: grid;
-            place-items: center;
+            position: relative;
         }
 
-        .story-portrait-frame img {
+        .ut-scene {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            opacity: 1;
+            transition: opacity 0.55s ease;
+            filter: contrast(1.06) brightness(0.96);
+        }
+
+        .ut-story-art {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
             image-rendering: pixelated;
         }
 
-        .story-text-col {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            min-width: 0;
+        .ut-sprite {
+            position: absolute;
+            bottom: 6%;
+            width: auto;
+            height: 66%;
+            image-rendering: pixelated;
+            pointer-events: none;
+            z-index: 4;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.92));
         }
 
-        .story-meta {
+        .ut-sprite.is-naya {
+            z-index: 5;
+        }
+
+        .ut-sprite.is-bob {
+            animation: utNayaBob 2.2s ease-in-out infinite;
+        }
+
+        .ut-sprite.is-shiver {
+            animation: utNayaShiver 2.6s steps(2) infinite;
+        }
+
+        .ut-sprite.is-fall {
+            bottom: auto;
+            top: 16%;
+            height: 64%;
+            animation: utFloatFall 4.2s ease-in-out infinite alternate;
+        }
+
+        .ut-sprite.is-bully {
+            z-index: 4;
+            opacity: 0.94;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.98));
+        }
+
+        .ut-sprite.is-mon-shadow {
+            z-index: 3;
+            opacity: 0.44;
+            filter: brightness(0.32) contrast(1.25) drop-shadow(0 0 12px rgba(0, 0, 0, 0.95));
+            animation: monsterBreath 4.2s ease-in-out infinite;
+        }
+
+        @keyframes utNayaBob {
+            0%, 100% { transform: translateX(-50%) translateY(0px); }
+            50%      { transform: translateX(-50%) translateY(-4px); }
+        }
+
+        @keyframes utNayaShiver {
+            0%, 100% { transform: translateX(-50%) translate(0px, 0px); }
+            25%      { transform: translateX(-50%) translate(-1px, 1px); }
+            50%      { transform: translateX(-50%) translate(1px, 0px); }
+            75%      { transform: translateX(-50%) translate(0px, -1px); }
+        }
+
+        @keyframes utFloatFall {
+            0%   { transform: translate(-50%, -6px) rotate(-3deg); }
+            100% { transform: translate(-50%, 8px) rotate(3deg); }
+        }
+
+        .ut-whisper-ring {
+            position: absolute;
+            left: 38%;
+            top: 44%;
+            width: 36px;
+            height: 36px;
+            border: 2px solid rgba(164, 206, 255, 0.72);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            animation: utRippleOut 2.2s ease-out infinite;
+        }
+
+        .ut-whisper-ring.delay-2 {
+            animation-delay: 1.1s;
+        }
+
+        @keyframes utRippleOut {
+            0%   { width: 28px; height: 28px; opacity: 0.85; }
+            100% { width: 170px; height: 170px; opacity: 0; }
+        }
+
+        .ut-paper-scrap {
+            position: absolute;
+            width: 14px;
+            height: 18px;
+            background: #e6e0ec;
+            border: 2px solid #2b253d;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+            z-index: 3;
+            opacity: 0.85;
+            animation: utPaperDrift 3.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes utPaperDrift {
+            0%   { transform: translateY(0px) rotate(-14deg); }
+            100% { transform: translateY(-10px) rotate(12deg); }
+        }
+
+        .ut-mini-lantern {
+            position: absolute;
+            left: 66%;
+            top: 34%;
+            width: 18px;
+            height: 24px;
+            background: #fff2b2;
+            border: 3px solid #2a1e18;
+            box-shadow: 0 0 18px rgba(255, 210, 118, 0.9), 0 0 42px rgba(255, 185, 84, 0.55);
+            z-index: 4;
+            animation: utLanternPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes utLanternPulse {
+            0%, 100% { transform: scale(1); opacity: 0.88; }
+            50%      { transform: scale(1.1); opacity: 1; }
+        }
+
+        .ut-mote {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(235, 228, 250, 0.78);
+            z-index: 6;
+            pointer-events: none;
+            animation: utPaperDrift 3.2s ease-in-out infinite alternate;
+        }
+
+        .ut-scene.is-fading {
+            opacity: 0;
+        }
+
+        .ut-scene::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 8;
+            background:
+                radial-gradient(ellipse at 50% 48%, transparent 38%, rgba(8, 3, 1, 0.88) 100%),
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0) 0px,
+                    rgba(0, 0, 0, 0) 2px,
+                    rgba(0, 0, 0, 0.24) 3px,
+                    rgba(0, 0, 0, 0.24) 4px
+                );
+        }
+
+        .ut-layer-bg {
+            position: absolute;
+            inset: -6%;
+            width: 112%;
+            height: 112%;
+            object-fit: cover;
+            image-rendering: pixelated;
+            opacity: 0.72;
+        }
+
+        .ut-layer-hero {
+            position: absolute;
+            left: 50%;
+            bottom: 4%;
+            transform: translateX(-50%);
+            height: 76%;
+            width: auto;
+            image-rendering: pixelated;
+            z-index: 4;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.95));
+        }
+
+        .ut-layer-hero.is-left {
+            left: 34%;
+            height: 74%;
+        }
+
+        .ut-layer-mon {
+            position: absolute;
+            bottom: 8%;
+            height: 62%;
+            width: auto;
+            image-rendering: pixelated;
+            opacity: 0.78;
+            z-index: 3;
+            filter: contrast(1.25) brightness(0.76) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+        }
+
+        .ut-layer-portrait {
+            position: absolute;
+            right: 8%;
+            top: 14%;
+            width: 92px;
+            height: 92px;
+            object-fit: cover;
+            image-rendering: pixelated;
+            border: 2px solid #f0b26a;
+            box-shadow: 0 0 0 2px #000, 0 8px 18px rgba(0, 0, 0, 0.9);
+            z-index: 5;
+        }
+
+        .ut-lantern-halo {
+            position: absolute;
+            left: 34%;
+            top: 46%;
+            transform: translate(-50%, -50%);
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 206, 118, 0.48) 0%, rgba(255, 160, 64, 0.14) 52%, transparent 74%);
+            z-index: 2;
+        }
+
+        .ut-dialogue-box {
+            width: min(540px, 88vw);
+            min-height: 5.4em;
+            cursor: pointer;
+            text-align: left;
+            padding: 4px 6px;
+        }
+
+        .ut-dialogue-text {
+            font-size: clamp(18px, 2.2vw, 22px);
+            line-height: 1.78;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+            text-shadow: 2px 2px 0 #000;
+            margin: 0;
+        }
+
+        .ut-footer-bar {
+            width: min(540px, 88vw);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(174, 180, 204, 0.2);
+            gap: 12px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        .story-speaker {
+        .ut-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .ut-dot {
+            width: 8px;
+            height: 8px;
+            border: 1px solid #8a755c;
+            background: transparent;
+        }
+
+        .ut-dot.is-active {
+            background: #f5b96b;
+            border-color: #f5b96b;
+            box-shadow: 0 0 8px rgba(245, 185, 107, 0.65);
+        }
+
+        .ut-hint {
+            font-size: 12px;
+            color: #9e96ad;
+            letter-spacing: 0.05em;
+        }
+
+        .ut-skip-btn {
+            background: transparent;
+            color: #c9c2d8;
+            border: 1.5px solid #58507a;
+            padding: 5px 12px;
             font-size: 12px;
             font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+        }
+
+        .ut-skip-btn:hover {
+            border-color: #f5b96b;
+            color: #ffffff;
+            background: rgba(245, 185, 107, 0.1);
+        }
+
+        .ut-title-slam {
+            position: fixed;
+            inset: 0;
+            background: #000000;
+            z-index: 40;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            opacity: 1;
+            transition: opacity 0.32s ease;
+            animation: utTitleFadeIn 0.35s ease;
+        }
+
+        .ut-title-slam.is-exiting {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .ut-title-content {
+            opacity: 0;
+            animation: utTitleReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+        }
+
+        @keyframes utTitleReveal {
+            from { opacity: 0; transform: scale(1.06); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .ut-space-prompt {
+            margin-top: 34px;
+            font-size: 13px;
             letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: #ff9eb1;
-            background: #61192e;
-            border: 1.5px solid #ff5c7c;
-            padding: 3px 9px;
-            box-shadow: 0 0 0 2px #000;
+            color: #e2dcf0;
+            opacity: 0;
+            animation: utPromptBlink 1.5s ease-in-out 0.9s infinite;
         }
 
-        .story-progress {
-            font-size: 12px;
-            color: #aeb4cc;
+        @keyframes utPromptBlink {
+            0%, 100% { opacity: 0.28; }
+            50%      { opacity: 0.96; }
+        }
+
+        @keyframes utTitleFadeIn {
+            from { opacity: 0; transform: scale(1.04); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .ut-title-slam h2 {
+            font-size: clamp(44px, 7vw, 78px);
             letter-spacing: 0.08em;
+            color: #ffffff;
+            margin: 0;
+            text-shadow: 0 0 24px rgba(255, 122, 149, 0.4);
         }
 
-        .story-dialogue {
-            min-height: 5.2em;
-            font-size: 16.5px;
-            line-height: 1.65;
-            color: #f0ebf9;
-            cursor: pointer;
-            text-shadow: 1px 1px 0 #000;
-        }
-
-        .story-skip-hint {
-            font-size: 12px;
-            color: #8f8aa6;
-        }
-
-        .story-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(174, 180, 204, 0.2);
+        .ut-title-slam p {
+            margin: 10px 0 0;
+            font-size: 13px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #ff9eb1;
         }
 
         @media (max-width: 680px) {
-            .story-panel {
-                padding: 16px;
+            .ut-frame,
+            .ut-dialogue-box,
+            .ut-footer-bar {
+                width: 92vw;
             }
-
-            .story-body {
-                grid-template-columns: 1fr;
-                gap: 16px;
-                text-align: center;
+            .ut-layer-portrait {
+                width: 68px;
+                height: 68px;
             }
-
-            .story-portrait-frame {
-                width: min(190px, 54vw);
-                margin: 0 auto;
-            }
-
-            .story-footer {
-                flex-direction: column-reverse;
-                align-items: stretch;
-            }
-
-            .story-footer button {
-                width: 100%;
-                justify-content: center;
+            .ut-hint {
+                display: none;
             }
         }
 
@@ -1274,6 +1546,7 @@
 </svg>
 
 <div id="game">
+    <audio id="storyIntroBgm" src="{{ asset('assets/audio/undertale-intro.mp3') }}" preload="auto"></audio>
     <img id="bg" src="{{ asset('assets/latar/judul.png') }}" alt="">
     <svg id="bgArsiranLayer" class="bg-arsiran-layer" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="omori-dark-vignette" aria-hidden="true"></div>
@@ -1527,10 +1800,12 @@
     const AUTO_START_STORY = @json((bool) session('start_story', false));
 
     const STORY = [
-        ['01_trauma_awal', 'Dulu, setiap kali kesepian, Naya menumpahkan segalanya ke ruang publik: suasana hati, lokasi, konflik keluarga, rahasia.'],
-        ['02_menangis_kilas_balik', 'Satu unggahan yang terlalu terbuka memicu kejaran, fitnah, dan pengkhianatan.'],
-        ['03_takut_panik', 'Kini setiap godaan untuk bercerita tanpa batas menjelma monster.'],
-        ['12_melawan', 'Empat monster menunggu di dalam labirin. Kali ini Naya memilih melawan.']
+        ['story_01_ceria', 'Dahulu, Naya adalah siswi yang ceria dan ramah. Banyak orang menyukainya dan ingin menjadi temannya.'],
+        ['story_02_rahasia', 'Namun suatu hari, ia tak sengaja membocorkan rahasia yang dipercayakan sahabatnya.'],
+        ['story_03_fitnah', 'Kecewa, sahabatnya berbalik menyebarkan fitnah. Naya pun menjadi korban perundungan akibat oversharing itu.'],
+        ['story_04_menyendiri', 'Tak kuat menahan luka dan cemoohan, ia mengurung diri di rumah—merenung seorang diri dalam sunyi.'],
+        ['story_05_terlelap', 'Hingga rasa lelah membuatnya terlelap... dan terjebak di dalam dunia gelap yang dibentuk pikirannya sendiri.'],
+        ['story_06_labirin', 'Di ujung kegelapan, ia membuka mata. Hanya ada satu jalan pulang—menghadapi bayangan di dalam kepalanya.']
     ];
 
     function updateSfxBtn() {
@@ -1542,6 +1817,15 @@
     sfxBtn.onclick = () => {
         window.Sfx.toggle();
         updateSfxBtn();
+        const storyBgm = document.getElementById('storyIntroBgm');
+        if (storyBgm && currentScreen === 'story') {
+            if (window.Sfx.isMuted()) {
+                storyBgm.pause();
+            } else {
+                storyBgm.volume = 0.55;
+                storyBgm.play().catch(() => {});
+            }
+        }
     };
 
     infoBtn.onclick = () => {
@@ -1587,6 +1871,7 @@
     }
 
     function renderTitle() {
+        leaveStoryMode();
         currentScreen = 'title';
         stopTypewriter();
         setScene('judul');
@@ -1625,62 +1910,359 @@
         document.getElementById('btnGallery').onclick = () => { window.Sfx.play('click'); renderGallery(); };
     }
 
+    let storyAutoTimer = null;
+    let storyFadeTimer = null;
+    let storyUnlockHandler = null;
+    let storyKeyHandler = null;
+    let storySlamActive = false;
+
+    const STORY_PANELS = [
+        () => `
+            <img class="ut-story-art" src="{{ asset('assets/story/story_01_ceria.png') }}" alt="Ilustrasi Prolog 1">
+            <span class="ut-mote" style="left:16%;top:28%"></span>
+            <span class="ut-mote" style="left:64%;top:22%;animation-delay:.7s"></span>
+            <span class="ut-mote" style="left:82%;top:40%;animation-delay:1.3s"></span>
+        `,
+        () => `
+            <img class="ut-story-art" src="{{ asset('assets/story/story_02_rahasia.png') }}" alt="Ilustrasi Prolog 2">
+            <span class="ut-mote" style="left:24%;top:36%"></span>
+            <span class="ut-mote" style="left:70%;top:28%;animation-delay:.9s"></span>
+        `,
+        () => `
+            <img class="ut-story-art" src="{{ asset('assets/story/story_03_fitnah.png') }}" alt="Ilustrasi Prolog 3">
+            <span class="ut-mote" style="left:22%;top:74%"></span>
+            <span class="ut-mote" style="left:78%;top:72%;animation-delay:.9s"></span>
+        `,
+        () => `
+            <img class="ut-story-art" src="{{ asset('assets/story/story_04_menyendiri.png') }}" alt="Ilustrasi Prolog 4">
+            <span class="ut-mote" style="left:26%;top:52%"></span>
+            <span class="ut-mote" style="left:36%;top:66%;animation-delay:.8s"></span>
+        `,
+        () => `
+            <img class="ut-story-art" src="{{ asset('assets/story/story_05_terlelap.png') }}" alt="Ilustrasi Prolog 5">
+            <span class="ut-mote" style="left:20%;top:36%"></span>
+            <span class="ut-mote" style="left:60%;top:20%;animation-delay:.6s"></span>
+            <span class="ut-mote" style="left:72%;top:76%;animation-delay:1.2s"></span>
+        `,
+        () => `
+            <img class="ut-story-art" src="{{ asset('assets/story/story_06_labirin.png') }}" alt="Ilustrasi Prolog 6">
+            <span class="ut-mote" style="left:18%;top:76%"></span>
+            <span class="ut-mote" style="left:82%;top:78%;animation-delay:1.1s"></span>
+        `
+    ];
+
+    function clearStoryTimers() {
+        stopTypewriter();
+        if (storyAutoTimer) {
+            clearTimeout(storyAutoTimer);
+            storyAutoTimer = null;
+        }
+        if (storyFadeTimer) {
+            clearTimeout(storyFadeTimer);
+            storyFadeTimer = null;
+        }
+    }
+
+    function detachStoryListeners() {
+        if (storyKeyHandler) {
+            document.removeEventListener('keydown', storyKeyHandler);
+            storyKeyHandler = null;
+        }
+        if (storyUnlockHandler) {
+            window.removeEventListener('pointerdown', storyUnlockHandler);
+            window.removeEventListener('keydown', storyUnlockHandler);
+            storyUnlockHandler = null;
+        }
+    }
+
+    function stopStoryBgm(fadeMs = 350) {
+        const bgm = document.getElementById('storyIntroBgm');
+        if (!bgm) return;
+        if (bgm.paused || fadeMs <= 0) {
+            bgm.pause();
+            bgm.currentTime = 0;
+            return;
+        }
+        const startVol = bgm.volume || 0.55;
+        const start = performance.now();
+        const step = (now) => {
+            const p = Math.min(1, (now - start) / fadeMs);
+            bgm.volume = Math.max(0, startVol * (1 - p));
+            if (p < 1) {
+                requestAnimationFrame(step);
+            } else {
+                bgm.pause();
+                bgm.currentTime = 0;
+                bgm.volume = startVol;
+            }
+        };
+        requestAnimationFrame(step);
+    }
+
+    let storyBgmStarted = false;
+
+    function startStoryBgm(forceRestart = false) {
+        const bgm = document.getElementById('storyIntroBgm');
+        if (!bgm || window.Sfx.isMuted()) return;
+        bgm.muted = false;
+        if (forceRestart) {
+            bgm.currentTime = 0;
+        }
+        bgm.volume = 0.55;
+        bgm.loop = false;
+        storyBgmStarted = true;
+        const attempt = bgm.play();
+        if (attempt && typeof attempt.catch === 'function') {
+            attempt.catch(() => {
+                if (storyUnlockHandler) return;
+                storyUnlockHandler = () => {
+                    if (currentScreen !== 'story' || window.Sfx.isMuted()) return;
+                    bgm.muted = false;
+                    bgm.volume = 0.55;
+                    bgm.play().catch(() => {});
+                    if (storyUnlockHandler) {
+                        window.removeEventListener('pointerdown', storyUnlockHandler);
+                        window.removeEventListener('keydown', storyUnlockHandler);
+                        storyUnlockHandler = null;
+                    }
+                };
+                window.addEventListener('pointerdown', storyUnlockHandler, { once: true });
+                window.addEventListener('keydown', storyUnlockHandler, { once: true });
+            });
+        }
+    }
+
+    function leaveStoryMode() {
+        clearStoryTimers();
+        detachStoryListeners();
+        stopStoryBgm(0);
+        storySlamActive = false;
+        storyBgmStarted = false;
+        const gameEl = document.getElementById('game');
+        if (gameEl) gameEl.classList.remove('story-cinema-mode');
+        const slam = document.getElementById('utTitleSlam');
+        if (slam) slam.remove();
+        const gate = document.getElementById('utOpeningGate');
+        if (gate) gate.remove();
+    }
+
+    function typeStoryUndertale(el, fullText, onDone) {
+        stopTypewriter();
+        if (!el) return;
+        if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+            el.textContent = fullText;
+            if (typeof onDone === 'function') onDone();
+            return;
+        }
+        el.textContent = '';
+        el.classList.add('typing');
+        let idx = 0;
+        const reveal = () => {
+            if (idx >= fullText.length) {
+                storyTimer = null;
+                el.classList.remove('typing');
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+            const ch = fullText.charAt(idx++);
+            el.textContent = fullText.slice(0, idx);
+            if (ch.trim()) {
+                window.Sfx.play('storyVoice');
+            }
+            let delay = 46;
+            if (ch === '.' || ch === '!' || ch === '?') delay += 240;
+            else if (ch === ',' || ch === ':' || ch === ';') delay += 140;
+            storyTimer = setTimeout(reveal, delay);
+        };
+        reveal();
+    }
+
+    function exitStoryToStage1() {
+        clearStoryTimers();
+        detachStoryListeners();
+        stopStoryBgm(260);
+        navigateWithCurtains(STAGE_URLS[1]);
+    }
+
+    function showTitleSlamThenEnterStage() {
+        if (storySlamActive || isTransitioning) return;
+        storySlamActive = true;
+        clearStoryTimers();
+        detachStoryListeners();
+        stopStoryBgm(900);
+        window.Sfx.play('titleSlam');
+
+        const slam = document.createElement('div');
+        slam.id = 'utTitleSlam';
+        slam.className = 'ut-title-slam';
+        slam.innerHTML = '<div><h2>OVER/SHARE</h2><p>Pikir Sebelum Posting</p></div>';
+        document.body.appendChild(slam);
+
+        storyAutoTimer = setTimeout(() => {
+            navigateWithCurtains(STAGE_URLS[1]);
+        }, 2100);
+    }
+
+    function renderStoryIntroGate() {
+        leaveStoryMode();
+        currentScreen = 'story-gate';
+        menusEl.hidden = true;
+        pageEl.classList.remove('title-mode');
+        pageEl.innerHTML = '';
+
+        const gameEl = document.getElementById('game');
+        if (gameEl) gameEl.classList.add('story-cinema-mode');
+
+        const bgm = document.getElementById('storyIntroBgm');
+        if (bgm) {
+            bgm.preload = 'auto';
+            if (bgm.readyState === 0) bgm.load();
+        }
+
+        const gate = document.createElement('div');
+        gate.id = 'utOpeningGate';
+        gate.className = 'ut-title-slam';
+        gate.innerHTML = '<div class="ut-title-content"><h2>OVER/SHARE</h2><p>Pikir Sebelum Posting</p><div class="ut-space-prompt">Tekan [SPACE] untuk melanjutkan</div></div>';
+        document.body.appendChild(gate);
+
+        let gateTriggered = false;
+        const enterStoryboard = () => {
+            if (gateTriggered) return;
+            gateTriggered = true;
+
+            if (bgm && !window.Sfx.isMuted()) {
+                bgm.muted = true;
+                bgm.currentTime = 0;
+                const prime = bgm.play();
+                if (prime && typeof prime.then === 'function') {
+                    prime.then(() => {
+                        if (!storyBgmStarted) {
+                            bgm.pause();
+                            bgm.currentTime = 0;
+                        }
+                    }).catch(() => {});
+                }
+            }
+
+            window.Sfx.play('click');
+            detachStoryListeners();
+            gate.classList.add('is-exiting');
+            storyFadeTimer = setTimeout(() => {
+                gate.remove();
+                startStoryBgm(true);
+                renderStory(0);
+            }, 320);
+        };
+
+        detachStoryListeners();
+        storyKeyHandler = (e) => {
+            if (currentScreen !== 'story-gate') return;
+            if (e.code === 'Space' || e.key === ' ') {
+                e.preventDefault();
+                enterStoryboard();
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                exitStoryToStage1();
+            }
+        };
+        document.addEventListener('keydown', storyKeyHandler);
+    }
+
     function renderStory(index) {
+        clearStoryTimers();
         currentScreen = 'story';
         menusEl.hidden = true;
         pageEl.classList.remove('title-mode');
-        setScene(index === 1 || index === 2 ? 'luka' : 'judul');
         pageEl.style.cssText = '';
+
+        const gameEl = document.getElementById('game');
+        if (gameEl) gameEl.classList.add('story-cinema-mode');
+        if (index === 0 && !storyBgmStarted) {
+            startStoryBgm(false);
+        }
+
         const isLast = index >= STORY.length - 1;
+        const dotsHtml = STORY.map((_, i) => `<span class="ut-dot ${i === index ? 'is-active' : ''}"></span>`).join('');
+        const panelFn = STORY_PANELS[index] || STORY_PANELS[0];
+
         pageEl.innerHTML = `
-            <section class="story-wrap" aria-label="Prolog Kisah Naya">
-                <header class="story-header">
-                    <span class="eyebrow">Prolog &bull; Kisah Naya</span>
-                </header>
-
-                <div class="story-panel">
-                    <div class="story-body">
-                        <div class="story-portrait-frame">
-                            <img src="${window.GAME_ASSETS.ch[STORY[index][0]]}" alt="Naya">
-                        </div>
-
-                        <div class="story-text-col">
-                            <div class="story-meta">
-                                <span class="story-speaker">NAYA</span>
-                                <span class="story-progress">BAGIAN ${index + 1} / ${STORY.length}</span>
-                            </div>
-                            <p class="story-dialogue" id="storyText" title="Klik untuk menampilkan seluruh teks"></p>
-                            <span class="story-skip-hint">Klik teks untuk mempercepat</span>
-                        </div>
+            <section class="ut-intro-wrap" aria-label="Prolog Kisah Naya">
+                <div class="ut-frame">
+                    <div class="ut-scene is-fading" id="utScene">
+                        ${panelFn()}
                     </div>
+                </div>
 
-                    <div class="story-footer">
-                        <button type="button" class="sub-btn" id="btnSkipStory">Lewati</button>
-                        <button type="button" class="btn-enter" id="btnNextStory">
-                            ${isLast ? 'Masuki Labirin' : 'Lanjut'}
-                            <span class="btn-arrow">&rarr;</span>
-                        </button>
-                    </div>
+                <div class="ut-dialogue-box" id="utDialogueBox" title="Klik untuk mempercepat atau lanjut">
+                    <p class="ut-dialogue-text" id="storyText"></p>
+                </div>
+
+                <div class="ut-footer-bar">
+                    <div class="ut-dots" aria-hidden="true">${dotsHtml}</div>
+                    <span class="ut-hint">Klik / Spasi lanjut</span>
+                    <button type="button" class="ut-skip-btn" id="btnSkipStory">Lewati [ESC]</button>
                 </div>
             </section>
         `;
-        const storyTextEl = document.getElementById('storyText');
-        typeInto(storyTextEl, STORY[index][1]);
-        storyTextEl.onclick = () => {
-            stopTypewriter();
-            storyTextEl.classList.remove('typing');
-            storyTextEl.textContent = STORY[index][1];
-        };
 
-        document.getElementById('btnSkipStory').onclick = () => navigateWithCurtains(STAGE_URLS[1]);
-        document.getElementById('btnNextStory').onclick = () => {
-            window.Sfx.play('click');
-            if (index < STORY.length - 1) {
-                renderStory(index + 1);
+        const sceneEl = document.getElementById('utScene');
+        const storyTextEl = document.getElementById('storyText');
+        const boxEl = document.getElementById('utDialogueBox');
+        const fullText = STORY[index][1];
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                if (sceneEl) sceneEl.classList.remove('is-fading');
+            });
+        });
+
+        const advanceFromSlide = () => {
+            clearStoryTimers();
+            if (isLast) {
+                if (sceneEl) sceneEl.classList.add('is-fading');
+                storyFadeTimer = setTimeout(showTitleSlamThenEnterStage, 520);
             } else {
-                navigateWithCurtains(STAGE_URLS[1]);
+                if (sceneEl) sceneEl.classList.add('is-fading');
+                storyFadeTimer = setTimeout(() => renderStory(index + 1), 540);
             }
         };
+
+        typeStoryUndertale(storyTextEl, fullText, () => {
+            storyAutoTimer = setTimeout(advanceFromSlide, 2600);
+        });
+
+        const handleAdvanceClick = () => {
+            if (storySlamActive) return;
+            if (storyTextEl.classList.contains('typing')) {
+                clearStoryTimers();
+                storyTextEl.classList.remove('typing');
+                storyTextEl.textContent = fullText;
+                storyAutoTimer = setTimeout(advanceFromSlide, 2200);
+                return;
+            }
+            window.Sfx.play('click');
+            advanceFromSlide();
+        };
+
+        boxEl.onclick = handleAdvanceClick;
+        if (sceneEl) sceneEl.onclick = handleAdvanceClick;
+        document.getElementById('btnSkipStory').onclick = (e) => {
+            e.stopPropagation();
+            exitStoryToStage1();
+        };
+
+        detachStoryListeners();
+        storyKeyHandler = (e) => {
+            if (currentScreen !== 'story') return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                exitStoryToStage1();
+            } else if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                handleAdvanceClick();
+            }
+        };
+        document.addEventListener('keydown', storyKeyHandler);
     }
 
     function renderStages() {
@@ -1888,10 +2470,12 @@
                 title: 'Ekspresi & Potret Naya',
                 landscape: false,
                 items: [
-                    { src: "{{ asset('assets/potret/naya_omori_neutral.png') }}", label: 'Naya — Netral', pixel: true },
-                    { src: "{{ asset('assets/potret/naya_omori_anxious.png') }}", label: 'Naya — Curiga', pixel: true },
-                    { src: "{{ asset('assets/potret/naya_omori_afraid.png') }}", label: 'Naya — Terluka', pixel: true },
-                    { src: "{{ asset('assets/potret/naya_omori_happy.png') }}", label: 'Naya — Melawan', pixel: true },
+                    { src: "{{ asset('assets/potret/naya_stage_neutral.png') }}", label: 'Naya — Netral', pixel: true },
+                    { src: "{{ asset('assets/potret/naya_stage_lega.png') }}", label: 'Naya — Lega', pixel: true },
+                    { src: "{{ asset('assets/potret/naya_stage_melawan.png') }}", label: 'Naya — Melawan', pixel: true },
+                    { src: "{{ asset('assets/potret/naya_stage_curiga.png') }}", label: 'Naya — Curiga', pixel: true },
+                    { src: "{{ asset('assets/potret/naya_stage_cemas.png') }}", label: 'Naya — Cemas', pixel: true },
+                    { src: "{{ asset('assets/potret/naya_stage_terluka.png') }}", label: 'Naya — Terluka', pixel: true },
                     ...Object.entries(window.GAME_ASSETS.ch).map(([k, v]) => ({
                         src: v,
                         label: k.replace(/^\d+_/, '').replace(/_/g, ' '),
@@ -2023,9 +2607,9 @@
 
     updateSfxBtn();
     renderTitle();
-    if (AUTO_START_STORY) {
+    if (AUTO_START_STORY || new URLSearchParams(window.location.search).get('story') === '1') {
         window.MiniGame.resetProgress();
-        renderStory(0);
+        renderStoryIntroGate();
     }
 </script>
 </body>
