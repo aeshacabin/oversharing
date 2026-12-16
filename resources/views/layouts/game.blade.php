@@ -14,6 +14,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Pikir Sebelum Posting — Oversharing Filter')</title>
     <link rel="stylesheet" href="{{ asset('css/game.css') }}">
     @yield('styles')
@@ -138,6 +139,7 @@
 <script src="{{ asset('js/game-assets.js') }}"></script>
 <script>
     window.CURRENT_STAGE = {{ $stageNum }};
+    window.GAME_LOG_ENDPOINT = @json(route('game.log.score'));
     window.setScene = window.initPixelFx(@json($isResultPage ? 'fajar' : $mon['bg']));
     window.initParallax();
 

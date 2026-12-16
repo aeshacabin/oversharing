@@ -48,4 +48,14 @@
             </div>
         </form>
     </section>
+
+    <script>
+        document.querySelector('.identity-form')?.addEventListener('submit', () => {
+            try {
+                localStorage.removeItem('minipbl_game_scores_v1');
+                localStorage.removeItem('minipbl_game_done_v1');
+                localStorage.removeItem('minipbl_game_reviews_v1');
+            } catch (e) {}
+        });
+    </script>
 @endsection
