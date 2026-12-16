@@ -16,6 +16,184 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Pikir Sebelum Posting — Oversharing Filter')</title>
     <link rel="stylesheet" href="{{ asset('css/game.css') }}">
+    <style>
+        .intro-stage1-wrap {
+            width: min(720px, 94vw);
+            position: relative;
+            z-index: 5;
+            animation: cardIn .24s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .intro-stage1-box {
+            background: rgba(8, 6, 14, 0.96);
+            color: #ebe7f7;
+            padding: 22px 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .intro-stage1-body {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 22px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .intro-mon-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: radial-gradient(circle at 50% 52%, rgba(192, 64, 90, 0.22) 0%, #090710 72%);
+            border: 2px solid #58507a;
+            box-shadow: 0 0 0 2px #000, 0 8px 20px rgba(0, 0, 0, 0.85);
+            display: grid;
+            place-items: center;
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        .intro-mon-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+            animation: introMonFloat 4.2s ease-in-out infinite;
+        }
+
+        @keyframes introMonFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50%      { transform: translateY(-5px) scale(1.02); }
+        }
+
+        .intro-info-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .intro-kicker {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #ff9eb1;
+        }
+
+        .intro-mon-name {
+            margin: 0;
+            font-size: clamp(24px, 3.6vw, 34px);
+            line-height: 1.08;
+            color: #ffffff;
+            text-shadow: 3px 3px 0 #000;
+        }
+
+        .intro-tagline {
+            font-size: 16px;
+            line-height: 1.55;
+            color: #e2dcf0;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        .intro-stage1-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(174, 180, 204, 0.22);
+        }
+
+        .intro-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #0d0a16;
+            color: #e2dcf0;
+            border: 2px solid #7d7594;
+            padding: 9px 15px;
+            font: inherit;
+            font-size: 14px;
+            box-shadow: 0 0 0 2px #000;
+            text-decoration: none;
+            transition: background .15s ease, border-color .15s ease, color .15s ease, transform .12s ease;
+        }
+
+        .intro-back-btn:hover,
+        .intro-back-btn:focus-visible {
+            background: #231b38;
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-1px);
+            outline: none;
+        }
+
+        .intro-hadapi-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #61192e;
+            color: #ffffff;
+            border: 2px solid #ff5c7c;
+            padding: 10px 22px;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            box-shadow: 0 0 0 2px #000, 0 0 14px rgba(255, 92, 124, 0.3);
+            cursor: pointer;
+            transition: background .15s ease, border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+        }
+
+        .intro-hadapi-btn:hover,
+        .intro-hadapi-btn:focus-visible {
+            background: #872340;
+            border-color: #ff9eb1;
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 2px #000, 0 4px 0 #000, 0 0 22px rgba(255, 92, 124, 0.55);
+            outline: none;
+        }
+
+        .intro-hadapi-btn .btn-arrow {
+            display: inline-block;
+            transition: transform .18s ease;
+        }
+
+        .intro-hadapi-btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 640px) {
+            .intro-stage1-box {
+                padding: 16px;
+            }
+
+            .intro-stage1-body {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                text-align: center;
+            }
+
+            .intro-mon-frame {
+                width: min(190px, 56vw);
+                margin: 0 auto;
+            }
+
+            .intro-stage1-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .intro-back-btn,
+            .intro-hadapi-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
     @yield('styles')
 </head>
 <body>
@@ -58,14 +236,30 @@
     @else
         <!-- Intro Monster Card -->
         <div class="screen" id="stageIntro">
-            <div class="box card">
-                <p class="muted">Stage {{ $stageNum }} dari 4</p>
-                <img src="{{ asset('assets/monster/' . $mon['key'] . '.png') }}" alt="Monster {{ $mon['name'] }}" style="height:min(300px,38vh)">
-                <h2>{{ $mon['name'] }}</h2>
-                <p>{{ $mon['tagline'] }}</p>
-                <div class="row">
-                    <a class="btn" href="{{ route('welcome') }}">Menu utama</a>
-                    <button type="button" class="main" id="hadapiBtn">Hadapi</button>
+            <div class="intro-stage1-wrap" role="region" aria-label="Intro Stage {{ $stageNum }}">
+                <div class="omori-nameplate sketch-frame">STAGE {{ $stageNum }} / 4</div>
+                <div class="omori-chatbox sketch-frame intro-stage1-box">
+                    <div class="intro-stage1-body">
+                        <div class="intro-mon-frame">
+                            <img src="{{ asset('assets/monster/' . $mon['key'] . '.png') }}" alt="Monster {{ $mon['name'] }}">
+                        </div>
+                        <div class="intro-info-col">
+                            <span class="intro-kicker">Bayangan Menunggu</span>
+                            <h2 class="intro-mon-name">{{ $mon['name'] }}</h2>
+                            <p class="intro-tagline" id="stageIntroTagline" data-fulltext="“{{ $mon['tagline'] }}”" style="min-height:2.4em"></p>
+                        </div>
+                    </div>
+
+                    <div class="intro-stage1-actions">
+                        <a class="intro-back-btn" href="{{ route('welcome') }}">
+                            <span aria-hidden="true">&larr;</span>
+                            <span>Menu utama</span>
+                        </a>
+                        <button type="button" class="intro-hadapi-btn" id="hadapiBtn">
+                            <span>Hadapi</span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -338,7 +532,44 @@
         }
 
         if (hadapiBtn && introEl && playEl) {
+            const introTagEl = document.getElementById('stageIntroTagline');
+            let introTagTimer = null;
+            if (introTagEl) {
+                const fullTag = introTagEl.getAttribute('data-fulltext') || '';
+                if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+                    introTagEl.textContent = fullTag;
+                } else {
+                    introTagEl.textContent = '';
+                    introTagEl.classList.add('typing');
+                    let ti = 0;
+                    introTagTimer = setInterval(() => {
+                        ti++;
+                        introTagEl.textContent = fullTag.slice(0, ti);
+                        if (ti % 2 === 0 && window.Sfx && window.Sfx.play) {
+                            window.Sfx.play('type');
+                        }
+                        if (ti >= fullTag.length) {
+                            clearInterval(introTagTimer);
+                            introTagTimer = null;
+                            introTagEl.classList.remove('typing');
+                        }
+                    }, 22);
+                    introTagEl.addEventListener('click', () => {
+                        if (introTagTimer) {
+                            clearInterval(introTagTimer);
+                            introTagTimer = null;
+                        }
+                        introTagEl.classList.remove('typing');
+                        introTagEl.textContent = fullTag;
+                    }, { once: true });
+                }
+            }
+
             hadapiBtn.onclick = () => {
+                if (introTagTimer) {
+                    clearInterval(introTagTimer);
+                    introTagTimer = null;
+                }
                 window.Sfx.play('good');
                 window.spawnFxBurst('#aeb4cc', 20, 0.5, 0.5);
                 introEl.hidden = true;

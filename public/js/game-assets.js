@@ -1,9 +1,9 @@
 window.GAME_ASSETS = {
     ch: {
-        "01_trauma_awal": "/assets/potret/01_trauma_awal.png",
-        "02_menangis_kilas_balik": "/assets/potret/02_menangis_kilas_balik.png",
-        "03_takut_panik": "/assets/potret/03_takut_panik.png",
-        "04_cemas": "/assets/potret/04_cemas.png",
+        "01_trauma_awal": "/assets/potret/01_trauma_awal_v3.png",
+        "02_menangis_kilas_balik": "/assets/potret/02_menangis_kilas_balik_v3.png",
+        "03_takut_panik": "/assets/potret/03_takut_panik_v3.png",
+        "04_cemas": "/assets/potret/04_cemas_v3.png",
         "05_datar": "/assets/potret/05_datar.png",
         "06_pegang_ponsel": "/assets/potret/06_pegang_ponsel.png",
         "07_curiga": "/assets/potret/07_curiga.png",
@@ -11,15 +11,15 @@ window.GAME_ASSETS = {
         "09_mendengarkan": "/assets/potret/09_mendengarkan.png",
         "10_terganggu_audio": "/assets/potret/10_terganggu_audio.png",
         "11_lega": "/assets/potret/11_lega.png",
-        "12_melawan": "/assets/potret/12_melawan.png",
+        "12_melawan": "/assets/potret/12_melawan_v3.png",
         "13_tekad_tamat": "/assets/potret/13_tekad_tamat.png"
     },
     body: {
         "berdiri": "/assets/tubuh/berdiri.png",
-        "lentera": "/assets/tubuh/lentera.png",
-        "ponsel": "/assets/tubuh/ponsel.png",
-        "terpuruk": "/assets/tubuh/terpuruk.png",
-        "tudung": "/assets/tubuh/tudung.png"
+        "lentera": "/assets/tubuh/lentera_v2.png",
+        "ponsel": "/assets/tubuh/ponsel_v2.png",
+        "terpuruk": "/assets/tubuh/terpuruk_v2.png",
+        "tudung": "/assets/tubuh/tudung_v2.png"
     },
     mon: {
         "1_lidah_tinta": "/assets/monster/1_lidah_tinta_v2.png",
