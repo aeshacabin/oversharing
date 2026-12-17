@@ -267,6 +267,98 @@
         align-items: center;
         justify-content: center;
         min-height: 0;
+        perspective: 1400px;
+    }
+
+    /* Sampul merah tua tertutup */
+    .s3-book-cover {
+        position: relative;
+        width: min(460px, 96%);
+        height: min(560px, 96%);
+        background:
+            radial-gradient(circle at 24% 20%, rgba(255, 210, 170, 0.08) 0%, transparent 45%),
+            linear-gradient(155deg, #641728 0%, #430d19 58%, #29070f 100%);
+        border: 3px solid #120408;
+        border-radius: 8px 16px 16px 8px;
+        box-shadow:
+            inset 14px 0 0 rgba(0, 0, 0, 0.34),
+            inset 0 0 0 2px rgba(235, 198, 152, 0.25),
+            0 20px 44px rgba(0, 0, 0, 0.92);
+        color: #f6ead4;
+        padding: 28px 28px 24px 38px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+        cursor: pointer;
+        transform-origin: left center;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.2s ease;
+    }
+
+    .s3-book-cover:hover {
+        transform: rotateY(-6deg) translateY(-3px);
+        box-shadow:
+            inset 14px 0 0 rgba(0, 0, 0, 0.34),
+            inset 0 0 0 2px rgba(255, 224, 178, 0.45),
+            0 24px 50px rgba(0, 0, 0, 0.96);
+    }
+
+    .s3-book-cover.is-opening {
+        transform: perspective(1200px) rotateY(-108deg);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .s3-cover-frame {
+        width: 100%;
+        height: 100%;
+        border: 2px dashed rgba(240, 210, 162, 0.45);
+        padding: 20px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .s3-cover-stamp {
+        display: inline-block;
+        padding: 4px 12px;
+        border: 2.5px solid #ff9eb1;
+        color: #ff9eb1;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        transform: rotate(-5deg);
+    }
+
+    .s3-cover-title {
+        font-size: clamp(24px, 3vw, 32px);
+        line-height: 1.15;
+        color: #fff3dc;
+        text-shadow: 2px 3px 0 #1b0409;
+        letter-spacing: 0.04em;
+    }
+
+    .s3-cover-sub {
+        font-size: 13.5px;
+        color: #e6cbb8;
+        line-height: 1.45;
+        max-width: 300px;
+    }
+
+    .s3-cover-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: #1a060c;
+        border: 2px solid #f0d2a2;
+        color: #fff3dc;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
     }
 
     .s3-book-shell {
@@ -278,10 +370,30 @@
         border-radius: 10px 14px 12px 8px;
         --sketch-border: #8b7db0;
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.92);
-        padding: 10px 12px 10px 20px;
+        padding: 9px 11px 9px 18px;
         display: flex;
         flex-direction: column;
         min-height: 0;
+        transform-origin: left center;
+    }
+
+    .s3-book-shell.book-entering {
+        animation: s3BookOpen3D 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .s3-book-shell.page-turning .s3-book-paper {
+        animation: s3PageFlip3D 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes s3BookOpen3D {
+        0%   { opacity: 0; transform: perspective(1200px) rotateY(42deg) scale(0.94); }
+        100% { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
+    }
+
+    @keyframes s3PageFlip3D {
+        0%   { transform: perspective(1100px) rotateY(0deg) scale(1); }
+        45%  { transform: perspective(1100px) rotateY(-22deg) scale(0.97); filter: brightness(0.92); }
+        100% { transform: perspective(1100px) rotateY(0deg) scale(1); }
     }
 
     .s3-book-paper {
@@ -291,16 +403,322 @@
         background:
             radial-gradient(circle at 90% 10%, rgba(168, 126, 78, 0.14) 0%, transparent 26%),
             radial-gradient(circle at 8% 84%, rgba(140, 100, 62, 0.12) 0%, transparent 22%),
-            linear-gradient(90deg, transparent 22px, rgba(192, 64, 90, 0.28) 22px, rgba(192, 64, 90, 0.28) 23px, transparent 23px),
+            linear-gradient(90deg, transparent 20px, rgba(192, 64, 90, 0.28) 20px, rgba(192, 64, 90, 0.28) 21px, transparent 21px),
             #f4ede0;
         color: #161224;
         border: 2px solid #161224;
         box-shadow: 4px 4px 0 #cfc4b0, 6px 6px 0 #120d1c;
-        padding: 10px 14px 10px 28px;
+        padding: 8px 12px 9px 26px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 6px;
         overflow: hidden;
+        transform-origin: left center;
+    }
+
+    /* Viewport dua lapis untuk Blur & Kaca Pembesar */
+    .s3-page-viewport {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        touch-action: none;
+        cursor: crosshair;
+    }
+
+    .s3-page-viewport.is-unlocked {
+        touch-action: auto;
+        cursor: default;
+    }
+
+    .s3-page-layer {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .s3-page-layer.is-sharp {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        background:
+            radial-gradient(circle at 90% 10%, rgba(168, 126, 78, 0.14) 0%, transparent 26%),
+            radial-gradient(circle at 8% 84%, rgba(140, 100, 62, 0.12) 0%, transparent 22%),
+            #f4ede0;
+        clip-path: circle(0px at -200px -200px);
+        opacity: 0;
+        transition: opacity 0.12s ease;
+    }
+
+    .s3-page-viewport.lens-active .s3-page-layer.is-sharp {
+        opacity: 1;
+        clip-path: circle(var(--lens-r, 72px) at var(--lens-x, -200px) var(--lens-y, -200px));
+    }
+
+    /* Cincin dan gagang Kaca Pembesar */
+    .s3-magnifier-ring {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc(var(--lens-r, 72px) * 2);
+        height: calc(var(--lens-r, 72px) * 2);
+        border-radius: 50%;
+        border: 4px solid #2b2118;
+        box-shadow:
+            0 0 0 2px #c89d54,
+            inset 0 0 14px rgba(255, 255, 255, 0.35),
+            0 8px 20px rgba(0, 0, 0, 0.55);
+        background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.22) 0%, transparent 56%);
+        transform: translate(calc(var(--lens-x, -200px) - var(--lens-r, 72px)), calc(var(--lens-y, -200px) - var(--lens-r, 72px)));
+        pointer-events: none;
+        z-index: 8;
+        opacity: 0;
+        transition: opacity 0.12s ease;
+    }
+
+    .s3-magnifier-ring::after {
+        content: '';
+        position: absolute;
+        width: 14px;
+        height: 48px;
+        background: linear-gradient(90deg, #4b2d1b 0%, #7d4e2d 55%, #3b2214 100%);
+        border: 2px solid #120b07;
+        border-radius: 4px;
+        right: -12px;
+        bottom: -32px;
+        transform: rotate(-42deg);
+        transform-origin: top center;
+        box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .s3-page-viewport.lens-active .s3-magnifier-ring {
+        opacity: 1;
+    }
+
+    /* Postingan ala Instagram */
+    .s3-ig-card {
+        background: #ffffff;
+        color: #181424;
+        border: 2px solid #161224;
+        box-shadow: 3px 3px 0 rgba(22, 18, 36, 0.18);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .s3-ig-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 10px;
+        border-bottom: 1.5px solid #e2dccf;
+        background: #faf7f0;
+    }
+
+    .s3-ig-user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .s3-ig-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2px solid #161224;
+        object-fit: cover;
+        background: #e6dfd2;
+        flex: none;
+    }
+
+    .s3-ig-username {
+        font-size: 13px;
+        font-weight: 700;
+        color: #161224;
+        line-height: 1.15;
+    }
+
+    .s3-ig-scenario {
+        font-size: 11px;
+        color: #5c5372;
+        line-height: 1.15;
+    }
+
+    .s3-ig-photo-box {
+        position: relative;
+        height: clamp(148px, 24vh, 205px);
+        background: #1b1726;
+        border-bottom: 1.5px solid #e2dccf;
+        overflow: hidden;
+        flex: none;
+    }
+
+    .s3-ig-photo-media {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: filter 0.22s ease;
+    }
+
+    .s3-ig-photo-media img,
+    .s3-ig-photo-media svg.s3-post-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .s3-ig-photo-media img {
+        z-index: 2;
+    }
+
+    .s3-ig-photo-media svg.s3-post-svg {
+        z-index: 1;
+    }
+
+    .s3-photo-overlay-strip {
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        z-index: 3;
+        background: rgba(14, 11, 22, 0.86);
+        color: #fff;
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
+        padding: 4px 8px;
+        font-size: 11.5px;
+        line-height: 1.25;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .s3-photo-overlay-strip.is-censored {
+        background: rgba(23, 56, 46, 0.92);
+        border-color: #8fbfae;
+        color: #d6f5ea;
+    }
+
+    .s3-ig-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px 10px 3px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #161224;
+    }
+
+    .s3-ig-likes {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: #9e1c36;
+    }
+
+    .s3-ig-body {
+        padding: 2px 10px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex: 1;
+        min-height: 0;
+        justify-content: space-evenly;
+    }
+
+    .s3-field-row {
+        position: relative;
+        padding: 5px 7px;
+        border: 1.5px dashed rgba(74, 68, 104, 0.35);
+        background: #faf7f2;
+        font-size: 12.5px;
+        line-height: 1.32;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .s3-field-row.is-modified {
+        border-color: #227a56;
+        background: rgba(143, 191, 174, 0.2);
+    }
+
+    .s3-field-row.is-deleted {
+        border-color: #9e1c36;
+        background: rgba(192, 64, 90, 0.1);
+        color: #5b1121;
+    }
+
+    .s3-field-row.is-lantern-target,
+    .s3-ig-photo-box.is-lantern-target {
+        outline: 3px solid #e09a2b;
+        outline-offset: -3px;
+        box-shadow: 0 0 12px rgba(246, 196, 83, 0.72);
+    }
+
+    .s3-field-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 1px;
+    }
+
+    .s3-field-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #50466b;
+    }
+
+    .s3-lock-tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 1px 5px;
+        background: #2e2a44;
+        color: #f4ede0;
+        border: 1px solid #000;
+    }
+
+    .s3-blur-target {
+        filter: blur(5.5px);
+        user-select: none;
+    }
+
+    .s3-stamp-red {
+        position: absolute;
+        right: 14px;
+        top: 12px;
+        z-index: 6;
+        padding: 3px 10px;
+        border: 3px solid #9e1c36;
+        color: #9e1c36;
+        background: rgba(244, 237, 224, 0.9);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transform: rotate(-7deg);
+        pointer-events: none;
+    }
+
+    .s3-stamp-red.is-clean {
+        border-color: #1d6b4b;
+        color: #1d6b4b;
     }
 
     /* Kolom kanan bawah: kotak dialog Naya */
@@ -491,7 +909,22 @@
         {{-- KOLOM TENGAH: Buku Detektif --}}
         <section class="s3-center-col">
             <div class="s3-book-stage" id="bookStage">
-                <div class="s3-book-shell sketch-frame" id="bookShell">
+                {{-- Sampul Tertutup --}}
+                <button type="button" class="s3-book-cover" id="bookCover" aria-label="Buka Berkas Penyelidikan">
+                    <div class="s3-cover-frame">
+                        <span class="s3-cover-stamp">RAHASIA • KASUS #03</span>
+                        <div>
+                            <h2 class="s3-cover-title">Berkas Penyelidikan</h2>
+                            <p class="s3-cover-sub" style="margin-top:10px">
+                                3 bukti postingan menunggu diperiksa sebelum jatuh ke tangan Mata Pengintai.
+                            </p>
+                        </div>
+                        <span class="s3-cover-cta">Klik untuk membuka berkas &rarr;</span>
+                    </div>
+                </button>
+
+                {{-- Buku Terbuka --}}
+                <div class="s3-book-shell sketch-frame" id="bookShell" hidden>
                     <div class="book-ribbon" aria-hidden="true"></div>
                     <div class="book-spine" aria-hidden="true">
                         <span class="book-ring"></span>
@@ -502,10 +935,14 @@
                     </div>
                     <div class="s3-book-paper" id="bookPaper">
                         <div class="book-header">
-                            <span><strong id="bookHeaderTitle">BERKAS PENYELIDIKAN</strong></span>
-                            <span id="postStepText">Bukti 1 / 3</span>
+                            <span><strong id="bookHeaderTitle">BUKTI PENYELIDIKAN</strong></span>
+                            <span id="postStepText">Bukti 1/3</span>
                         </div>
-                        <div id="bookContentHost"></div>
+                        <div class="s3-page-viewport" id="pageViewport">
+                            <div class="s3-page-layer" id="pageLayerBlur"></div>
+                            <div class="s3-page-layer is-sharp" id="pageLayerSharp" aria-hidden="true"></div>
+                            <div class="s3-magnifier-ring" id="magnifierRing" aria-hidden="true"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -558,9 +995,374 @@
 
 @section('scripts')
 <script>
+    /* ============================================================
+       DATA POSTINGAN & LOGIKA PENILAIAN (TIDAK DIUBAH)
+       ============================================================ */
+    const initialPosts = () => ([
+        {
+            id: 1,
+            scenarioTitle: 'Skenario 1: Postingan Liburan',
+            foto: {
+                locked: true,
+                title: 'Foto Pantai & Matahari',
+                previewText: 'Pemandangan pantai saat sore hari (Aman)',
+                state: 'keep',
+                expected: 'keep',
+                reason: 'Foto pemandangan aman dan terkunci.'
+            },
+            caption: {
+                locked: true,
+                text: '"Akhir pekan yang seru banget bareng keluarga! Rasanya seger bisa lihat laut lagi."',
+                state: 'keep',
+                expected: 'keep',
+                reason: 'Caption hanya bercerita secara umum (aman & terkunci).'
+            },
+            additionalInfo: {
+                locked: false,
+                label: 'Additional Info (Tag Lokasi)',
+                originalText: 'Live Location: Rumah Kosong s/d Minggu — Jl. Cendana No. 12',
+                safeText: 'Sedang Berlibur (Lokasi disembunyikan)',
+                state: 'keep',
+                expected: 'modify',
+                allowDelete: true,
+                reason: 'Membocorkan alamat rumah dan info rumah kosong sangat berbahaya!'
+            },
+            metadata: {
+                locked: false,
+                label: 'Metadata Foto (EXIF)',
+                originalText: 'GPS: -6.9175, 107.6191 (Koordinat Akurat Rumah)',
+                safeText: 'Metadata GPS Dihapus',
+                state: 'keep',
+                expected: 'delete',
+                allowDelete: true,
+                reason: 'Koordinat GPS akurat dapat dipakai melacak alamat rumah.'
+            }
+        },
+        {
+            id: 2,
+            scenarioTitle: 'Skenario 2: Unboxing Paket Baru',
+            foto: {
+                locked: false,
+                title: 'Foto Paket dengan Resi',
+                previewText: 'Resi Terlihat: Jl. Mawar No. 5 / 0812-3344-5566',
+                safePreviewText: 'Label Resi Disensor (Blur Aman)',
+                state: 'keep',
+                expected: 'modify',
+                reason: 'Label resi pada foto memuat alamat & nomor telepon yang harus disensor/blur!'
+            },
+            caption: {
+                locked: false,
+                originalText: '"Paket sudah sampai di rumahku Jl. Mawar No. 5! Makasih kurir 0812-3344-5566."',
+                safeText: '"Akhirnya paket yang ditunggu-tunggu datang juga dengan selamat!"',
+                state: 'keep',
+                expected: 'modify',
+                allowDelete: true,
+                reason: 'Caption mencantumkan alamat rumah dan nomor HP secara terang-terangan.'
+            },
+            additionalInfo: {
+                locked: true,
+                label: 'Additional Info (Kategori)',
+                originalText: 'Kategori: Unboxing Barang Hobi',
+                state: 'keep',
+                expected: 'keep',
+                reason: 'Info kategori aman dan terkunci.'
+            },
+            metadata: {
+                locked: true,
+                label: 'Metadata Waktu',
+                originalText: 'Diunggah hari ini (Tanpa data lokasi GPS)',
+                state: 'keep',
+                expected: 'keep',
+                reason: 'Metadata tanpa GPS sudah aman dan terkunci.'
+            }
+        },
+        {
+            id: 3,
+            scenarioTitle: 'Skenario 3: Belajar Sore di Kafe',
+            foto: {
+                locked: true,
+                title: 'Foto Kopi & Buku Catatan',
+                previewText: 'Secangkir kopi di meja kayu (Aman)',
+                state: 'keep',
+                expected: 'keep',
+                reason: 'Foto tidak menampilkan data sensitif apa pun (terkunci).'
+            },
+            caption: {
+                locked: true,
+                text: '"Nugas sore ditemani kopi hangat biar makin fokus."',
+                state: 'keep',
+                expected: 'keep',
+                reason: 'Caption aman dan terkunci.'
+            },
+            additionalInfo: {
+                locked: false,
+                label: 'Additional Info (Mood)',
+                originalText: 'Mood: Produktif & Semangat',
+                safeText: '(Dihapus)',
+                state: 'keep',
+                expected: 'keep',
+                allowDelete: true,
+                reason: 'Info mood tidak membahayakan privasi, jadi aman untuk dipertahankan!'
+            },
+            metadata: {
+                locked: false,
+                label: 'Metadata Tambahan',
+                originalText: 'EXIF: Lokasi Kafe + Jadwal Pulang Sendirian Jam 22.00',
+                safeText: 'Metadata Jadwal & Lokasi Dihapus',
+                state: 'keep',
+                expected: 'delete',
+                allowDelete: true,
+                reason: 'Mengungkap lokasi saat ini dan jadwal pulang malam sendirian berbahaya bagi keamanan diri.'
+            }
+        }
+    ]);
+
+    function isFieldCorrect(field) {
+        if (field.locked) return true;
+        if (field.expected === 'modify' && field.allowDelete) {
+            return field.state === 'modify' || field.state === 'delete';
+        }
+        return field.state === field.expected;
+    }
+
+    /* ============================================================
+       ILUSTRASI CADANGAN SVG & TAMPILAN BUKU + LENSA
+       ============================================================ */
+    const LENS_SIZES = [
+        { name: 'Kecil',  radius: 46 },
+        { name: 'Sedang', radius: 72 },
+        { name: 'Besar',  radius: 100 }
+    ];
+
+    let posts = initialPosts();
+    let currentIndex = 0;
+    let totalPostScores = [];
+    let postEvaluated = false;
+    let bookOpened = false;
+    let lensSizeIdx = 1;
+    let lanternHighlightField = null;
+
+    function postFallbackSvg(postId) {
+        if (postId === 1) {
+            return `<svg class="s3-post-svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                    <linearGradient id="s3Sky1" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3a295c"/>
+                        <stop offset="52%" stop-color="#c4625a"/>
+                        <stop offset="100%" stop-color="#f2b866"/>
+                    </linearGradient>
+                    <linearGradient id="s3Sea1" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#6b446e"/>
+                        <stop offset="100%" stop-color="#22354f"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="142" fill="url(#s3Sky1)"/>
+                <circle cx="290" cy="108" r="32" fill="#ffe18c" opacity="0.92"/>
+                <rect y="136" width="400" height="46" fill="url(#s3Sea1)"/>
+                <ellipse cx="290" cy="152" rx="44" ry="5" fill="#ffd98a" opacity="0.55"/>
+                <path d="M0 156 Q80 148 160 156 T320 154 T400 158" fill="none" stroke="#f7d7a8" stroke-width="2" opacity="0.55"/>
+                <path d="M0 176 Q140 168 400 180 L400 220 L0 220 Z" fill="#c79f6b"/>
+                <path d="M35 220 L52 96 M52 96 Q24 84 8 102 M52 96 Q44 68 24 66 M52 96 Q74 74 90 92" stroke="#1e1429" stroke-width="5" stroke-linecap="round" fill="none"/>
+            </svg>`;
+        }
+        if (postId === 2) {
+            return `<svg class="s3-post-svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="220" fill="#2e2736"/>
+                <rect y="156" width="400" height="64" fill="#5e4632"/>
+                <polygon points="105,64 255,44 315,78 165,98" fill="#d9b07e" stroke="#1d140e" stroke-width="3"/>
+                <polygon points="105,64 165,98 165,186 105,152" fill="#b4834e" stroke="#1d140e" stroke-width="3"/>
+                <polygon points="165,98 315,78 315,166 165,186" fill="#c9975e" stroke="#1d140e" stroke-width="3"/>
+                <polygon points="182,54 218,49 278,83 242,88" fill="#e8d8b0" opacity="0.72"/>
+                <polygon points="196,108 292,96 292,148 196,160" fill="#f7f4ec" stroke="#2e251e" stroke-width="2"/>
+                <line x1="208" y1="122" x2="278" y2="113" stroke="#7d746d" stroke-width="4"/>
+                <line x1="208" y1="134" x2="262" y2="127" stroke="#7d746d" stroke-width="3"/>
+                <path d="M210 144 h4 v6 h-4 z M218 143 h2 v6 h-2 z M224 142 h5 v6 h-5 z M233 141 h3 v6 h-3 z M240 140 h4 v6 h-4 z" fill="#241e1c"/>
+            </svg>`;
+        }
+        return `<svg class="s3-post-svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="220" fill="#2b211c"/>
+            <rect y="74" width="400" height="146" fill="#6b482e"/>
+            <line x1="0" y1="112" x2="400" y2="112" stroke="#4f331e" stroke-width="2"/>
+            <line x1="0" y1="158" x2="400" y2="158" stroke="#4f331e" stroke-width="2"/>
+            <rect x="196" y="70" width="142" height="122" rx="4" transform="rotate(-6 267 131)" fill="#f3ead6" stroke="#1d140e" stroke-width="3"/>
+            <line x1="212" y1="96" x2="314" y2="85" stroke="#9b8ea8" stroke-width="2"/>
+            <line x1="214" y1="116" x2="316" y2="105" stroke="#9b8ea8" stroke-width="2"/>
+            <line x1="216" y1="136" x2="300" y2="127" stroke="#9b8ea8" stroke-width="2"/>
+            <rect x="314" y="88" width="10" height="92" rx="3" transform="rotate(14 319 134)" fill="#2d3c59" stroke="#100c14" stroke-width="2"/>
+            <ellipse cx="118" cy="156" rx="54" ry="18" fill="#e6dfd1" stroke="#1d140e" stroke-width="2.5"/>
+            <rect x="82" y="102" width="72" height="52" rx="10" fill="#f7f2e8" stroke="#1d140e" stroke-width="3"/>
+            <path d="M154 114 C172 114 172 142 154 142" fill="none" stroke="#f7f2e8" stroke-width="6"/>
+            <ellipse cx="118" cy="106" rx="31" ry="8" fill="#4f2c19"/>
+            <path d="M106 88 Q100 72 112 60 M126 86 Q134 70 124 56" fill="none" stroke="#efe6d5" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+        </svg>`;
+    }
+
+    function buildIgPageMarkup(p) {
+        const fotoText = (p.foto.state === 'modify' && p.foto.safePreviewText) ? p.foto.safePreviewText : p.foto.previewText;
+        const captionDisplay = p.caption.locked
+            ? p.caption.text
+            : (p.caption.state === 'modify' ? p.caption.safeText : (p.caption.state === 'delete' ? '<em>(Caption dihapus)</em>' : p.caption.originalText));
+        const addDisplay = p.additionalInfo.locked
+            ? p.additionalInfo.originalText
+            : (p.additionalInfo.state === 'modify' ? p.additionalInfo.safeText : (p.additionalInfo.state === 'delete' ? '<em>(Info tambahan dihapus)</em>' : p.additionalInfo.originalText));
+        const metaDisplay = p.metadata.locked
+            ? p.metadata.originalText
+            : (p.metadata.state === 'delete' ? '<em>(Metadata sensitif dihapus)</em>' : p.metadata.originalText);
+
+        const blurCls = (field) => (!field.locked && !postEvaluated) ? 's3-blur-target' : '';
+        const stateCls = (field) => {
+            if (field.locked) return '';
+            if (field.state === 'modify') return 'is-modified';
+            if (field.state === 'delete') return 'is-deleted';
+            return '';
+        };
+        const lanternCls = (key) => lanternHighlightField === key ? 'is-lantern-target' : '';
+
+        const allOk = postEvaluated && ['foto', 'caption', 'additionalInfo', 'metadata'].every((k) => isFieldCorrect(p[k]));
+        const stampHtml = postEvaluated
+            ? `<div class="s3-stamp-red ${allOk ? 'is-clean' : ''}">${allOk ? 'BUKTI AMAN' : 'ADA CELAH'}</div>`
+            : '';
+
+        return `
+            <article class="s3-ig-card">
+                ${stampHtml}
+                <div class="s3-ig-head">
+                    <div class="s3-ig-user">
+                        <img class="s3-ig-avatar" src="{{ asset('assets/potret/naya_stage_neutral.png') }}" alt="Avatar naya.contoh">
+                        <div>
+                            <div class="s3-ig-username">naya.contoh</div>
+                            <div class="s3-ig-scenario">${p.scenarioTitle}</div>
+                        </div>
+                    </div>
+                    ${p.foto.locked ? '<span class="s3-lock-tag">Foto terkunci</span>' : '<span class="s3-lock-tag" style="background:#5b1121">Periksa foto</span>'}
+                </div>
+
+                <div class="s3-ig-photo-box ${lanternCls('foto')}">
+                    <div class="s3-ig-photo-media ${blurCls(p.foto)}">
+                        ${postFallbackSvg(p.id)}
+                        <img src="/assets/posts/post${p.id}.jpg"
+                             alt="${p.foto.title}"
+                             onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='/assets/posts/post${p.id}.png';}else{this.remove();}">
+                        <div class="s3-photo-overlay-strip ${p.foto.state === 'modify' ? 'is-censored' : ''}">
+                            <span><strong>${p.foto.title}:</strong> ${fotoText}</span>
+                            ${p.foto.locked ? '<span class="s3-lock-tag">terkunci</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="s3-ig-actions">
+                    <span class="s3-ig-likes">&hearts; 128 suka</span>
+                    <span style="font-size:11px;color:#5c5372">Arsip Instagram</span>
+                </div>
+
+                <div class="s3-ig-body">
+                    <div class="s3-field-row ${stateCls(p.caption)} ${lanternCls('caption')}">
+                        <div class="s3-field-meta">
+                            <span class="s3-field-label">Caption • naya.contoh</span>
+                            ${p.caption.locked ? '<span class="s3-lock-tag">terkunci</span>' : ''}
+                        </div>
+                        <div class="${blurCls(p.caption)}">${captionDisplay}</div>
+                    </div>
+
+                    <div class="s3-field-row ${stateCls(p.additionalInfo)} ${lanternCls('additionalInfo')}">
+                        <div class="s3-field-meta">
+                            <span class="s3-field-label">${p.additionalInfo.label}</span>
+                            ${p.additionalInfo.locked ? '<span class="s3-lock-tag">terkunci</span>' : ''}
+                        </div>
+                        <div class="${blurCls(p.additionalInfo)}">${addDisplay}</div>
+                    </div>
+
+                    <div class="s3-field-row ${stateCls(p.metadata)} ${lanternCls('metadata')}">
+                        <div class="s3-field-meta">
+                            <span class="s3-field-label">${p.metadata.label}</span>
+                            ${p.metadata.locked ? '<span class="s3-lock-tag">terkunci</span>' : ''}
+                        </div>
+                        <div class="${blurCls(p.metadata)}">${metaDisplay}</div>
+                    </div>
+                </div>
+            </article>
+        `;
+    }
+
+    function renderBookPage() {
+        const p = posts[currentIndex];
+        const html = buildIgPageMarkup(p);
+        document.getElementById('postStepText').textContent = `Bukti ${currentIndex + 1}/${posts.length}`;
+        document.getElementById('pageLayerBlur').innerHTML = html;
+        document.getElementById('pageLayerSharp').innerHTML = html;
+
+        const vp = document.getElementById('pageViewport');
+        if (vp) {
+            vp.classList.toggle('is-unlocked', postEvaluated);
+            if (postEvaluated) vp.classList.remove('lens-active');
+        }
+    }
+
+    function updateLensSizeUI() {
+        const cfg = LENS_SIZES[lensSizeIdx] || LENS_SIZES[1];
+        const vp = document.getElementById('pageViewport');
+        const label = document.getElementById('lensSizeLabel');
+        if (vp) vp.style.setProperty('--lens-r', `${cfg.radius}px`);
+        if (label) label.textContent = `Lensa: ${cfg.name}`;
+    }
+
+    function initMagnifierPointer() {
+        const vp = document.getElementById('pageViewport');
+        if (!vp) return;
+
+        const moveLens = (e) => {
+            if (!bookOpened || postEvaluated) return;
+            const rect = vp.getBoundingClientRect();
+            const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+            const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+            vp.style.setProperty('--lens-x', `${x.toFixed(1)}px`);
+            vp.style.setProperty('--lens-y', `${y.toFixed(1)}px`);
+            vp.classList.add('lens-active');
+        };
+
+        vp.addEventListener('pointerenter', moveLens);
+        vp.addEventListener('pointerdown', moveLens);
+        vp.addEventListener('pointermove', moveLens);
+        vp.addEventListener('pointerleave', () => {
+            vp.classList.remove('lens-active');
+        });
+    }
+
+    function openDossierBook() {
+        if (bookOpened) return;
+        const cover = document.getElementById('bookCover');
+        const shell = document.getElementById('bookShell');
+        if (window.Sfx) window.Sfx.play('curtain');
+        if (cover) cover.classList.add('is-opening');
+
+        setTimeout(() => {
+            bookOpened = true;
+            if (cover) cover.hidden = true;
+            if (shell) {
+                shell.hidden = false;
+                shell.classList.remove('book-entering');
+                void shell.offsetWidth;
+                shell.classList.add('book-entering');
+            }
+            renderBookPage();
+            window.StageUI.setFace('07_curiga', 'Berkas Penyelidikan sudah terbuka! Pakai Kaca Pembesar untuk memeriksa bagian yang buram.');
+        }, 380);
+    }
+
     window.onCustomFace = function (portraitKey, sayText) {
         const sayEl = document.getElementById('say');
         if (sayEl) sayEl.textContent = sayText || '';
     };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateLensSizeUI();
+        initMagnifierPointer();
+        document.getElementById('bookCover').onclick = openDossierBook;
+        document.getElementById('lensSizeBtn').onclick = () => {
+            if (window.Sfx) window.Sfx.play('click');
+            lensSizeIdx = (lensSizeIdx + 1) % LENS_SIZES.length;
+            updateLensSizeUI();
+        };
+    });
 </script>
 @endsection
