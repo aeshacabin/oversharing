@@ -5,45 +5,225 @@
 @section('styles')
 <style>
     /* =========================================================
-       STAGE 3 — TAHAP (A): TATA LETAK MEJA DETEKTIF
+       STAGE 3 — TAHAP 2(A): RUANGAN INVESTIGASI DETEKTIF HORROR
        Mempertahankan #play.omori-stage, .omori-arena, dan kartu Stage 1
        ========================================================= */
     #play.omori-stage.s3-desk-stage {
-        gap: 8px;
-        padding: 10px 18px;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "topbar"
+            "arena"
+            "chat";
+        gap: 6px;
+        padding: 8px 16px 10px;
         background: transparent;
+        overflow: hidden;
     }
 
-    /* Latar meja kayu gelap + cahaya lampu hangat di tengah + pinggir gelap */
-    .s3-wood-desk {
+    /* Ruangan investigasi detektif gelap (dinding papan kasus + meja kayu tua + lampu hangat) */
+    .s3-room-backdrop {
         position: absolute;
         inset: 0;
         z-index: 0;
         pointer-events: none;
-        background-color: #24140c;
+        overflow: hidden;
+        background: #0b0707;
+    }
+
+    .s3-room-wall {
+        position: absolute;
+        inset: 0 0 25% 0;
+        background-color: #17100e;
         background-image:
-            radial-gradient(ellipse 52% 58% at 50% 44%, rgba(255, 206, 128, 0.24) 0%, rgba(168, 102, 46, 0.12) 44%, rgba(8, 4, 2, 0.62) 78%, rgba(3, 2, 4, 0.92) 100%),
-            repeating-linear-gradient(
-                180deg,
-                rgba(255, 205, 155, 0.045) 0px,
-                rgba(255, 205, 155, 0.045) 2px,
-                transparent 2px,
-                transparent 62px,
-                rgba(0, 0, 0, 0.42) 62px,
-                rgba(0, 0, 0, 0.42) 64px
-            ),
+            radial-gradient(ellipse 48% 66% at 50% 42%, rgba(186, 126, 68, 0.16) 0%, rgba(56, 33, 24, 0.34) 45%, rgba(10, 6, 8, 0.92) 92%),
+            radial-gradient(circle at 34% 8%, rgba(255, 214, 134, 0.18) 0%, transparent 40%),
             repeating-linear-gradient(
                 90deg,
-                rgba(255, 196, 140, 0.025) 0px,
-                rgba(255, 196, 140, 0.025) 3px,
-                transparent 3px,
-                transparent 24px
+                rgba(0, 0, 0, 0.18) 0px,
+                rgba(0, 0, 0, 0.18) 2px,
+                transparent 2px,
+                transparent 84px
             ),
-            linear-gradient(180deg, #2d190e 0%, #3d2213 48%, #25130a 100%);
+            linear-gradient(180deg, #130c0b 0%, #211512 62%, #130b09 100%);
+    }
+
+    /* Papan investigasi dinding (kiri & kanan belakang) */
+    .s3-pinboard {
+        position: absolute;
+        top: clamp(22px, 4vh, 44px);
+        width: clamp(240px, 28vw, 390px);
+        height: clamp(220px, 46vh, 360px);
+        background:
+            radial-gradient(circle at 50% 45%, rgba(84, 57, 40, 0.34) 0%, rgba(34, 22, 17, 0.92) 78%),
+            #261914;
+        border: 6px solid #160d09;
+        box-shadow:
+            inset 0 0 26px rgba(0, 0, 0, 0.85),
+            0 12px 26px rgba(0, 0, 0, 0.78);
+        opacity: 0.86;
+    }
+
+    .s3-pinboard.is-left {
+        left: clamp(24px, 6vw, 110px);
+        transform: rotate(-0.8deg);
+    }
+
+    .s3-pinboard.is-right {
+        right: clamp(24px, 6vw, 110px);
+        transform: rotate(0.9deg);
+    }
+
+    .s3-board-threads {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    .s3-board-photo {
+        position: absolute;
+        background: #d8ccb8;
+        border: 1.5px solid #17100c;
+        padding: 4px 4px 11px;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.75);
+        z-index: 2;
+    }
+
+    .s3-board-photo::before {
+        content: '';
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #ff6374 0%, #a51629 68%, #47060f 100%);
+        border: 1px solid #140205;
+        transform: translateX(-50%);
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+    }
+
+    .s3-board-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: sepia(0.32) contrast(1.08) brightness(0.76);
+    }
+
+    .s3-board-note {
+        position: absolute;
+        background: #cfc2a4;
+        border: 1px solid #2b2016;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+        padding: 5px 6px;
+        z-index: 2;
+        color: #2c2015;
+        font-size: 7.5px;
+        line-height: 1.25;
+        letter-spacing: 0.03em;
+        opacity: 0.88;
+    }
+
+    .s3-board-note::before {
+        content: '';
+        position: absolute;
+        top: -3px;
+        left: 50%;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #9e1532;
+        border: 1px solid #140205;
+        transform: translateX(-50%);
+    }
+
+    .s3-board-note-lines {
+        display: block;
+        height: 2px;
+        margin-top: 3px;
+        background: rgba(44, 32, 21, 0.45);
+        box-shadow: 0 4px 0 rgba(44, 32, 21, 0.35), 0 8px 0 rgba(145, 22, 38, 0.42);
+    }
+
+    /* Lampu gantung atas dengan sorot cahaya kuning hangat */
+    .s3-ceiling-lamp {
+        position: absolute;
+        top: 0;
+        left: clamp(230px, 27vw, 370px);
+        width: 150px;
+        height: 170px;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .s3-ceiling-lamp-cone {
+        position: absolute;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 280px;
+        height: 260px;
+        background: radial-gradient(ellipse 52% 65% at 50% 8%, rgba(255, 216, 132, 0.28) 0%, rgba(242, 166, 74, 0.09) 45%, transparent 78%);
+    }
+
+    /* Meja kayu tua di bagian bawah ruangan */
+    .s3-room-desk-surface {
+        position: absolute;
+        left: -2%;
+        right: -2%;
+        bottom: 0;
+        height: clamp(190px, 27vh, 245px);
+        background-color: #21120b;
+        background-image:
+            radial-gradient(ellipse 42% 95% at 50% 18%, rgba(255, 204, 122, 0.22) 0%, rgba(154, 92, 42, 0.12) 48%, rgba(12, 6, 4, 0.85) 95%),
+            repeating-linear-gradient(
+                180deg,
+                rgba(255, 214, 170, 0.03) 0px,
+                rgba(255, 214, 170, 0.03) 1px,
+                transparent 1px,
+                transparent 28px,
+                rgba(0, 0, 0, 0.34) 28px,
+                rgba(0, 0, 0, 0.34) 30px
+            ),
+            linear-gradient(180deg, #321b10 0%, #26140b 48%, #150a06 100%);
+        border-top: 3px solid #492a1a;
+        box-shadow:
+            inset 0 12px 26px rgba(0, 0, 0, 0.72),
+            0 -12px 32px rgba(0, 0, 0, 0.72);
     }
 
     .s3-desk-stage .omori-dark-vignette {
-        background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 34%, rgba(2, 1, 5, 0.68) 82%, rgba(0, 0, 0, 0.92) 100%);
+        background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 34%, rgba(10, 4, 5, 0.56) 76%, rgba(2, 1, 3, 0.92) 100%);
+    }
+
+    /* Kotak dialog rapi dan tidak terpotong di bawah layar */
+    .s3-desk-stage .omori-chat-wrap {
+        width: min(760px, calc(100% - 390px));
+        min-width: 440px;
+        margin: 0 auto;
+        flex-shrink: 0;
+        z-index: 8;
+    }
+
+    .s3-desk-stage .omori-nameplate {
+        margin-bottom: 4px;
+        padding: 3px 14px;
+        font-size: 14px;
+    }
+
+    .s3-desk-stage .omori-chatbox {
+        min-height: 62px;
+        max-height: 92px;
+        padding: 10px 48px 12px 16px;
+        overflow-y: auto;
+    }
+
+    .s3-desk-stage .omori-say {
+        font-size: 15.5px;
+        line-height: 1.42;
     }
 
     /* Bar atas tidak menimpa postingan */
@@ -51,18 +231,24 @@
         z-index: 6;
     }
 
-    /* Kolom tengah: alas meja hijau tua + postingan IG */
+    /* Kolom tengah: alas meja hijau tua tepat di tengah layar & sejajar di bawah ALUR STAGE 3 */
     .s3-desk-stage .s3-center-col {
+        grid-column: 2;
         justify-content: center;
         align-items: center;
+        justify-self: center;
+        align-self: center;
+        width: 100%;
         padding-bottom: 0;
         min-height: 0;
+        z-index: 4;
     }
 
     .s3-desk-mat {
         position: relative;
-        width: min(610px, 100%);
+        width: min(528px, 100%);
         max-height: 100%;
+        margin: 0 auto;
         background:
             radial-gradient(circle at 50% 35%, rgba(92, 148, 118, 0.16) 0%, rgba(25, 58, 44, 0.94) 68%, rgba(16, 40, 30, 0.98) 100%);
         border: 3px solid #142b20;
@@ -70,12 +256,12 @@
         box-shadow:
             inset 0 0 0 2px rgba(178, 214, 192, 0.16),
             0 14px 32px rgba(0, 0, 0, 0.72);
-        padding: 14px 20px 10px;
+        padding: 10px 16px 9px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        gap: 6px;
         min-height: 0;
         overflow: hidden;
     }
@@ -89,10 +275,12 @@
         pointer-events: none;
     }
 
-    /* Kartu Postingan Instagram di atas alas hijau */
+    /* Kartu Postingan Instagram di atas alas hijau dengan ukuran konsisten */
     .s3-page-viewport {
         position: relative;
         width: min(370px, 100%);
+        margin: 0 auto;
+        flex: 0 1 auto;
         max-height: 100%;
         overflow: hidden;
         touch-action: none;
@@ -122,23 +310,23 @@
 
     .s3-page-viewport.lens-active .s3-page-layer.is-sharp {
         opacity: 1;
-        clip-path: circle(var(--lens-r, 70px) at var(--lens-x, -200px) var(--lens-y, -200px));
+        clip-path: circle(var(--lens-r, 34px) at var(--lens-x, -200px) var(--lens-y, -200px));
     }
 
     .s3-magnifier-ring {
         position: absolute;
         left: 0;
         top: 0;
-        width: calc(var(--lens-r, 70px) * 2);
-        height: calc(var(--lens-r, 70px) * 2);
+        width: calc(var(--lens-r, 34px) * 2);
+        height: calc(var(--lens-r, 34px) * 2);
         border-radius: 50%;
-        border: 4px solid #2b2118;
+        border: 3.5px solid #2b2118;
         box-shadow:
             0 0 0 2px #c89d54,
-            inset 0 0 12px rgba(255, 255, 255, 0.35),
+            inset 0 0 10px rgba(255, 255, 255, 0.35),
             0 8px 18px rgba(0, 0, 0, 0.55);
         background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.18) 0%, transparent 56%);
-        transform: translate(calc(var(--lens-x, -200px) - var(--lens-r, 70px)), calc(var(--lens-y, -200px) - var(--lens-r, 70px)));
+        transform: translate(calc(var(--lens-x, -200px) - var(--lens-r, 34px)), calc(var(--lens-y, -200px) - var(--lens-r, 34px)));
         pointer-events: none;
         z-index: 8;
         opacity: 0;
@@ -167,12 +355,14 @@
         background: #ffffff;
         color: #161224;
         border: 2px solid #110d1a;
-        padding: 8px 10px 9px;
+        padding: 6px 9px 7px;
+        min-height: 344px;
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        font-size: 13px;
-        line-height: 1.32;
+        justify-content: flex-start;
+        gap: 4px;
+        font-size: 11.5px;
+        line-height: 1.25;
     }
 
     .s3-ig-head {
@@ -214,45 +404,74 @@
         line-height: 1.1;
     }
 
-    .s3-lock-badge {
-        flex: none;
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        padding: 2px 6px;
-        border-radius: 4px;
-        background: #ece7dc;
-        color: #5b5169;
-        border: 1px solid #bdb3a3;
-    }
-
     .s3-ig-photo-box {
         position: relative;
         width: 100%;
-        aspect-ratio: 16 / 9;
-        max-height: 22vh;
+        height: min(15.5vh, 120px);
         background: #2b2238;
         border: 1.5px solid #161224;
         overflow: hidden;
-        cursor: default;
+        flex: none;
+        transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .s3-photo-lock-tag {
+    .s3-ig-photo-box.is-clickable {
+        cursor: pointer;
+    }
+
+    .s3-ig-photo-box.is-clickable:hover {
+        border-color: #9b2c3f;
+        box-shadow: 0 0 0 2px rgba(155, 44, 63, 0.28);
+    }
+
+    .s3-ig-photo-box.is-clickable:focus-visible {
+        outline: 2px solid #c92038;
+        outline-offset: 2px;
+    }
+
+    .s3-ig-photo-box.is-marked-danger {
+        border: 2.5px solid #c92038;
+        box-shadow: 0 0 0 2px rgba(201, 32, 56, 0.35);
+    }
+
+    .s3-ig-photo-box.is-eval-correct {
+        border: 2.5px solid #247a46;
+        box-shadow: 0 0 0 2px rgba(36, 122, 70, 0.3);
+    }
+
+    .s3-ig-photo-box.is-eval-wrong {
+        border: 2.5px solid #b52135;
+        box-shadow: 0 0 0 2px rgba(181, 33, 53, 0.3);
+    }
+
+    .s3-ig-photo-box.is-eval-missed {
+        border: 2.5px dashed #c26a13;
+        box-shadow: 0 0 0 2px rgba(194, 106, 19, 0.3);
+    }
+
+    .s3-photo-status-slot {
         position: absolute;
         top: 6px;
         right: 6px;
-        z-index: 4;
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        padding: 2px 6px;
-        border-radius: 4px;
-        background: rgba(20, 16, 28, 0.84);
-        color: #efe7d6;
-        border: 1px solid rgba(255, 255, 255, 0.35);
+        z-index: 6;
         pointer-events: none;
+    }
+
+    .s3-ig-photo-box .s3-mark-pill {
+        display: none;
+    }
+
+    .s3-ig-photo-box.is-marked-danger .s3-mark-pill {
+        display: inline-block;
+    }
+
+    .s3-ig-photo-box .s3-red-circle-svg {
+        display: none;
+        z-index: 5;
+    }
+
+    .s3-ig-photo-box.is-marked-danger .s3-red-circle-svg {
+        display: block;
     }
 
     .s3-ig-photo-media {
@@ -303,11 +522,11 @@
 
     .s3-field-row {
         position: relative;
-        padding: 5px 8px;
+        padding: 4px 7px;
         border: 1.5px dashed rgba(74, 68, 104, 0.34);
         background: #faf7f2;
-        font-size: 12.5px;
-        line-height: 1.3;
+        font-size: 11.5px;
+        line-height: 1.24;
         border-radius: 6px;
         transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
@@ -585,23 +804,6 @@
         border-color: #fff;
     }
 
-    /* Tombol kontrol ukuran kaca pembesar di bawah kartu Naya */
-    .s3-lens-control {
-        width: 100%;
-        background: #0b0814;
-        color: #f6eed8;
-        border: 0;
-        --sketch-border: #8fbfae;
-        border-radius: 10px 8px 11px 9px;
-        padding: 8px 10px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 12px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.82);
-    }
-
     /* Hiasan Meja Detektif (tidak menutupi teks atau tombol) */
     .s3-desk-decor {
         position: absolute;
@@ -611,71 +813,356 @@
         overflow: hidden;
     }
 
-    /* Kiri bawah: Cangkir kopi + hiasan kaca pembesar */
-    .s3-decor-coffee {
-        position: absolute;
-        left: clamp(44px, 6.5vw, 108px);
-        bottom: clamp(128px, 19vh, 178px);
-        width: 82px;
-        height: 82px;
-        border-radius: 50%;
-        background: radial-gradient(circle at 42% 38%, #ebe3d3 0%, #cfc3ae 74%, #9c8f7a 100%);
-        border: 2.5px solid #16100a;
-        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.72);
+    /* Efek Jumpscare Mata Pengintai di tengah layar (~3 detik) saat jawaban salah */
+    .s3-jumpscare-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 48;
+        pointer-events: none;
         display: grid;
         place-items: center;
+        overflow: hidden;
+        opacity: 0;
     }
 
-    .s3-decor-coffee::before {
+    .s3-jumpscare-overlay[hidden] {
+        display: none;
+    }
+
+    .s3-jumpscare-backdrop {
+        position: absolute;
+        inset: -24px;
+        background:
+            radial-gradient(ellipse 66% 54% at 50% 48%, rgba(56, 4, 12, 0.84) 0%, rgba(5, 1, 7, 0.96) 58%, #000000 100%),
+            repeating-linear-gradient(
+                0deg,
+                rgba(198, 18, 42, 0.11) 0px,
+                rgba(198, 18, 42, 0.11) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+    }
+
+    .s3-jumpscare-silhouette {
+        position: absolute;
+        width: clamp(380px, 58vw, 790px);
+        max-width: 78vw;
+        opacity: 0.38;
+        filter: brightness(0.22) contrast(2.3) drop-shadow(0 0 34px rgba(215, 22, 46, 0.56));
+        transform: translateY(14%) scale(1.18);
+        pointer-events: none;
+    }
+
+    .s3-jumpscare-eyes {
+        position: relative;
+        width: clamp(340px, 64vw, 880px);
+        max-width: 72vw;
+        aspect-ratio: 16 / 6;
+        z-index: 2;
+        filter:
+            url(#omori-turb-heavy-1)
+            drop-shadow(0 0 28px rgba(242, 32, 58, 0.92))
+            drop-shadow(0 0 70px rgba(155, 8, 28, 0.98));
+        transform-origin: center center;
+    }
+
+    .s3-jumpscare-overlay.is-active {
+        opacity: 1;
+        animation: s3JumpscareOverlay 3s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .s3-jumpscare-overlay.is-active .s3-jumpscare-eyes {
+        animation: s3JumpscareZoom 3s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .s3-jumpscare-overlay.is-active .s3-js-lid {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: s3JumpscareBlink 3s ease-in-out forwards;
+    }
+
+    .s3-jumpscare-overlay.is-active .s3-jumpscare-backdrop {
+        animation: s3JumpscareDistort 3s steps(2, end) forwards;
+    }
+
+    @keyframes s3JumpscareOverlay {
+        0%   { opacity: 0; }
+        4%   { opacity: 1; }
+        86%  { opacity: 1; }
+        100% { opacity: 0; }
+    }
+
+    @keyframes s3JumpscareZoom {
+        0%   { opacity: 0; transform: scale(0.24) rotate(-2.4deg); }
+        5%   { opacity: 1; transform: scale(1.14) rotate(1.4deg); }
+        10%  { opacity: 1; transform: scale(1.01) rotate(-0.6deg); }
+        26%  { opacity: 1; transform: scale(1.04) translate(-4px, 2px); }
+        30%  { opacity: 1; transform: scale(1.02) translate(4px, -2px); }
+        46%  { opacity: 1; transform: scale(1.05) translate(-2px, 0); }
+        66%  { opacity: 1; transform: scale(1.03) translate(3px, -1px); }
+        84%  { opacity: 1; transform: scale(1.01) rotate(0deg); }
+        100% { opacity: 0; transform: scale(0.58); }
+    }
+
+    @keyframes s3JumpscareBlink {
+        0%, 100% { transform: scaleY(1); }
+        16%, 19% { transform: scaleY(0.05); }
+        39%, 42% { transform: scaleY(0.06); }
+        64%, 67% { transform: scaleY(0.07); }
+    }
+
+    @keyframes s3JumpscareDistort {
+        0%, 100% { transform: translate(0, 0) skewX(0deg); }
+        8%  { transform: translate(-5px, 2px) skewX(-1.6deg); }
+        16% { transform: translate(5px, -2px) skewX(1.3deg); }
+        30% { transform: translate(-4px, 1px) skewX(-1deg); }
+        48% { transform: translate(4px, -2px) skewX(1.1deg); }
+        66% { transform: translate(-3px, 1px) skewX(-0.9deg); }
+    }
+
+    /* Pilihan 2 ukuran Kaca Pembesar (Kecil & Sedang) di kiri bawah seperti referensi */
+    .s3-lens-dock {
+        position: absolute;
+        left: clamp(22px, 2.8vw, 56px);
+        bottom: clamp(14px, 2.4vh, 30px);
+        z-index: 12;
+        display: flex;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .s3-lens-option {
+        width: 72px;
+        height: 66px;
+        padding: 7px 6px 6px;
+        border: 2.5px solid #2b2016;
+        border-radius: 6px;
+        background: linear-gradient(180deg, #b8986b 0%, #8a6b43 100%);
+        color: #1f140b;
+        box-shadow: 0 0 0 2px #0c0805, 0 8px 18px rgba(0, 0, 0, 0.85);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .s3-lens-option:hover {
+        transform: translateY(-2px);
+        border-color: #ffe2a8;
+    }
+
+    .s3-lens-option.is-active {
+        background: linear-gradient(180deg, #eed29d 0%, #c69c5c 100%);
+        border-color: #fff2cc;
+        box-shadow: 0 0 0 2px #000, 0 0 16px rgba(255, 206, 118, 0.45), 0 8px 18px rgba(0, 0, 0, 0.9);
+    }
+
+    .s3-lens-option:not(.is-active) {
+        opacity: 0.78;
+        filter: brightness(0.86);
+    }
+
+    .s3-lens-option svg {
+        width: 28px;
+        height: 28px;
+        display: block;
+    }
+
+    /* Properti Ruangan Meja Detektif (Kiri: lampu meja, berkas KASUS OVERSHARE & tumpukan dokumen; Kanan: dokumen & lilin) */
+    .s3-desk-lamp {
+        position: absolute;
+        left: clamp(232px, 19.5vw, 315px);
+        bottom: clamp(190px, 27vh, 248px);
+        width: 112px;
+        height: 158px;
+        pointer-events: none;
+        z-index: 1;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.85));
+    }
+
+    .s3-desk-lamp-glow {
+        position: absolute;
+        left: clamp(250px, 21vw, 355px);
+        bottom: clamp(135px, 19vh, 210px);
+        width: 310px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at 32% 35%, rgba(255, 214, 128, 0.28) 0%, rgba(242, 166, 70, 0.1) 46%, transparent 74%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .s3-dossier-stack {
+        position: absolute;
+        left: clamp(22px, 2.8vw, 56px);
+        bottom: clamp(102px, 14.5vh, 146px);
+        width: 215px;
+        height: 146px;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .s3-doc-sheet {
+        position: absolute;
+        left: 16px;
+        bottom: 18px;
+        width: 180px;
+        height: 112px;
+        background: #d8ccb4;
+        border: 2px solid #2b1d12;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.72);
+    }
+
+    .s3-doc-sheet.is-back {
+        transform: rotate(-11deg);
+        background: #c5b699;
+    }
+
+    .s3-doc-sheet.is-mid {
+        left: 24px;
+        bottom: 24px;
+        transform: rotate(-4deg);
+    }
+
+    .s3-dossier-folder {
+        position: absolute;
+        left: 6px;
+        bottom: 10px;
+        width: 184px;
+        height: 116px;
+        background: linear-gradient(155deg, #b88b5a 0%, #8f6539 62%, #6b4724 100%);
+        border: 2.5px solid #1b1109;
+        border-radius: 3px 8px 4px 4px;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.85);
+        transform: rotate(-6deg);
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .s3-dossier-folder::before {
         content: '';
         position: absolute;
-        right: -13px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 18px;
-        height: 12px;
-        border: 3px solid #dfd6c5;
-        border-left: 0;
-        border-radius: 0 8px 8px 0;
-        box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.55);
+        top: -9px;
+        left: 10px;
+        width: 68px;
+        height: 10px;
+        background: #a57949;
+        border: 2px solid #1b1109;
+        border-bottom: 0;
+        border-radius: 4px 4px 0 0;
     }
 
-    .s3-decor-coffee-rim {
-        width: 58px;
-        height: 58px;
-        border-radius: 50%;
-        background: radial-gradient(circle at 38% 36%, #5a341e 0%, #3a1f10 68%, #241108 100%);
-        border: 4px solid #f4ede0;
-        box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.7);
+    .s3-dossier-title {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: 0.08em;
+        color: #1f130a;
+        text-transform: uppercase;
+        border-bottom: 1.5px solid rgba(31, 19, 10, 0.4);
+        padding-bottom: 4px;
     }
 
-    .s3-decor-loupe {
+    .s3-dossier-stamp {
+        align-self: flex-end;
+        padding: 2px 7px;
+        border: 2px solid #8f1422;
+        color: #8f1422;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transform: rotate(-7deg);
+        opacity: 0.88;
+    }
+
+    .s3-desk-pinned-clue {
         position: absolute;
-        left: clamp(92px, 11vw, 175px);
-        bottom: clamp(30px, 5vh, 52px);
-        width: 96px;
-        height: 96px;
-        transform: rotate(-34deg);
-        opacity: 0.92;
+        width: 48px;
+        height: 54px;
+        background: #dfd3bd;
+        border: 1.5px solid #160e08;
+        padding: 4px 4px 11px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.78);
     }
 
-    .s3-decor-loupe-lens {
-        width: 52px;
-        height: 52px;
+    .s3-desk-pinned-clue::before {
+        content: '';
+        position: absolute;
+        top: -3px;
+        left: 50%;
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
-        border: 5px solid #2b2118;
-        box-shadow: 0 0 0 2px #b8914f, 0 8px 16px rgba(0, 0, 0, 0.7);
-        background: radial-gradient(circle at 34% 30%, rgba(210, 232, 240, 0.25) 0%, rgba(25, 20, 16, 0.2) 72%);
+        background: #b0182a;
+        border: 1px solid #120204;
+        transform: translateX(-50%);
     }
 
-    .s3-decor-loupe-handle {
-        width: 12px;
-        height: 44px;
-        margin: -2px 0 0 20px;
-        background: linear-gradient(90deg, #3c2212 0%, #6b4125 55%, #2b170b 100%);
-        border: 2px solid #0d0704;
-        border-radius: 3px 3px 6px 6px;
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.72);
+    .s3-desk-pinned-clue img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: sepia(0.25) contrast(1.06) brightness(0.8);
+    }
+
+    .s3-desk-pinned-clue.is-c1 {
+        left: 112px;
+        bottom: -6px;
+        transform: rotate(-9deg);
+    }
+
+    .s3-desk-pinned-clue.is-c2 {
+        left: 158px;
+        bottom: -10px;
+        transform: rotate(12deg);
+    }
+
+    .s3-right-desk-docs {
+        position: absolute;
+        right: clamp(18px, 3vw, 68px);
+        bottom: clamp(16px, 3vh, 38px);
+        width: 210px;
+        height: 112px;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .s3-right-doc-paper {
+        position: absolute;
+        right: 48px;
+        bottom: 4px;
+        width: 136px;
+        height: 82px;
+        background: #cfc2a9;
+        border: 2px solid #1a110a;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
+        transform: rotate(5deg);
+        padding: 8px 10px;
+    }
+
+    .s3-right-doc-paper::before {
+        content: '';
+        display: block;
+        height: 2px;
+        background: rgba(34, 22, 13, 0.45);
+        box-shadow: 0 7px 0 rgba(34, 22, 13, 0.35), 0 14px 0 rgba(145, 22, 38, 0.45), 0 21px 0 rgba(34, 22, 13, 0.3);
+    }
+
+    .s3-right-doc-paper.is-under {
+        right: 60px;
+        bottom: 10px;
+        background: #b7a78a;
+        transform: rotate(-6deg);
     }
 
     /* Kanan bawah: Lilin menyala (meredup setiap jawaban salah) */
@@ -779,26 +1266,70 @@
         box-shadow: 0 6px 14px rgba(0, 0, 0, 0.78);
     }
 
-    /* Bar aksi disembunyikan saat tidak ada tombol terlihat agar dialog tetap rapat */
-    .s3-desk-stage .omori-actions {
-        min-height: 0;
+    /* Tombol aksi ditempatkan di bawah tulisan petunjuk agar tidak menimpa */
+    .s3-mat-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        position: relative;
+        z-index: 5;
+        margin-top: 2px;
+    }
+
+    .s3-mat-actions[hidden] {
+        display: none;
     }
 
     .s3-action-pill {
         width: auto;
-        min-width: 148px;
-        height: 44px;
-        padding: 0 16px;
-        font-size: 13px;
+        min-width: 146px;
+        height: 36px;
+        padding: 0 14px;
+        font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
         gap: 7px;
+        animation: none;
+    }
+
+    @media (max-width: 1140px) {
+        .s3-pinboard {
+            opacity: 0.52;
+        }
+        .s3-desk-lamp,
+        .s3-dossier-stack,
+        .s3-right-desk-docs {
+            opacity: 0.55;
+            transform: scale(0.84);
+            transform-origin: bottom left;
+        }
     }
 
     @media (max-width: 900px) {
+        #play.omori-stage.s3-desk-stage {
+            overflow-y: auto;
+            grid-template-rows: auto auto auto auto;
+            grid-template-areas:
+                "topbar"
+                "arena"
+                "lens"
+                "chat";
+        }
+        .s3-desk-stage .omori-chat-wrap {
+            width: 100%;
+            min-width: 0;
+        }
         .s3-desk-decor {
             display: none;
+        }
+        .s3-lens-dock {
+            grid-area: lens;
+            position: static;
+            justify-content: center;
+            margin: 2px auto;
         }
         .s3-right-stack {
             grid-column: 2;
@@ -812,21 +1343,142 @@
 @endsection
 
 @section('custom_stage')
-    <div class="s3-wood-desk" aria-hidden="true"></div>
+    {{-- Latar ruangan investigasi detektif (dinding papan kasus, foto bukti berpin, benang merah, lampu hangat, meja kayu tua) --}}
+    <div class="s3-room-backdrop" aria-hidden="true">
+        <div class="s3-room-wall"></div>
+
+        <div class="s3-ceiling-lamp">
+            <div class="s3-ceiling-lamp-cone"></div>
+            <svg viewBox="0 0 120 74" width="120" height="74" aria-hidden="true">
+                <line x1="60" y1="0" x2="60" y2="24" stroke="#181210" stroke-width="3"/>
+                <path d="M36 24 H84 L96 46 H24 Z" fill="#211814" stroke="#0b0705" stroke-width="2.5"/>
+                <ellipse cx="60" cy="46" rx="22" ry="6" fill="#ffcf78" opacity="0.9"/>
+            </svg>
+        </div>
+
+        <div class="s3-pinboard is-left">
+            <svg class="s3-board-threads" viewBox="0 0 360 320" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="92" y1="54" x2="215" y2="112" stroke="#a6192a" stroke-width="1.8" opacity="0.82"/>
+                <line x1="215" y1="112" x2="128" y2="214" stroke="#a6192a" stroke-width="1.8" opacity="0.82"/>
+                <line x1="215" y1="112" x2="292" y2="68" stroke="#a6192a" stroke-width="1.5" opacity="0.72"/>
+                <line x1="128" y1="214" x2="255" y2="244" stroke="#a6192a" stroke-width="1.6" opacity="0.72"/>
+            </svg>
+            <div class="s3-board-photo" style="left:54px;top:42px;width:74px;height:82px;transform:rotate(-7deg);">
+                <img src="{{ asset('assets/story/story_02_rahasia.png') }}" alt="">
+            </div>
+            <div class="s3-board-photo" style="left:176px;top:98px;width:78px;height:84px;transform:rotate(5deg);">
+                <img src="{{ asset('assets/story/story_04_menyendiri.png') }}" alt="">
+            </div>
+            <div class="s3-board-photo" style="left:92px;top:198px;width:72px;height:78px;transform:rotate(-4deg);">
+                <img src="{{ asset('assets/story/bg_abyss.png') }}" alt="">
+            </div>
+            <div class="s3-board-note" style="left:256px;top:54px;width:70px;height:56px;transform:rotate(6deg);">
+                Jejak Lokasi?
+                <span class="s3-board-note-lines"></span>
+            </div>
+            <div class="s3-board-note" style="left:220px;top:228px;width:78px;height:52px;transform:rotate(-5deg);">
+                Pola Unggahan
+                <span class="s3-board-note-lines"></span>
+            </div>
+        </div>
+
+        <div class="s3-pinboard is-right">
+            <svg class="s3-board-threads" viewBox="0 0 360 320" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="78" y1="74" x2="196" y2="128" stroke="#a6192a" stroke-width="1.8" opacity="0.82"/>
+                <line x1="196" y1="128" x2="278" y2="66" stroke="#a6192a" stroke-width="1.6" opacity="0.76"/>
+                <line x1="196" y1="128" x2="112" y2="232" stroke="#a6192a" stroke-width="1.7" opacity="0.78"/>
+            </svg>
+            <div class="s3-board-photo" style="left:42px;top:62px;width:72px;height:80px;transform:rotate(6deg);">
+                <img src="{{ asset('assets/story/story_03_fitnah.png') }}" alt="">
+            </div>
+            <div class="s3-board-photo" style="left:156px;top:114px;width:78px;height:86px;transform:rotate(-6deg);">
+                <img src="{{ asset('assets/monster/3_mata_pengintai_v2.png') }}" alt="">
+            </div>
+            <div class="s3-board-note" style="left:242px;top:52px;width:72px;height:58px;transform:rotate(-4deg);">
+                Jam Rawan!
+                <span class="s3-board-note-lines"></span>
+            </div>
+            <div class="s3-board-note" style="left:76px;top:216px;width:78px;height:54px;transform:rotate(4deg);">
+                Resi &amp; GPS
+                <span class="s3-board-note-lines"></span>
+            </div>
+        </div>
+
+        <div class="s3-room-desk-surface"></div>
+    </div>
     <div class="omori-dark-vignette" aria-hidden="true"></div>
     <div class="omori-danger-tint" id="dangerTint" aria-hidden="true"></div>
 
-    <svg id="bgArsiranLayer" class="bg-arsiran-layer" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true"></svg>
+    {{-- Efek jumpscare sepasang mata merah Mata Pengintai di tengah layar saat jawaban salah --}}
+    <div class="s3-jumpscare-overlay" id="watcherJumpscare" aria-hidden="true" hidden>
+        <div class="s3-jumpscare-backdrop"></div>
+        <img class="s3-jumpscare-silhouette" src="{{ asset('assets/monster/3_mata_pengintai_v2.png') }}" alt="">
+        <svg class="s3-jumpscare-eyes" viewBox="0 0 640 240" aria-hidden="true">
+            <defs>
+                <radialGradient id="s3EyeScleraGlow" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#ff495c"/>
+                    <stop offset="48%" stop-color="#c4162c"/>
+                    <stop offset="84%" stop-color="#52040e"/>
+                    <stop offset="100%" stop-color="#140105"/>
+                </radialGradient>
+                <linearGradient id="s3EyeSlitGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2b0107"/>
+                    <stop offset="50%" stop-color="#090002"/>
+                    <stop offset="100%" stop-color="#2b0107"/>
+                </linearGradient>
+            </defs>
+            {{-- Mata Kiri (gaya arsiran tinta Mata Pengintai) --}}
+            <g class="s3-js-lid">
+                <path d="M24 120 Q145 24 278 120 Q145 216 24 120 Z" fill="#060208" stroke="#000" stroke-width="10"/>
+                <path d="M40 120 Q145 42 262 120 Q145 198 40 120 Z" fill="url(#s3EyeScleraGlow)" stroke="#120206" stroke-width="5"/>
+                <path d="M58 96 L88 112 M72 148 L104 134 M236 94 L208 110 M228 148 L200 132 M112 66 L124 88 M188 68 L176 90" stroke="#1f0208" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+                <ellipse cx="151" cy="120" rx="22" ry="62" fill="#ff2e46" opacity="0.58"/>
+                <path d="M151 54 Q169 120 151 186 Q133 120 151 54 Z" fill="url(#s3EyeSlitGlow)" stroke="#ff6b7d" stroke-width="2"/>
+                <path d="M28 116 Q145 22 276 116 M34 126 Q145 210 268 126" fill="none" stroke="#08030a" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            {{-- Mata Kanan (gaya arsiran tinta Mata Pengintai) --}}
+            <g class="s3-js-lid">
+                <path d="M362 120 Q495 24 616 120 Q495 216 362 120 Z" fill="#060208" stroke="#000" stroke-width="10"/>
+                <path d="M378 120 Q495 42 600 120 Q495 198 378 120 Z" fill="url(#s3EyeScleraGlow)" stroke="#120206" stroke-width="5"/>
+                <path d="M398 96 L428 112 M412 148 L444 134 M576 94 L548 110 M568 148 L540 132 M452 66 L464 88 M528 68 L516 90" stroke="#1f0208" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+                <ellipse cx="489" cy="120" rx="22" ry="62" fill="#ff2e46" opacity="0.58"/>
+                <path d="M489 54 Q507 120 489 186 Q471 120 489 54 Z" fill="url(#s3EyeSlitGlow)" stroke="#ff6b7d" stroke-width="2"/>
+                <path d="M364 116 Q495 22 612 116 M372 126 Q495 210 606 126" fill="none" stroke="#08030a" stroke-width="6" stroke-linecap="round"/>
+            </g>
+        </svg>
+    </div>
 
-    {{-- Hiasan Meja Detektif (Kiri bawah: kopi & kaca pembesar, Kanan bawah: lilin menyala) --}}
+    {{-- Dekorasi Meja Investigasi (Lampu meja hangat, berkas KASUS OVERSHARE, tumpukan dokumen, dan lilin) --}}
     <div class="s3-desk-decor" aria-hidden="true">
-        <div class="s3-decor-coffee">
-            <div class="s3-decor-coffee-rim"></div>
+        <div class="s3-desk-lamp-glow"></div>
+        <svg class="s3-desk-lamp" viewBox="0 0 120 165" aria-hidden="true">
+            <ellipse cx="42" cy="152" rx="30" ry="9" fill="#1b1411" stroke="#090605" stroke-width="2.5"/>
+            <path d="M36 150 Q24 88 52 54 Q70 34 86 46" fill="none" stroke="#2c221d" stroke-width="7" stroke-linecap="round"/>
+            <path d="M36 150 Q24 88 52 54 Q70 34 86 46" fill="none" stroke="#4f3e34" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M68 42 L106 32 L114 72 L62 66 Z" fill="#231a15" stroke="#0a0706" stroke-width="2.5"/>
+            <ellipse cx="89" cy="69" rx="22" ry="6" fill="#ffd47f" opacity="0.92"/>
+        </svg>
+
+        <div class="s3-dossier-stack">
+            <div class="s3-doc-sheet is-back"></div>
+            <div class="s3-doc-sheet is-mid"></div>
+            <div class="s3-dossier-folder">
+                <span class="s3-dossier-title">KASUS<br>OVERSHARE</span>
+                <span class="s3-dossier-stamp">RAHASIA</span>
+            </div>
+            <div class="s3-desk-pinned-clue is-c1">
+                <img src="{{ asset('assets/story/story_02_rahasia.png') }}" alt="">
+            </div>
+            <div class="s3-desk-pinned-clue is-c2">
+                <img src="{{ asset('assets/story/story_04_menyendiri.png') }}" alt="">
+            </div>
         </div>
-        <div class="s3-decor-loupe">
-            <div class="s3-decor-loupe-lens"></div>
-            <div class="s3-decor-loupe-handle"></div>
+
+        <div class="s3-right-desk-docs">
+            <div class="s3-right-doc-paper is-under"></div>
+            <div class="s3-right-doc-paper"></div>
         </div>
+
         <div class="s3-decor-candle" id="deskCandle">
             <div class="s3-candle-halo"></div>
             <div class="s3-candle-smoke"></div>
@@ -838,6 +1490,7 @@
     </div>
 
     <audio id="stage3Bgm" src="{{ asset('assets/audio/stage1-bgm.mp3') }}" loop preload="auto"></audio>
+    <audio id="stage3JumpscareSfx" src="{{ asset('assets/audio/jumpscare.mp3') }}" preload="auto"></audio>
 
     <div class="stage-curtains" id="stageCurtains" aria-hidden="true">
         <div class="curtain-panel curtain-left"></div>
@@ -849,7 +1502,7 @@
 
         <div class="stage-progress-wrap">
             <div class="stage-progress-meta">
-                <span id="stageProgressStep">BUKTI 1 / 3</span>
+                <span id="stageProgressStep">POSTINGAN 1 / 3</span>
                 <span>ALUR STAGE 3</span>
             </div>
             <div class="stage-progress-bar sketch-frame" role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1" id="stageProgressBar">
@@ -875,13 +1528,7 @@
     </div>
 
     <div class="omori-arena">
-        <div class="omori-mon-wrap">
-            <img id="mon"
-                 class="omori-center-mon"
-                 src="{{ asset('assets/monster/3_mata_pengintai_v2.png') }}"
-                 alt="Monster Mata Pengintai"
-                 title="Klik untuk mendengar bisikan Mata Pengintai">
-        </div>
+        <span id="mon" hidden aria-hidden="true"></span>
 
         {{-- Kiri atas: Kartu Naya (persis Stage 1) --}}
         <div class="left-col-stack">
@@ -908,27 +1555,36 @@
                         </span>
                         <div class="stat-track">
                             <div class="stat-fill ink" id="coretBar" style="width:0%"></div>
-                            <span class="stat-val" id="coretVal">0/9</span>
+                            <span class="stat-val" id="coretVal">0/12</span>
                         </div>
                     </div>
                 </div>
             </aside>
-
-            <button type="button" id="lensSizeBtn" class="s3-lens-control sketch-frame" title="Klik untuk ganti ukuran Kaca Pembesar">
-                <span>Kaca Pembesar</span>
-                <strong id="lensSizeLabel">Sedang</strong>
-            </button>
         </div>
 
-        {{-- Tengah: Alas meja hijau tua + Postingan IG --}}
+        {{-- Tengah: Alas meja hijau tua + Postingan IG + Petunjuk + Tombol Aksi --}}
         <section class="omori-center-col s3-center-col">
             <div class="s3-desk-mat">
-                <div class="s3-page-viewport" id="pageViewport">
+                <div class="s3-page-viewport" id="pageViewport" style="--lens-r: 34px;">
                     <div class="s3-page-layer" id="pageLayerBlur"></div>
                     <div class="s3-page-layer is-sharp" id="pageLayerSharp" aria-hidden="true"></div>
                     <div class="s3-magnifier-ring" id="magnifierRing" aria-hidden="true"></div>
                 </div>
-                <p class="s3-mat-hint" id="matHint">Arahkan kaca pembesar, lalu klik bagian teks yang berbahaya (Caption / Info / Metadata)</p>
+                <p class="s3-mat-hint" id="matHint">Arahkan kaca pembesar, lalu klik bagian berbahaya (Foto / Caption / Info / Metadata)</p>
+                <div class="s3-mat-actions" id="matActions" hidden>
+                    <button type="button" class="omori-icon-action action-sword is-next s3-action-pill" id="nextPostBtn" hidden title="Lanjut ke postingan berikutnya" aria-label="Postingan berikutnya">
+                        <span>Postingan berikutnya</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M5 12h12.17l-4.58-4.59L14 6l7 7-7 7-1.41-1.41L17.17 13H5v-1z"/></svg>
+                    </button>
+                    <button type="button" class="omori-icon-action action-recycle s3-action-pill" id="retryBtn" hidden title="Ulangi stage" aria-label="Ulangi stage">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+                        <span>Ulangi</span>
+                    </button>
+                    <a class="btn omori-icon-action action-sword is-next s3-action-pill" id="nextStageBtn" href="{{ route('stage.show', 4) }}" hidden title="Lanjut ke Stage 4" aria-label="Lanjut ke Stage 4">
+                        <span>Lanjut Stage 4</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M5 12h12.17l-4.58-4.59L14 6l7 7-7 7-1.41-1.41L17.17 13H5v-1z"/></svg>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -972,19 +1628,24 @@
         </div>
     </div>
 
-    <div class="omori-actions">
-        <button type="button" class="omori-icon-action action-sword is-next s3-action-pill" id="nextPostBtn" hidden title="Lanjut ke postingan berikutnya" aria-label="Postingan berikutnya">
-            <span>Bukti berikutnya</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M5 12h12.17l-4.58-4.59L14 6l7 7-7 7-1.41-1.41L17.17 13H5v-1z"/></svg>
+    {{-- Kiri bawah: 2 pilihan ukuran kaca pembesar (Kecil & Sedang) seperti properti meja detektif --}}
+    <div class="s3-lens-dock" role="group" aria-label="Ukuran Kaca Pembesar">
+        <button type="button" class="s3-lens-option is-active" id="lensBtnSmall" data-lens-size="small" aria-pressed="true" title="Kaca pembesar ukuran kecil">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="14" cy="13" r="6.5" fill="rgba(255,250,235,0.28)" stroke="#24160d" stroke-width="2.5"/>
+                <circle cx="14" cy="13" r="5" fill="none" stroke="#c89d54" stroke-width="1"/>
+                <line x1="18.8" y1="17.8" x2="26.5" y2="25.5" stroke="#24160d" stroke-width="3.6" stroke-linecap="round"/>
+            </svg>
+            <span>Kecil</span>
         </button>
-        <button type="button" class="omori-icon-action action-recycle s3-action-pill" id="retryBtn" hidden title="Ulangi stage" aria-label="Ulangi stage">
-            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
-            <span>Ulangi</span>
+        <button type="button" class="s3-lens-option" id="lensBtnMedium" data-lens-size="medium" aria-pressed="false" title="Kaca pembesar ukuran sedang">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="13" cy="12" r="9.5" fill="rgba(255,250,235,0.28)" stroke="#24160d" stroke-width="2.5"/>
+                <circle cx="13" cy="12" r="7.5" fill="none" stroke="#c89d54" stroke-width="1"/>
+                <line x1="19.8" y1="18.8" x2="27.5" y2="26.5" stroke="#24160d" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span>Sedang</span>
         </button>
-        <a class="btn omori-icon-action action-sword is-next s3-action-pill" id="nextStageBtn" href="{{ route('stage.show', 4) }}" hidden title="Lanjut ke Stage 4" aria-label="Lanjut ke Stage 4">
-            <span>Lanjut Stage 4</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M5 12h12.17l-4.58-4.59L14 6l7 7-7 7-1.41-1.41L17.17 13H5v-1z"/></svg>
-        </a>
     </div>
 
     <div class="omori-chat-wrap">
@@ -1161,15 +1822,16 @@
     }
 
     /* ============================================================
-       TAHAP (B): KACA PEMBESAR, ATURAN KUNCI, & KLIK LINGKARAN MERAH
+       TAHAP 2(B)-(D): KACA PEMBESAR (KECIL/SEDANG), JUMPSCARE 3S + SFX
        ============================================================ */
-    const LENS_SIZES = [
-        { name: 'Kecil',  radius: 46 },
-        { name: 'Sedang', radius: 70 },
-        { name: 'Besar',  radius: 96 }
-    ];
-    const INSPECTABLE_KEYS = ['caption', 'additionalInfo', 'metadata'];
+    const LENS_RADII = {
+        small: 34,
+        medium: 62
+    };
+    let currentLensKey = 'small';
+    const INSPECTABLE_KEYS = ['foto', 'caption', 'additionalInfo', 'metadata'];
     const PART_LABELS = {
+        foto: 'Foto',
         caption: 'Caption',
         additionalInfo: 'Info Tambahan',
         metadata: 'Metadata'
@@ -1185,15 +1847,15 @@
 
     const guideSlides = [
         { speaker: 'NAYA', mood: 'tense',  text: 'Detektif, periksa postingan di meja ini sebelum Mata Pengintai membaca celah privasiku!' },
-        { speaker: 'NAYA', mood: 'normal', text: 'Gunakan kaca pembesar untuk melihat isi postingan yang buram. Judul & foto sudah dikunci; klik Caption, Info Tambahan, atau Metadata yang berbahaya untuk menandainya!' },
+        { speaker: 'NAYA', mood: 'normal', text: 'Gunakan kaca pembesar untuk memeriksa Foto, Caption, Info Tambahan, dan Metadata yang buram. Klik bagian yang berbahaya untuk menandainya!' },
         { speaker: 'NAYA', mood: 'happy',  text: 'Semua bagian yang kamu lingkari merah akan masuk ke catatan "Temuanku". Klik lagi bila ingin membatalkannya.' }
     ];
 
-    /* Terapkan aturan user: cukup judul/header dan foto postingan yang dikunci; Caption, Info Tambahan, dan Metadata dibuka */
+    /* Semua bagian postingan dibuka agar user bisa menilai Foto, Caption, Info Tambahan, dan Metadata tanpa ada yang terkunci */
     function prepareStage3Posts() {
         const list = initialPosts();
         list.forEach((p) => {
-            p.foto.locked = true;
+            p.foto.locked = false;
             p.caption.locked = false;
             p.additionalInfo.locked = false;
             p.metadata.locked = false;
@@ -1204,7 +1866,6 @@
     let posts = prepareStage3Posts();
     let currentIndex = 0;
     let postEvaluated = false;
-    let lensSizeIdx = 1;
     let stageEntered = false;
     let isPaused = false;
     let guideShownOnce = false;
@@ -1241,7 +1902,7 @@
         document.getElementById('stageProgressFill').style.width = `${pct}%`;
         document.getElementById('stageProgressPct').textContent = `${pct}%`;
         document.getElementById('stageProgressBar').setAttribute('aria-valuenow', String(pct));
-        document.getElementById('stageProgressStep').textContent = `BUKTI ${currentIndex + 1} / ${posts.length}`;
+        document.getElementById('stageProgressStep').textContent = `POSTINGAN ${currentIndex + 1} / ${posts.length}`;
     }
 
     function updateCandleGlow(sputter) {
@@ -1258,51 +1919,50 @@
         }
     }
 
-    function buildBgArsiran() {
-        const svg = document.getElementById('bgArsiranLayer');
-        if (!svg) return;
-        const NS = 'http://www.w3.org/2000/svg';
-        svg.innerHTML = '';
+    let watcherJumpscareTimer = null;
 
-        let seed = 3071;
-        const rand = () => {
-            seed = (seed * 16807) % 2147483647;
-            return (seed - 1) / 2147483646;
-        };
-
-        for (let lvl = 1; lvl <= 5; lvl++) {
-            const g = document.createElementNS(NS, 'g');
-            g.setAttribute('class', 'bg-hatch-group');
-            g.dataset.level = String(lvl);
-
-            const clusterCount = 12 + lvl * 5;
-            for (let c = 0; c < clusterCount; c++) {
-                const cx = rand() * 1200;
-                const cy = rand() * 720;
-                const angle = (rand() - 0.5) * 2.4;
-                const strokes = 3 + Math.floor(rand() * 4);
-                const len = 36 + rand() * 76;
-
-                for (let s = 0; s < strokes; s++) {
-                    const offset = (s - strokes / 2) * (5 + rand() * 4);
-                    const px = cx + Math.cos(angle + Math.PI / 2) * offset;
-                    const py = cy + Math.sin(angle + Math.PI / 2) * offset;
-                    const x1 = px - Math.cos(angle) * len * 0.5;
-                    const y1 = py - Math.sin(angle) * len * 0.5;
-                    const x2 = px + Math.cos(angle) * len * 0.5;
-                    const y2 = py + Math.sin(angle) * len * 0.5;
-
-                    const path = document.createElementNS(NS, 'path');
-                    path.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`);
-                    path.setAttribute('stroke', lvl >= 4 && rand() > 0.72 ? '#a1253a' : '#8d869c');
-                    path.setAttribute('stroke-width', (0.8 + rand() * 1.1).toFixed(2));
-                    path.setAttribute('fill', 'none');
-                    path.setAttribute('stroke-linecap', 'round');
-                    g.appendChild(path);
-                }
-            }
-            svg.appendChild(g);
+    function stopJumpscareAudio() {
+        const jsAudio = document.getElementById('stage3JumpscareSfx');
+        if (jsAudio) {
+            jsAudio.pause();
+            try { jsAudio.currentTime = 0; } catch (e) {}
         }
+    }
+
+    function clearWatcherJumpscare() {
+        if (watcherJumpscareTimer) {
+            clearTimeout(watcherJumpscareTimer);
+            watcherJumpscareTimer = null;
+        }
+        stopJumpscareAudio();
+        const overlay = document.getElementById('watcherJumpscare');
+        if (overlay) {
+            overlay.classList.remove('is-active');
+            overlay.hidden = true;
+        }
+    }
+
+    function triggerWatcherJumpscare() {
+        const overlay = document.getElementById('watcherJumpscare');
+        if (!overlay) return;
+
+        clearWatcherJumpscare();
+        overlay.hidden = false;
+        void overlay.offsetWidth;
+        overlay.classList.add('is-active');
+
+        const jsAudio = document.getElementById('stage3JumpscareSfx');
+        if (jsAudio && !(window.Sfx && window.Sfx.isMuted())) {
+            jsAudio.volume = 0.42;
+            try { jsAudio.currentTime = 0; } catch (e) {}
+            jsAudio.play().catch(() => {});
+        } else if (window.Sfx && typeof window.Sfx.play === 'function') {
+            window.Sfx.play('ambientWhisper');
+        }
+
+        watcherJumpscareTimer = setTimeout(() => {
+            clearWatcherJumpscare();
+        }, 3020);
     }
 
     function applyResult(correct, total) {
@@ -1319,9 +1979,7 @@
             wrongHits = Math.min(5, wrongHits + wrong);
             const dangerTint = document.getElementById('dangerTint');
             if (dangerTint) dangerTint.style.setProperty('--danger', String(Math.min(0.85, wrongHits * 0.17)));
-            document.querySelectorAll('#bgArsiranLayer .bg-hatch-group').forEach((grp) => {
-                grp.classList.toggle('is-active', Number(grp.dataset.level || 0) <= wrongHits);
-            });
+            triggerWatcherJumpscare();
             updateCandleGlow(true);
         }
         updateHudBars();
@@ -1338,10 +1996,14 @@
         bgm.play().catch(() => {});
     }
 
-    window.onSfxStateChange = (muted) => syncBgm(muted, isPaused);
+    window.onSfxStateChange = (muted) => {
+        syncBgm(muted, isPaused);
+        if (muted) stopJumpscareAudio();
+    };
     window.onPauseStateChange = (paused) => {
         isPaused = paused;
         syncBgm(window.Sfx.isMuted(), isPaused);
+        if (paused) stopJumpscareAudio();
     };
 
     function setNayaEmotion(portraitKey) {
@@ -1430,14 +2092,16 @@
     }
 
     function buildIgPageMarkup(p, isSharp) {
-        const fotoText = p.foto.previewText;
+        const fotoText = (p.id === 1 || p.id === 3)
+            ? p.foto.previewText.replace(/\s*\(Aman\)/gi, '')
+            : p.foto.previewText;
         const captionDisplay = p.caption.originalText || p.caption.text;
         const addDisplay = p.additionalInfo.originalText;
         const metaDisplay = p.metadata.originalText;
         const blurCls = (!isSharp && !postEvaluated) ? 's3-blur-target' : '';
         const marked = markedPartsByPost[currentIndex] || [];
 
-        const renderPartRow = (partKey, labelText, bodyText) => {
+        const getPartVisualState = (partKey) => {
             const field = p[partKey];
             const isMarked = marked.includes(partKey);
             const isCorrect = postEvaluated && isFieldCorrect(field);
@@ -1463,18 +2127,24 @@
                     badgeHtml = `<span class="s3-eval-badge is-missed">! Terlewat</span>`;
                 }
             }
+            return { markCls, evalCls, clickableCls, interactiveAttrs, badgeHtml };
+        };
 
+        const renderPartRow = (partKey, labelText, bodyText) => {
+            const st = getPartVisualState(partKey);
             return `
-                <div class="s3-field-row ${clickableCls} ${markCls} ${evalCls}" data-part-key="${partKey}" ${interactiveAttrs}>
+                <div class="s3-field-row ${st.clickableCls} ${st.markCls} ${st.evalCls}" data-part-key="${partKey}" ${st.interactiveAttrs}>
                     ${redCircleSvgMarkup()}
                     <div class="s3-field-head">
                         <span class="s3-field-label">${labelText}</span>
-                        ${badgeHtml}
+                        ${st.badgeHtml}
                     </div>
                     <div class="${blurCls}">${bodyText}</div>
                 </div>
             `;
         };
+
+        const fotoState = getPartVisualState('foto');
 
         return `
             <article class="s3-ig-card">
@@ -1486,11 +2156,11 @@
                             <div class="s3-ig-scenario">${p.scenarioTitle}</div>
                         </div>
                     </div>
-                    <span class="s3-lock-badge">Judul Terkunci</span>
                 </div>
 
-                <div class="s3-ig-photo-box" title="Foto postingan terkunci (tidak dinilai)">
-                    <span class="s3-photo-lock-tag">Foto Terkunci</span>
+                <div class="s3-ig-photo-box ${fotoState.clickableCls} ${fotoState.markCls} ${fotoState.evalCls}" data-part-key="foto" ${fotoState.interactiveAttrs}>
+                    ${redCircleSvgMarkup()}
+                    <div class="s3-photo-status-slot">${fotoState.badgeHtml}</div>
                     <div class="s3-ig-photo-media ${blurCls}">
                         ${postFallbackSvg(p.id, isSharp ? 'sharp' : 'blur')}
                         <img src="/assets/posts/post${p.id}.jpg"
@@ -1504,7 +2174,7 @@
 
                 <div class="s3-ig-likes">
                     <span>&hearts; 128 suka</span>
-                    <span style="font-size:11px;color:#5c5372">Bukti ${currentIndex + 1}/${posts.length}</span>
+                    <span style="font-size:11px;color:#5c5372">Postingan ${currentIndex + 1}/${posts.length}</span>
                 </div>
 
                 ${renderPartRow('caption', 'Caption', captionDisplay)}
@@ -1619,11 +2289,13 @@
     }
 
     function syncActionButtons() {
+        const actionsWrap = document.getElementById('matActions');
         const nextBtn = document.getElementById('nextPostBtn');
         const retryBtn = document.getElementById('retryBtn');
         const stage4Btn = document.getElementById('nextStageBtn');
         const isLast = currentIndex >= posts.length - 1;
 
+        if (actionsWrap) actionsWrap.hidden = !postEvaluated;
         if (nextBtn) nextBtn.hidden = !postEvaluated || isLast;
         if (retryBtn) retryBtn.hidden = !postEvaluated || !isLast;
         if (stage4Btn) stage4Btn.hidden = !postEvaluated || !isLast;
@@ -1633,12 +2305,15 @@
         if (wrongItems.length === 0 && missedItems.length === 0) {
             return 'Tepat sekali, Detektif! Semua celah privasi di postingan ini berhasil ditemukan!';
         }
+        const cleanReason = (txt) => String(txt || '')
+            .replace(/\s*\((?:aman\s*&\s*)?terkunci\)/gi, '')
+            .replace(/\s+dan terkunci/gi, '');
         const notes = [];
         missedItems.forEach((key) => {
-            notes.push(`${PART_LABELS[key]} terlewat: ${p[key].reason}`);
+            notes.push(`${PART_LABELS[key]} terlewat: ${cleanReason(p[key].reason)}`);
         });
         wrongItems.forEach((key) => {
-            notes.push(`${PART_LABELS[key]} sebenarnya aman: ${p[key].reason}`);
+            notes.push(`${PART_LABELS[key]} sebenarnya aman: ${cleanReason(p[key].reason)}`);
         });
         return notes.join(' ');
     }
@@ -1810,7 +2485,7 @@
         wrongHits = 0;
         const dangerTint = document.getElementById('dangerTint');
         if (dangerTint) dangerTint.style.setProperty('--danger', '0');
-        document.querySelectorAll('#bgArsiranLayer .bg-hatch-group').forEach((grp) => grp.classList.remove('is-active'));
+        clearWatcherJumpscare();
         updateCandleGlow(false);
         const monEmo = document.getElementById('monEmotion');
         if (monEmo) monEmo.textContent = 'MENGINTAI';
@@ -1820,31 +2495,37 @@
         updateHudBars();
         syncActionButtons();
         syncBgm(window.Sfx.isMuted(), isPaused);
-        window.StageUI.setFace('07_curiga', 'Detektif, mari kita periksa ulang semua bukti postingan!');
+        window.StageUI.setFace('07_curiga', 'Detektif, mari kita periksa ulang semua postingan!');
     }
 
     window.onStageReset = resetStage3;
 
+    function applyLensSize(lensKey) {
+        currentLensKey = Object.prototype.hasOwnProperty.call(LENS_RADII, lensKey) ? lensKey : 'small';
+        const radius = LENS_RADII[currentLensKey];
+        const vp = document.getElementById('pageViewport');
+        if (vp) vp.style.setProperty('--lens-r', `${radius}px`);
+
+        document.querySelectorAll('.s3-lens-option').forEach((btn) => {
+            const active = btn.dataset.lensSize === currentLensKey;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+    }
+
     function renderBookPage() {
         const p = posts[currentIndex];
-        document.getElementById('stageProgressStep').textContent = `BUKTI ${currentIndex + 1} / ${posts.length}`;
+        document.getElementById('stageProgressStep').textContent = `POSTINGAN ${currentIndex + 1} / ${posts.length}`;
         document.getElementById('pageLayerBlur').innerHTML = buildIgPageMarkup(p, false);
         document.getElementById('pageLayerSharp').innerHTML = buildIgPageMarkup(p, true);
         renderTemuanku();
 
         const vp = document.getElementById('pageViewport');
         if (vp) {
+            vp.style.setProperty('--lens-r', `${LENS_RADII[currentLensKey]}px`);
             vp.classList.toggle('is-unlocked', postEvaluated);
             if (postEvaluated) vp.classList.remove('lens-active');
         }
-    }
-
-    function updateLensSizeUI() {
-        const cfg = LENS_SIZES[lensSizeIdx] || LENS_SIZES[1];
-        const vp = document.getElementById('pageViewport');
-        const label = document.getElementById('lensSizeLabel');
-        if (vp) vp.style.setProperty('--lens-r', `${cfg.radius}px`);
-        if (label) label.textContent = cfg.name;
     }
 
     let lastPointerDragDist = 0;
@@ -1974,15 +2655,22 @@
     let nayaCheerIdx = 0;
 
     document.addEventListener('DOMContentLoaded', () => {
-        buildBgArsiran();
+        clearWatcherJumpscare();
         updateCandleGlow(false);
         renderBookPage();
+        applyLensSize(currentLensKey);
         updateHudBars();
         syncActionButtons();
-        updateLensSizeUI();
         initMagnifierPointer();
         initTemuankuControls();
         setNayaEmotion('06_pegang_ponsel');
+
+        document.querySelectorAll('.s3-lens-option').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                window.Sfx.play('click');
+                applyLensSize(btn.dataset.lensSize);
+            });
+        });
 
         const nayaCard = document.getElementById('nayaCard');
         if (nayaCard) {
@@ -2008,12 +2696,13 @@
         document.getElementById('nextPostBtn').onclick = () => {
             if (currentIndex >= posts.length - 1) return;
             window.Sfx.play('click');
+            clearWatcherJumpscare();
             currentIndex++;
             postEvaluated = false;
             renderBookPage();
             updateHudBars();
             syncActionButtons();
-            window.StageUI.setFace('07_curiga', `Sekarang cek Bukti ${currentIndex + 1} dengan kaca pembesar, Detektif!`);
+            window.StageUI.setFace('07_curiga', `Sekarang cek Postingan ${currentIndex + 1} dengan kaca pembesar, Detektif!`);
         };
 
         document.getElementById('retryBtn').onclick = () => {
@@ -2035,12 +2724,6 @@
                 toggleMarkedPart(row.dataset.partKey);
             }
         });
-
-        document.getElementById('lensSizeBtn').onclick = () => {
-            window.Sfx.play('click');
-            lensSizeIdx = (lensSizeIdx + 1) % LENS_SIZES.length;
-            updateLensSizeUI();
-        };
 
         document.getElementById('openGuideBtn').onclick = () => {
             window.Sfx.play('click');
