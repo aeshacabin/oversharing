@@ -5,368 +5,172 @@
 @section('styles')
 <style>
     /* =========================================================
-       STAGE 3: MEJA DETEKTIF (Memakai struktur & kartu Stage 1)
+       STAGE 3 — TAHAP (A): TATA LETAK MEJA DETEKTIF
+       Mempertahankan #play.omori-stage, .omori-arena, dan kartu Stage 1
        ========================================================= */
-    .s3-warm-lamp {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        z-index: 1;
-        background:
-            radial-gradient(ellipse 46% 52% at 50% 42%, rgba(255, 204, 112, 0.24) 0%, rgba(214, 140, 62, 0.12) 44%, rgba(6, 5, 14, 0.45) 78%, rgba(2, 1, 7, 0.78) 100%),
-            radial-gradient(circle 180px at 50% 10%, rgba(255, 224, 150, 0.14) 0%, transparent 72%);
-    }
-
-    .s3-fireflies {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        z-index: 2;
-        overflow: hidden;
-    }
-
-    .s3-firefly {
-        position: absolute;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: #ffe694;
-        box-shadow: 0 0 8px 2px rgba(255, 222, 120, 0.75);
-        opacity: 0.25;
-        animation: s3FireflyFloat var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
-    }
-
-    @keyframes s3FireflyFloat {
-        0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.2; }
-        35%      { transform: translate(var(--dx, 14px), var(--dy, -18px)) scale(1.15); opacity: 0.85; }
-        70%      { transform: translate(calc(var(--dx, 14px) * -0.6), calc(var(--dy, -18px) * 0.5)) scale(0.95); opacity: 0.5; }
-    }
-
-    /* Kolom kiri bawah kartu Naya: 2 foto bukti kecil + benang merah */
-    .s3-evidence-area {
-        position: relative;
-        width: 100%;
-        height: 112px;
-        pointer-events: none;
-    }
-
-    .s3-evidence-threads {
-        position: absolute;
-        inset: -10px -90px -8px -10px;
-        width: calc(100% + 100px);
-        height: calc(100% + 18px);
-        overflow: visible;
-        z-index: 1;
-    }
-
-    .s3-evidence-threads path {
-        fill: none;
-        stroke: #c0405a;
-        stroke-width: 2.4;
-        stroke-linecap: round;
-        filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
-    }
-
-    .s3-mini-polaroid {
-        position: absolute;
-        width: 114px;
-        background: #f5efe2;
-        color: #161224;
-        border: 2px solid #000;
-        box-shadow: 0 5px 14px rgba(0, 0, 0, 0.78);
-        padding: 5px 5px 4px;
-        text-align: center;
-        z-index: 2;
-    }
-
-    .s3-mini-polaroid.is-where {
-        left: 6px;
-        top: 0;
-        transform: rotate(-5deg);
-    }
-
-    .s3-mini-polaroid.is-when {
-        right: 4px;
-        top: 40px;
-        transform: rotate(4deg);
-    }
-
-    .s3-mini-pin {
-        position: absolute;
-        top: -5px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #d13850;
-        border: 1.5px solid #000;
-    }
-
-    .s3-mini-frame {
-        height: 36px;
-        border: 1.5px solid #161224;
-        display: grid;
-        place-items: center;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        color: #f4ede0;
-    }
-
-    .s3-mini-polaroid.is-where .s3-mini-frame {
-        background: #2f5241;
-    }
-
-    .s3-mini-polaroid.is-when .s3-mini-frame {
-        background: #463252;
-    }
-
-    .s3-mini-caption {
-        margin-top: 3px;
-        font-size: 11px;
-        font-weight: 700;
-        color: #211b2e;
-        line-height: 1.1;
-    }
-
-    /* Kolom kanan: kartu Mata Pengintai + 2 stempel di bawahnya */
-    .s3-right-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        align-self: start;
-        z-index: 3;
-    }
-
-    .s3-stamps-panel {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        padding: 0 2px;
-    }
-
-    .s3-stamps-hint {
-        font-size: 12px;
-        font-weight: 700;
-        color: #f5efe2;
-        text-shadow: 1px 1px 0 #000;
-        letter-spacing: 0.03em;
-        text-align: center;
-    }
-
-    .s3-stamps-row {
-        display: flex;
-        justify-content: center;
-        gap: 14px;
-        width: 100%;
-    }
-
-    .s3-stamp-tool {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        background: transparent;
-        border: 0;
-        box-shadow: none;
-        padding: 2px;
-        cursor: grab;
-        touch-action: none;
-        user-select: none;
-        transition: transform 0.14s ease, filter 0.15s ease;
-    }
-
-    .s3-stamp-tool:hover:not(:disabled) {
-        transform: translateY(-3px);
+    #play.omori-stage.s3-desk-stage {
+        gap: 8px;
+        padding: 10px 18px;
         background: transparent;
     }
 
-    .s3-stamp-tool:active:not(:disabled) {
-        cursor: grabbing;
-        box-shadow: none;
-    }
-
-    .s3-stamp-tool:disabled {
-        opacity: 0.45;
-        cursor: default;
-    }
-
-    .s3-stamp-tool.is-selected {
-        transform: translateY(-4px) scale(1.06);
-        filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.85));
-    }
-
-    .s3-stamp-knob {
-        width: 26px;
-        height: 20px;
-        border-radius: 50% 50% 42% 42%;
-        background: radial-gradient(circle at 35% 30%, #b57b4a 0%, #804f29 65%, #4d2c12 100%);
-        border: 2px solid #000;
-        box-shadow: inset 0 2px 3px rgba(255, 220, 180, 0.28);
-    }
-
-    .s3-stamp-neck {
-        width: 11px;
-        height: 11px;
-        background: linear-gradient(90deg, #5e3819 0%, #8c5830 55%, #4a2a11 100%);
-        border-left: 2px solid #000;
-        border-right: 2px solid #000;
-        margin-top: -2px;
-    }
-
-    .s3-stamp-pad {
-        min-width: 80px;
-        padding: 5px 11px;
-        border: 2.5px solid #000;
-        border-radius: 6px;
-        color: #fff;
-        font-size: 12.5px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-align: center;
-        box-shadow: 0 4px 0 #000, 0 8px 14px rgba(0, 0, 0, 0.65);
-        margin-top: -1px;
-    }
-
-    .s3-stamp-tool.is-safe .s3-stamp-pad {
-        background: linear-gradient(180deg, #278055 0%, #175437 100%);
-    }
-
-    .s3-stamp-tool.is-leak .s3-stamp-pad {
-        background: linear-gradient(180deg, #bf3249 0%, #85182b 100%);
-    }
-
-    /* Ghost stempel saat di-drag */
-    .s3-drag-ghost {
-        position: fixed;
-        left: 0;
-        top: 0;
-        z-index: 80;
+    /* Latar meja kayu gelap + cahaya lampu hangat di tengah + pinggir gelap */
+    .s3-wood-desk {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
         pointer-events: none;
-        transform: translate(-50%, -55%) rotate(-6deg) scale(1.06);
-        padding: 5px 14px;
-        border: 3px solid currentColor;
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        background: rgba(250, 244, 232, 0.94);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+        background-color: #24140c;
+        background-image:
+            radial-gradient(ellipse 52% 58% at 50% 44%, rgba(255, 206, 128, 0.24) 0%, rgba(168, 102, 46, 0.12) 44%, rgba(8, 4, 2, 0.62) 78%, rgba(3, 2, 4, 0.92) 100%),
+            repeating-linear-gradient(
+                180deg,
+                rgba(255, 205, 155, 0.045) 0px,
+                rgba(255, 205, 155, 0.045) 2px,
+                transparent 2px,
+                transparent 62px,
+                rgba(0, 0, 0, 0.42) 62px,
+                rgba(0, 0, 0, 0.42) 64px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                rgba(255, 196, 140, 0.025) 0px,
+                rgba(255, 196, 140, 0.025) 3px,
+                transparent 3px,
+                transparent 24px
+            ),
+            linear-gradient(180deg, #2d190e 0%, #3d2213 48%, #25130a 100%);
     }
 
-    .s3-drag-ghost.is-safe { color: #196b45; }
-    .s3-drag-ghost.is-leak { color: #a81c36; }
+    .s3-desk-stage .omori-dark-vignette {
+        background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 34%, rgba(2, 1, 5, 0.68) 82%, rgba(0, 0, 0, 0.92) 100%);
+    }
 
-    /* Tengah: Map Berkas Cokelat & Kartu Postingan IG */
-    .s3-center-col {
+    /* Bar atas tidak menimpa postingan */
+    .s3-desk-stage .omori-topbar {
+        z-index: 6;
+    }
+
+    /* Kolom tengah: alas meja hijau tua + postingan IG */
+    .s3-desk-stage .s3-center-col {
         justify-content: center;
         align-items: center;
         padding-bottom: 0;
         min-height: 0;
-        max-height: 100%;
     }
 
-    .s3-dossier-folder {
+    .s3-desk-mat {
         position: relative;
-        width: min(560px, 100%);
+        width: min(610px, 100%);
         max-height: 100%;
-        background: linear-gradient(165deg, #d0a262 0%, #b88747 100%);
-        border: 3px solid #2b1a09;
-        border-radius: 6px 10px 8px 8px;
-        box-shadow: 0 0 0 2px #000, 0 18px 40px rgba(0, 0, 0, 0.9);
-        padding: 8px 10px 10px;
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        transform-origin: left center;
-    }
-
-    .s3-dossier-folder.is-flipping {
-        animation: s3FolderFlip 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes s3FolderFlip {
-        0%   { transform: perspective(1000px) rotateY(0deg) scale(1); }
-        45%  { transform: perspective(1000px) rotateY(-14deg) scale(0.97); }
-        100% { transform: perspective(1000px) rotateY(0deg) scale(1); }
-    }
-
-    .s3-dossier-paper {
-        position: relative;
-        flex: 1;
-        min-height: 0;
         background:
-            radial-gradient(circle at 88% 12%, rgba(182, 136, 74, 0.14) 0%, transparent 28%),
-            radial-gradient(circle at 10% 88%, rgba(154, 112, 58, 0.12) 0%, transparent 25%),
-            #f3ead5;
-        border: 2px solid #593b18;
-        padding: 8px 14px 12px;
+            radial-gradient(circle at 50% 35%, rgba(92, 148, 118, 0.16) 0%, rgba(25, 58, 44, 0.94) 68%, rgba(16, 40, 30, 0.98) 100%);
+        border: 3px solid #142b20;
+        border-radius: 10px;
+        box-shadow:
+            inset 0 0 0 2px rgba(178, 214, 192, 0.16),
+            0 14px 32px rgba(0, 0, 0, 0.72);
+        padding: 14px 20px 10px;
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 0;
         overflow: hidden;
     }
 
-    .s3-dossier-top {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    .s3-dossier-case {
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        color: #70491e;
-    }
-
-    .s3-secret-stamp {
-        padding: 2px 10px;
-        border: 2px solid #b53445;
-        color: #b53445;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        transform: rotate(7deg);
-        background: rgba(255, 250, 240, 0.72);
-        flex: none;
-    }
-
-    /* Postingan IG miring dengan selotip */
-    .s3-ig-wrap {
-        position: relative;
-        width: min(440px, 95%);
-        margin: 0 auto;
-        transform: rotate(-1.4deg);
-        transition: transform 0.2s ease;
-    }
-
-    .s3-ig-tape {
+    .s3-desk-mat::before {
+        content: '';
         position: absolute;
-        top: -10px;
-        left: 36%;
-        width: 78px;
-        height: 18px;
-        background: rgba(232, 221, 188, 0.84);
-        border: 1px solid rgba(50, 36, 18, 0.45);
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
-        transform: rotate(-5deg);
-        z-index: 5;
+        inset: 7px;
+        border: 1.5px dashed rgba(190, 224, 204, 0.22);
+        border-radius: 6px;
         pointer-events: none;
     }
 
-    .s3-ig-card {
+    /* Kartu Postingan Instagram di atas alas hijau */
+    .s3-page-viewport {
         position: relative;
+        width: min(370px, 100%);
+        max-height: 100%;
+        overflow: hidden;
+        touch-action: none;
+        cursor: crosshair;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.56);
+    }
+
+    .s3-page-viewport.is-unlocked {
+        touch-action: auto;
+        cursor: default;
+    }
+
+    .s3-page-layer {
+        position: relative;
+        width: 100%;
+    }
+
+    .s3-page-layer.is-sharp {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        clip-path: circle(0px at -200px -200px);
+        opacity: 0;
+        transition: opacity 0.1s ease;
+    }
+
+    .s3-page-viewport.lens-active .s3-page-layer.is-sharp {
+        opacity: 1;
+        clip-path: circle(var(--lens-r, 70px) at var(--lens-x, -200px) var(--lens-y, -200px));
+    }
+
+    .s3-magnifier-ring {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc(var(--lens-r, 70px) * 2);
+        height: calc(var(--lens-r, 70px) * 2);
+        border-radius: 50%;
+        border: 4px solid #2b2118;
+        box-shadow:
+            0 0 0 2px #c89d54,
+            inset 0 0 12px rgba(255, 255, 255, 0.35),
+            0 8px 18px rgba(0, 0, 0, 0.55);
+        background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.18) 0%, transparent 56%);
+        transform: translate(calc(var(--lens-x, -200px) - var(--lens-r, 70px)), calc(var(--lens-y, -200px) - var(--lens-r, 70px)));
+        pointer-events: none;
+        z-index: 8;
+        opacity: 0;
+        transition: opacity 0.1s ease;
+    }
+
+    .s3-magnifier-ring::after {
+        content: '';
+        position: absolute;
+        width: 12px;
+        height: 40px;
+        background: linear-gradient(90deg, #4b2d1b 0%, #7d4e2d 55%, #3b2214 100%);
+        border: 2px solid #120b07;
+        border-radius: 4px;
+        right: -10px;
+        bottom: -26px;
+        transform: rotate(-42deg);
+        transform-origin: top center;
+    }
+
+    .s3-page-viewport.lens-active .s3-magnifier-ring {
+        opacity: 1;
+    }
+
+    .s3-ig-card {
         background: #ffffff;
         color: #161224;
-        border: 2px solid #161224;
-        box-shadow: 0 8px 18px rgba(24, 16, 8, 0.26);
-        padding: 8px 11px 9px;
+        border: 2px solid #110d1a;
+        padding: 8px 10px 9px;
         display: flex;
         flex-direction: column;
-        justify-content: flex-start;
-        gap: 5px;
+        gap: 6px;
         font-size: 13px;
         line-height: 1.32;
     }
@@ -376,6 +180,8 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #e4ded3;
     }
 
     .s3-ig-user {
@@ -399,30 +205,60 @@
         font-size: 13px;
         font-weight: 700;
         color: #161224;
+        line-height: 1.1;
     }
 
     .s3-ig-scenario {
         font-size: 11px;
         color: #6b6182;
+        line-height: 1.1;
     }
 
-    /* Foto blur bertuliskan FOTO TERKUNCI */
+    .s3-lock-badge {
+        flex: none;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: #ece7dc;
+        color: #5b5169;
+        border: 1px solid #bdb3a3;
+    }
+
     .s3-ig-photo-box {
         position: relative;
         width: 100%;
-        aspect-ratio: 2.25 / 1;
-        max-height: 21vh;
+        aspect-ratio: 16 / 9;
+        max-height: 22vh;
         background: #2b2238;
         border: 1.5px solid #161224;
         overflow: hidden;
+        cursor: default;
+    }
+
+    .s3-photo-lock-tag {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        z-index: 4;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: rgba(20, 16, 28, 0.84);
+        color: #efe7d6;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        pointer-events: none;
     }
 
     .s3-ig-photo-media {
         position: relative;
         width: 100%;
         height: 100%;
-        filter: blur(7px);
-        transform: scale(1.06);
     }
 
     .s3-ig-photo-media img,
@@ -438,224 +274,568 @@
     .s3-ig-photo-media img { z-index: 2; }
     .s3-ig-photo-media svg.s3-post-svg { z-index: 1; }
 
-    .s3-photo-lock-badge {
+    .s3-photo-overlay-strip {
         position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 4;
-        background: rgba(18, 15, 24, 0.92);
-        color: #f6eed8;
-        border: 2px solid #000;
-        padding: 5px 14px;
-        font-size: 12.5px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-        pointer-events: none;
+        left: 6px;
+        right: 6px;
+        bottom: 6px;
+        z-index: 3;
+        background: rgba(16, 13, 24, 0.86);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 3px 7px;
+        font-size: 11px;
+        line-height: 1.25;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
     }
 
     .s3-ig-likes {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         font-size: 12px;
         font-weight: 700;
         color: #9e1c36;
     }
 
-    /* Baris petunjuk & Pin bernomor */
-    .s3-clue-row {
+    .s3-field-row {
         position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 4px 6px;
-        border-top: 1px dashed rgba(40, 32, 60, 0.25);
-        transition: background-color 0.16s ease, outline-color 0.16s ease;
-    }
-
-    .s3-clue-row.is-interactive {
-        cursor: pointer;
-        border-radius: 4px;
-    }
-
-    .s3-clue-row.is-interactive:hover,
-    .s3-clue-row.is-drop-hover {
-        background: rgba(255, 214, 102, 0.28);
-        outline: 2px dashed #c0405a;
-    }
-
-    .s3-clue-row.is-correct-eval {
-        background: rgba(143, 191, 174, 0.22);
-    }
-
-    .s3-clue-row.is-wrong-eval {
-        background: rgba(255, 112, 136, 0.18);
-    }
-
-    .s3-clue-text {
-        flex: 1;
-        min-width: 0;
+        padding: 5px 8px;
+        border: 1.5px dashed rgba(74, 68, 104, 0.34);
+        background: #faf7f2;
         font-size: 12.5px;
         line-height: 1.3;
-        color: #161224;
+        border-radius: 6px;
+        transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .s3-clue-text strong {
-        color: #463b5e;
-        font-size: 11.5px;
+    .s3-field-row.is-clickable {
+        cursor: pointer;
     }
 
-    .s3-clue-right {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        flex: none;
+    .s3-field-row.is-clickable:hover {
+        background: #fff8ed;
+        border-color: #9b2c3f;
     }
 
-    .s3-clue-cap {
-        display: inline-block;
-        padding: 1px 7px;
-        border: 2px solid currentColor;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        transform: rotate(-7deg);
-        background: rgba(255, 250, 240, 0.92);
-        animation: s3StampSlam 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    .s3-field-row.is-clickable:focus-visible {
+        outline: 2px solid #c92038;
+        outline-offset: 2px;
     }
 
-    .s3-clue-cap.is-safe { color: #196b45; }
-    .s3-clue-cap.is-leak { color: #a81c36; }
-
-    @keyframes s3StampSlam {
-        from { opacity: 0; transform: scale(1.6) rotate(-14deg); }
-        to   { opacity: 1; transform: scale(1) rotate(-7deg); }
+    /* Lingkaran merah tulisan tangan saat bagian postingan ditandai */
+    .s3-field-row.is-marked-danger {
+        border: 2.5px solid #c92038;
+        border-radius: 16px 11px 18px 13px / 11px 15px 12px 16px;
+        background: #ffe8eb;
+        box-shadow:
+            0 0 0 2px rgba(201, 32, 56, 0.2),
+            inset 0 0 0 1px rgba(201, 32, 56, 0.35);
     }
 
-    .s3-pin-badge {
-        width: 22px;
-        height: 22px;
-        border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, #ff7a8f 0%, #c03048 70%, #7d1526 100%);
-        color: #fff;
-        border: 1.5px solid #000;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-        display: inline-grid;
-        place-items: center;
-        font-size: 11.5px;
-        font-weight: 700;
-        flex: none;
-    }
-
-    .s3-pin-badge.is-stamped {
-        outline: 2px solid #161224;
-    }
-
-    /* Tombol aksi bawah (Konfirmasi, Balik halaman, Ulangi, Lanjut) */
-    .s3-action-pill {
-        width: auto;
-        min-width: 150px;
-        height: 44px;
-        padding: 0 18px;
-        font-size: 13.5px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        gap: 8px;
-    }
-
-    /* Pop-up Modal Koreksi jika ada salah */
-    .s3-wrong-card {
-        width: min(540px, 95vw);
-        max-height: 84vh;
-        overflow: auto;
-        background: #f4ede0;
-        color: #161224;
-        border: 3px solid #000;
-        --sketch-border: #9e1c36;
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.94);
-        padding: 18px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
-        text-align: left;
-        animation: cardIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .s3-wrong-head {
+    .s3-field-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        border-bottom: 2px solid #9e1c36;
-        padding-bottom: 7px;
+        gap: 6px;
+        margin-bottom: 1px;
     }
 
-    .s3-wrong-head h2 { color: #5b1121; font-size: 19px; }
-
-    .s3-wrong-stamp {
-        padding: 2px 8px;
-        border: 2px solid #9e1c36;
-        color: #9e1c36;
-        font-size: 11px;
+    .s3-field-label {
+        display: block;
+        font-size: 10.5px;
         font-weight: 700;
-        letter-spacing: 0.08em;
-        transform: rotate(-4deg);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #50466b;
     }
 
-    .s3-wrong-item {
-        background: #fffaf2;
-        border: 2px solid #161224;
-        border-left: 5px solid #9e1c36;
-        padding: 8px 10px;
+    .s3-mark-pill {
+        display: none;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: #c92038;
+        color: #fff;
+        box-shadow: 0 1px 0 #5b0915;
+    }
+
+    .s3-field-row.is-marked-danger .s3-mark-pill {
+        display: inline-block;
+    }
+
+    .s3-red-circle-svg {
+        display: none;
+        position: absolute;
+        inset: -3px;
+        width: calc(100% + 6px);
+        height: calc(100% + 6px);
+        pointer-events: none;
+        overflow: visible;
+        z-index: 3;
+    }
+
+    .s3-field-row.is-marked-danger .s3-red-circle-svg {
+        display: block;
+    }
+
+    /* Status hasil evaluasi setelah "Tutup Kasus" */
+    .s3-field-row.is-eval-correct {
+        border: 2px solid #247a46;
+        background: #eaf8ef;
+    }
+
+    .s3-field-row.is-eval-wrong {
+        border: 2px solid #b52135;
+        background: #fdecef;
+    }
+
+    .s3-field-row.is-eval-missed {
+        border: 2px dashed #c26a13;
+        background: #fff4e3;
+    }
+
+    .s3-eval-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 1px 6px;
+        border-radius: 999px;
+        color: #fff;
+    }
+
+    .s3-eval-badge.is-ok { background: #247a46; }
+    .s3-eval-badge.is-wrong { background: #b52135; }
+    .s3-eval-badge.is-missed { background: #c26a13; }
+
+    .s3-blur-target {
+        filter: blur(5.5px);
+        user-select: none;
+    }
+
+    .s3-mat-hint {
+        font-size: 12.5px;
+        color: #e4f2ea;
+        text-shadow: 1px 1px 0 #0b1b14;
+        letter-spacing: 0.03em;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Kolom kanan: kartu Mata Pengintai (persis Stage 1) + catatan kuning "Temuanku" di bawahnya */
+    .s3-right-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-self: start;
+        z-index: 5;
+    }
+
+    .s3-temuanku-card {
+        position: relative;
+        width: 100%;
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, transparent 18%),
+            repeating-linear-gradient(to bottom, transparent 0 23px, rgba(164, 134, 60, 0.2) 23px 24px),
+            #f8e48c;
+        color: #211a0c;
+        border: 2.5px solid #2b2109;
+        box-shadow: 0 0 0 2px #000, 5px 10px 22px rgba(0, 0, 0, 0.78);
+        padding: 8px 10px 10px;
+        transform: rotate(1.2deg);
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        z-index: 14;
+    }
+
+    .s3-temuanku-card.is-floating {
+        position: fixed;
+        margin: 0;
+        z-index: 30;
+        transform: rotate(0.4deg);
+    }
+
+    .s3-temuanku-card.is-dragging {
+        box-shadow: 0 0 0 2px #000, 8px 16px 30px rgba(0, 0, 0, 0.9);
+        transform: rotate(0deg);
+    }
+
+    .s3-temuanku-card.is-minimized {
+        width: auto !important;
+        min-width: 168px;
+        padding: 6px 9px;
+        gap: 0;
+        border-radius: 999px;
+        transform: rotate(0deg);
+    }
+
+    .s3-temuanku-card.is-minimized .s3-temuanku-head {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .s3-temuanku-card.is-minimized .s3-temuanku-list,
+    .s3-temuanku-card.is-minimized .s3-temuanku-btn {
+        display: none;
+    }
+
+    .s3-temuanku-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        border-bottom: 2px solid rgba(112, 82, 18, 0.35);
+        padding-bottom: 4px;
+        cursor: grab;
+        user-select: none;
+        touch-action: none;
+    }
+
+    .s3-temuanku-card.is-dragging .s3-temuanku-head {
+        cursor: grabbing;
+    }
+
+    .s3-temuanku-head strong {
+        font-size: 13.5px;
+        letter-spacing: 0.04em;
+        color: #362709;
+    }
+
+    .s3-temuanku-min-btn {
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        font-size: 15px;
+        line-height: 1;
+        background: #efe09a;
+        color: #2b2109;
+        border: 1.5px solid #2b2109;
+        box-shadow: 0 1px 0 #000;
+    }
+
+    .s3-temuanku-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
         display: flex;
         flex-direction: column;
         gap: 4px;
-        font-size: 13px;
-        line-height: 1.38;
+        font-size: 12.5px;
+        line-height: 1.35;
+        color: #2b2109;
     }
 
-    .s3-wrong-yours { color: #9e1c36; font-weight: 700; font-size: 12.5px; }
-    .s3-wrong-right { color: #1d6b4b; font-weight: 700; font-size: 12.5px; }
+    .s3-temuanku-list li {
+        padding: 2px 5px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .s3-temuanku-list li.is-verdict-ok {
+        background: rgba(36, 122, 70, 0.16);
+        color: #145730;
+        font-weight: 700;
+    }
+
+    .s3-temuanku-list li.is-verdict-wrong {
+        background: rgba(181, 33, 53, 0.14);
+        color: #8f1627;
+        font-weight: 700;
+    }
+
+    .s3-temuanku-list li.is-verdict-missed {
+        background: rgba(194, 106, 19, 0.16);
+        color: #8b4706;
+        font-weight: 700;
+    }
+
+    .s3-temuanku-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+    .s3-temuanku-btn {
+        width: 100%;
+        padding: 7px 10px;
+        font-size: 13px;
+        font-weight: 700;
+        background: #8e1b2f;
+        border-color: #3b0812;
+        color: #fff;
+        box-shadow: 0 3px 0 #000;
+    }
+
+    .s3-temuanku-btn:hover:not(:disabled) {
+        background: #ad223b;
+        border-color: #fff;
+    }
+
+    /* Tombol kontrol ukuran kaca pembesar di bawah kartu Naya */
+    .s3-lens-control {
+        width: 100%;
+        background: #0b0814;
+        color: #f6eed8;
+        border: 0;
+        --sketch-border: #8fbfae;
+        border-radius: 10px 8px 11px 9px;
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.82);
+    }
+
+    /* Hiasan Meja Detektif (tidak menutupi teks atau tombol) */
+    .s3-desk-decor {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    /* Kiri bawah: Cangkir kopi + hiasan kaca pembesar */
+    .s3-decor-coffee {
+        position: absolute;
+        left: clamp(44px, 6.5vw, 108px);
+        bottom: clamp(128px, 19vh, 178px);
+        width: 82px;
+        height: 82px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 42% 38%, #ebe3d3 0%, #cfc3ae 74%, #9c8f7a 100%);
+        border: 2.5px solid #16100a;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.72);
+        display: grid;
+        place-items: center;
+    }
+
+    .s3-decor-coffee::before {
+        content: '';
+        position: absolute;
+        right: -13px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 12px;
+        border: 3px solid #dfd6c5;
+        border-left: 0;
+        border-radius: 0 8px 8px 0;
+        box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .s3-decor-coffee-rim {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 38% 36%, #5a341e 0%, #3a1f10 68%, #241108 100%);
+        border: 4px solid #f4ede0;
+        box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .s3-decor-loupe {
+        position: absolute;
+        left: clamp(92px, 11vw, 175px);
+        bottom: clamp(30px, 5vh, 52px);
+        width: 96px;
+        height: 96px;
+        transform: rotate(-34deg);
+        opacity: 0.92;
+    }
+
+    .s3-decor-loupe-lens {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 5px solid #2b2118;
+        box-shadow: 0 0 0 2px #b8914f, 0 8px 16px rgba(0, 0, 0, 0.7);
+        background: radial-gradient(circle at 34% 30%, rgba(210, 232, 240, 0.25) 0%, rgba(25, 20, 16, 0.2) 72%);
+    }
+
+    .s3-decor-loupe-handle {
+        width: 12px;
+        height: 44px;
+        margin: -2px 0 0 20px;
+        background: linear-gradient(90deg, #3c2212 0%, #6b4125 55%, #2b170b 100%);
+        border: 2px solid #0d0704;
+        border-radius: 3px 3px 6px 6px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Kanan bawah: Lilin menyala (meredup setiap jawaban salah) */
+    .s3-decor-candle {
+        --candle-glow: 1;
+        position: absolute;
+        right: clamp(72px, 8.5vw, 148px);
+        bottom: clamp(22px, 4vh, 46px);
+        width: 68px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: opacity 0.45s ease;
+    }
+
+    .s3-candle-halo {
+        position: absolute;
+        top: -34px;
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 212, 112, calc(0.46 * var(--candle-glow))) 0%, rgba(255, 162, 64, calc(0.18 * var(--candle-glow))) 45%, transparent 72%);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+        transform: scale(calc(0.55 + 0.45 * var(--candle-glow)));
+        pointer-events: none;
+    }
+
+    .s3-candle-smoke {
+        position: absolute;
+        top: -36px;
+        width: 10px;
+        height: 26px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(215, 212, 224, 0.38) 0%, transparent 72%);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .s3-decor-candle.is-dimmed .s3-candle-smoke {
+        animation: s3SmokeRise 2.4s ease-out infinite;
+    }
+
+    @keyframes s3SmokeRise {
+        0%   { opacity: 0; transform: translate(0, 8px) scale(0.7); }
+        35%  { opacity: 0.42; transform: translate(3px, -2px) scale(1); }
+        100% { opacity: 0; transform: translate(-4px, -20px) scale(1.45); }
+    }
+
+    .s3-candle-flame {
+        position: relative;
+        width: 14px;
+        height: 22px;
+        border-radius: 50% 50% 45% 45%;
+        background: radial-gradient(circle at 50% 65%, #fff8d6 0%, #ffbe42 58%, #e66a1c 100%);
+        box-shadow: 0 0 calc(16px * var(--candle-glow)) rgba(255, 198, 76, calc(0.95 * var(--candle-glow)));
+        transform-origin: bottom center;
+        transform: scale(calc(0.28 + 0.72 * var(--candle-glow)));
+        opacity: calc(0.18 + 0.82 * var(--candle-glow));
+        transition: opacity 0.45s ease, box-shadow 0.45s ease;
+        animation: s3CandleFlicker 1.6s ease-in-out infinite alternate;
+    }
+
+    .s3-decor-candle.is-sputtering .s3-candle-flame {
+        animation: s3CandleSputter 0.55s ease-in-out 2;
+    }
+
+    @keyframes s3CandleFlicker {
+        0%   { transform: scale(calc(0.28 + 0.72 * var(--candle-glow))) rotate(-2deg); }
+        50%  { transform: scale(calc(0.3 + 0.75 * var(--candle-glow))) rotate(2deg); }
+        100% { transform: scale(calc(0.26 + 0.7 * var(--candle-glow))) rotate(-1deg); }
+    }
+
+    @keyframes s3CandleSputter {
+        0%, 100% { opacity: calc(0.18 + 0.82 * var(--candle-glow)); transform: scale(calc(0.28 + 0.72 * var(--candle-glow))) skewX(0deg); }
+        30%      { opacity: 0.14; transform: scale(0.32) skewX(-16deg); }
+        60%      { opacity: 0.48; transform: scale(0.45) skewX(14deg); }
+    }
+
+    .s3-candle-wick {
+        width: 2px;
+        height: 5px;
+        background: #1a120c;
+    }
+
+    .s3-candle-body {
+        width: 26px;
+        height: 54px;
+        background: linear-gradient(90deg, #ede5d4 0%, #d8ceb8 62%, #b0a38b 100%);
+        border: 2px solid #1a120c;
+        border-radius: 3px 3px 2px 2px;
+        box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .s3-candle-plate {
+        width: 56px;
+        height: 12px;
+        margin-top: -3px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, #8f7443 0%, #5c4621 75%, #2e200b 100%);
+        border: 2px solid #140d04;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Bar aksi disembunyikan saat tidak ada tombol terlihat agar dialog tetap rapat */
+    .s3-desk-stage .omori-actions {
+        min-height: 0;
+    }
+
+    .s3-action-pill {
+        width: auto;
+        min-width: 148px;
+        height: 44px;
+        padding: 0 16px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        gap: 7px;
+    }
 
     @media (max-width: 900px) {
+        .s3-desk-decor {
+            display: none;
+        }
         .s3-right-stack {
             grid-column: 2;
             grid-row: 1;
         }
-        .s3-evidence-area {
-            height: 120px;
-        }
-        .s3-evidence-threads {
-            display: none;
-        }
-        .s3-dossier-folder {
-            max-height: none;
-        }
-        .s3-ig-wrap {
-            transform: none;
+        .s3-desk-mat {
+            padding: 10px;
         }
     }
 </style>
 @endsection
 
 @section('custom_stage')
+    <div class="s3-wood-desk" aria-hidden="true"></div>
     <div class="omori-dark-vignette" aria-hidden="true"></div>
-    <div class="s3-warm-lamp" aria-hidden="true"></div>
     <div class="omori-danger-tint" id="dangerTint" aria-hidden="true"></div>
 
-    <div class="s3-fireflies" aria-hidden="true">
-        <span class="s3-firefly" style="left:14%;top:28%;--dx:18px;--dy:-22px;--dur:6.5s;--delay:0s"></span>
-        <span class="s3-firefly" style="left:22%;top:72%;--dx:-14px;--dy:-18px;--dur:8s;--delay:1.1s"></span>
-        <span class="s3-firefly" style="left:41%;top:14%;--dx:12px;--dy:16px;--dur:7.2s;--delay:0.6s"></span>
-        <span class="s3-firefly" style="left:69%;top:18%;--dx:-16px;--dy:18px;--dur:6.8s;--delay:2s"></span>
-        <span class="s3-firefly" style="left:82%;top:62%;--dx:-12px;--dy:-20px;--dur:7.5s;--delay:0.4s"></span>
-        <span class="s3-firefly" style="left:90%;top:36%;--dx:10px;--dy:-14px;--dur:6.2s;--delay:1.7s"></span>
-    </div>
-
     <svg id="bgArsiranLayer" class="bg-arsiran-layer" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    {{-- Hiasan Meja Detektif (Kiri bawah: kopi & kaca pembesar, Kanan bawah: lilin menyala) --}}
+    <div class="s3-desk-decor" aria-hidden="true">
+        <div class="s3-decor-coffee">
+            <div class="s3-decor-coffee-rim"></div>
+        </div>
+        <div class="s3-decor-loupe">
+            <div class="s3-decor-loupe-lens"></div>
+            <div class="s3-decor-loupe-handle"></div>
+        </div>
+        <div class="s3-decor-candle" id="deskCandle">
+            <div class="s3-candle-halo"></div>
+            <div class="s3-candle-smoke"></div>
+            <div class="s3-candle-flame"></div>
+            <div class="s3-candle-wick"></div>
+            <div class="s3-candle-body"></div>
+            <div class="s3-candle-plate"></div>
+        </div>
+    </div>
 
     <audio id="stage3Bgm" src="{{ asset('assets/audio/stage1-bgm.mp3') }}" loop preload="auto"></audio>
 
@@ -703,7 +883,7 @@
                  title="Klik untuk mendengar bisikan Mata Pengintai">
         </div>
 
-        {{-- Kolom Kiri: Kartu Naya (persis Stage 1) + 2 foto bukti kecil & benang merah --}}
+        {{-- Kiri atas: Kartu Naya (persis Stage 1) --}}
         <div class="left-col-stack">
             <aside class="omori-card naya-card sticky-note" id="nayaCard" title="Klik untuk menyemangati Naya">
                 <div class="sticky-tape" aria-hidden="true"></div>
@@ -728,47 +908,31 @@
                         </span>
                         <div class="stat-track">
                             <div class="stat-fill ink" id="coretBar" style="width:0%"></div>
-                            <span class="stat-val" id="coretVal">0/6</span>
+                            <span class="stat-val" id="coretVal">0/9</span>
                         </div>
                     </div>
                 </div>
             </aside>
 
-            <div class="s3-evidence-area" aria-hidden="true">
-                <svg class="s3-evidence-threads" viewBox="0 0 320 170" preserveAspectRatio="none">
-                    <path d="M64,18 L175,68 M185,68 L292,24 M64,18 L145,105"/>
-                </svg>
-                <div class="s3-mini-polaroid is-where">
-                    <span class="s3-mini-pin"></span>
-                    <div class="s3-mini-frame">???</div>
-                    <div class="s3-mini-caption">Di mana?</div>
-                </div>
-                <div class="s3-mini-polaroid is-when">
-                    <span class="s3-mini-pin"></span>
-                    <div class="s3-mini-frame">???</div>
-                    <div class="s3-mini-caption">Jam berapa?</div>
-                </div>
-            </div>
+            <button type="button" id="lensSizeBtn" class="s3-lens-control sketch-frame" title="Klik untuk ganti ukuran Kaca Pembesar">
+                <span>Kaca Pembesar</span>
+                <strong id="lensSizeLabel">Sedang</strong>
+            </button>
         </div>
 
-        {{-- Kolom Tengah: Map Berkas Cokelat & Postingan IG --}}
+        {{-- Tengah: Alas meja hijau tua + Postingan IG --}}
         <section class="omori-center-col s3-center-col">
-            <div class="s3-dossier-folder" id="dossierFolder">
-                <div class="s3-dossier-paper">
-                    <div class="s3-dossier-top">
-                        <span class="s3-dossier-case" id="dossierCaseLabel">KASUS #03 • BUKTI 1/3</span>
-                        <span class="s3-secret-stamp">RAHASIA</span>
-                    </div>
-
-                    <div class="s3-ig-wrap">
-                        <div class="s3-ig-tape" aria-hidden="true"></div>
-                        <div id="postCardContainer"></div>
-                    </div>
+            <div class="s3-desk-mat">
+                <div class="s3-page-viewport" id="pageViewport">
+                    <div class="s3-page-layer" id="pageLayerBlur"></div>
+                    <div class="s3-page-layer is-sharp" id="pageLayerSharp" aria-hidden="true"></div>
+                    <div class="s3-magnifier-ring" id="magnifierRing" aria-hidden="true"></div>
                 </div>
+                <p class="s3-mat-hint" id="matHint">Arahkan kaca pembesar, lalu klik bagian teks yang berbahaya (Caption / Info / Metadata)</p>
             </div>
         </section>
 
-        {{-- Kolom Kanan: Kartu Mata Pengintai (persis Stage 1) + 2 Stempel AMAN & BOCOR --}}
+        {{-- Kanan atas: Kartu Mata Pengintai (persis Stage 1) + Catatan kuning "Temuanku" di bawahnya --}}
         <div class="s3-right-stack">
             <aside class="omori-card monster-card sticky-note" id="monsterCard" title="Klik untuk mendengar bisikan Mata Pengintai">
                 <div class="sticky-tape" aria-hidden="true"></div>
@@ -794,30 +958,22 @@
                 </div>
             </aside>
 
-            <div class="s3-stamps-panel">
-                <div class="s3-stamps-hint">Cap tiap petunjuk!</div>
-                <div class="s3-stamps-row">
-                    <button type="button" class="s3-stamp-tool is-safe" id="stampSafeBtn" data-stamp="safe" title="Seret atau klik lalu klik petunjuk untuk cap AMAN">
-                        <span class="s3-stamp-knob" aria-hidden="true"></span>
-                        <span class="s3-stamp-neck" aria-hidden="true"></span>
-                        <span class="s3-stamp-pad">AMAN</span>
-                    </button>
-                    <button type="button" class="s3-stamp-tool is-leak" id="stampLeakBtn" data-stamp="leak" title="Seret atau klik lalu klik petunjuk untuk cap BOCOR">
-                        <span class="s3-stamp-knob" aria-hidden="true"></span>
-                        <span class="s3-stamp-neck" aria-hidden="true"></span>
-                        <span class="s3-stamp-pad">BOCOR</span>
-                    </button>
+            <section class="s3-temuanku-card" id="temuankuPanel" aria-label="Catatan Temuanku">
+                <div class="s3-temuanku-head" id="temuankuHandle" title="Geser catatan">
+                    <strong id="temuankuTitle">Temuanku</strong>
+                    <button type="button" class="s3-temuanku-min-btn" id="temuankuMinBtn" title="Kecilkan catatan" aria-label="Kecilkan catatan">&ndash;</button>
                 </div>
-            </div>
+                <ol class="s3-temuanku-list" id="temuankuList">
+                    <li>1. .....</li>
+                    <li>2. .....</li>
+                </ol>
+                <button type="button" class="s3-temuanku-btn" id="closeCaseBtn">Tutup Kasus</button>
+            </section>
         </div>
     </div>
 
     <div class="omori-actions">
-        <button type="button" class="omori-icon-action action-sword s3-action-pill" id="confirmBtn" disabled title="Konfirmasi semua cap pada postingan ini" aria-label="Konfirmasi temuan">
-            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M19.5 3.5l-1.4 4.2-7.4 7.4 1.6 1.6-1.4 1.4-2.1-2.1-3.2 3.2-1.4-1.4 3.2-3.2-2.1-2.1 1.4-1.4 1.6 1.6 7.4-7.4 4.2-1.4z"/></svg>
-            <span>Konfirmasi</span>
-        </button>
-        <button type="button" class="omori-icon-action action-sword is-next s3-action-pill" id="nextPostBtn" hidden title="Lanjut ke bukti berikutnya" aria-label="Postingan berikutnya">
+        <button type="button" class="omori-icon-action action-sword is-next s3-action-pill" id="nextPostBtn" hidden title="Lanjut ke postingan berikutnya" aria-label="Postingan berikutnya">
             <span>Bukti berikutnya</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M5 12h12.17l-4.58-4.59L14 6l7 7-7 7-1.41-1.41L17.17 13H5v-1z"/></svg>
         </button>
@@ -867,22 +1023,6 @@
             <div class="guide-actions-bar">
                 <span class="guide-step-meta" id="guideStepMeta">Briefing 1 / 3 — Klik kotak dialog untuk lanjut</span>
                 <button type="button" class="guide-skip-btn" id="skipGuideBtn">Lewati</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="wrongModal" class="modal-backdrop" hidden>
-        <div class="s3-wrong-card sketch-frame" role="dialog" aria-modal="true" aria-labelledby="wrongModalTitle">
-            <div class="s3-wrong-head">
-                <h2 id="wrongModalTitle">Temuan Belum Tepat</h2>
-                <span class="s3-wrong-stamp">CELAH PRIVASI</span>
-            </div>
-            <p style="font-size:13px;color:#3c3654">
-                Ada petunjuk yang masih memberi celah kepada Mata Pengintai:
-            </p>
-            <div id="wrongModalList" style="display:flex;flex-direction:column;gap:8px"></div>
-            <div class="row" style="justify-content:flex-end;margin-top:4px">
-                <button type="button" class="main" id="closeWrongModalBtn">Mengerti</button>
             </div>
         </div>
     </div>
@@ -1021,18 +1161,19 @@
     }
 
     /* ============================================================
-       KONSTANTA, AUDIO, EMOSI, & STATE MEJA DETEKTIF
+       TAHAP (B): KACA PEMBESAR, ATURAN KUNCI, & KLIK LINGKARAN MERAH
        ============================================================ */
-    const FIELD_KEYS = ['foto', 'caption', 'additionalInfo', 'metadata'];
-    const MONSTER_LURK_LEVELS = [
-        { scale: 0.78, opacity: 0.42, brightness: 0.45, y: 18,  label: 'MENGINTAI',   danger: 0 },
-        { scale: 0.88, opacity: 0.56, brightness: 0.62, y: 12,  label: 'MENDEKAT',    danger: 0.14 },
-        { scale: 1.00, opacity: 0.68, brightness: 0.75, y: 6,   label: 'MENATAP',     danger: 0.28 },
-        { scale: 1.14, opacity: 0.80, brightness: 0.88, y: 0,   label: 'MENGANCAM',   danger: 0.44 },
-        { scale: 1.28, opacity: 0.90, brightness: 0.98, y: -6,  label: 'MENERKAM',    danger: 0.62 },
-        { scale: 1.42, opacity: 0.96, brightness: 1.05, y: -12, label: 'DI DEPANMU!', danger: 0.80 }
+    const LENS_SIZES = [
+        { name: 'Kecil',  radius: 46 },
+        { name: 'Sedang', radius: 70 },
+        { name: 'Besar',  radius: 96 }
     ];
-    const AMBIENT_SOUNDS = ['ambientWhisper', 'ambientCreak', 'ambientDrip'];
+    const INSPECTABLE_KEYS = ['caption', 'additionalInfo', 'metadata'];
+    const PART_LABELS = {
+        caption: 'Caption',
+        additionalInfo: 'Info Tambahan',
+        metadata: 'Metadata'
+    };
     const EMOTION_META = {
         '06_pegang_ponsel':        { label: 'NEUTRAL', cls: 'mood-bimbang', mood: 'normal', img: '/assets/potret/naya_stage_neutral.png' },
         '11_lega':                 { label: 'LEGA',    cls: 'mood-lega',    mood: 'happy',  img: '/assets/potret/naya_stage_lega.png' },
@@ -1043,52 +1184,78 @@
     };
 
     const guideSlides = [
-        { speaker: 'NAYA', mood: 'tense',  text: 'Ada 3 bukti postingan di map Kasus #03. Mata Pengintai mengincar jejak lokasi, jam, dan data pribadi!' },
-        { speaker: 'NAYA', mood: 'normal', text: 'Periksa petunjuk bertanda pin merah bernomor (1, 2). Seret stempel AMAN atau BOCOR ke petunjuk—atau klik stempel lalu klik petunjuknya.' },
-        { speaker: 'NAYA', mood: 'happy',  text: 'Setelah semua pin berstempel, tekan Konfirmasi. Cap yang benar menaikkan bar air dan menurunkan HP Mata Pengintai!' }
+        { speaker: 'NAYA', mood: 'tense',  text: 'Detektif, periksa postingan di meja ini sebelum Mata Pengintai membaca celah privasiku!' },
+        { speaker: 'NAYA', mood: 'normal', text: 'Gunakan kaca pembesar untuk melihat isi postingan yang buram. Judul & foto sudah dikunci; klik Caption, Info Tambahan, atau Metadata yang berbahaya untuk menandainya!' },
+        { speaker: 'NAYA', mood: 'happy',  text: 'Semua bagian yang kamu lingkari merah akan masuk ke catatan "Temuanku". Klik lagi bila ingin membatalkannya.' }
     ];
 
-    const idleDialogLines = [
-        { text: 'Hmm... jam dan tempatnya kelihatan. Kalau dia baca ini, dia tahu di mana kita berada!', portrait: '07_curiga', mood: 'tense' },
-        { text: 'Seret stempel AMAN atau BOCOR ke petunjuk ber-pin merah, atau klik stempel lalu klik petunjuknya.', portrait: '06_pegang_ponsel', mood: 'normal' },
-        { text: 'Jangan asal cap BOCOR semua—bagian yang aman seperti mood tetap diberi stempel AMAN.', portrait: '11_lega', mood: 'happy' }
-    ];
+    /* Terapkan aturan user: cukup judul/header dan foto postingan yang dikunci; Caption, Info Tambahan, dan Metadata dibuka */
+    function prepareStage3Posts() {
+        const list = initialPosts();
+        list.forEach((p) => {
+            p.foto.locked = true;
+            p.caption.locked = false;
+            p.additionalInfo.locked = false;
+            p.metadata.locked = false;
+        });
+        return list;
+    }
 
-    let posts = initialPosts();
+    let posts = prepareStage3Posts();
     let currentIndex = 0;
-    let totalPostScores = [];
     let postEvaluated = false;
-    let stampedChoices = [];   // per post: { [fieldKey]: 'safe' | 'leak' | null }
-    let activeStamp = null;    // 'safe' | 'leak' | null
-    let dragState = null;
-
-    let privasiHp = 100;
-    let monHp = 100;
-    let waterCount = 0;
-    let wrongHits = 0;
-
+    let lensSizeIdx = 1;
     let stageEntered = false;
     let isPaused = false;
     let guideShownOnce = false;
     let guideSlideIdx = 0;
-    let dialogIndex = 0;
-    let peekTimer = null;
-    let hideMonTimer = null;
-    let ambientTimer = null;
-    let lastAmbientIdx = -1;
-
-    function initStampState() {
-        stampedChoices = posts.map(() => ({}));
-    }
+    let markedPartsByPost = posts.map(() => []);
+    let totalPostScores = [];
+    let privasiHp = 100;
+    let monHp = 100;
+    let waterCount = 0;
+    let wrongHits = 0;
+    let isTemuankuMinimized = false;
+    let isTemuankuFloating = false;
+    let temuankuPos = { left: 0, top: 0 };
 
     function totalEditableAllPosts() {
-        return posts.reduce((sum, p) => sum + FIELD_KEYS.filter((k) => !p[k].locked).length, 0);
+        return posts.reduce((sum, p) => sum + INSPECTABLE_KEYS.filter((k) => !p[k].locked).length, 0);
     }
 
-    function fieldDisplayName(p, key) {
-        if (key === 'foto') return 'Foto';
-        if (key === 'caption') return 'Caption';
-        return p[key].label;
+    function updateHudBars() {
+        const totalAll = Math.max(1, totalEditableAllPosts());
+        const waterPct = Math.min(100, Math.round((waterCount / totalAll) * 100));
+
+        document.getElementById('privasiBar').style.width = `${privasiHp}%`;
+        document.getElementById('privasiVal').textContent = `${privasiHp}/100`;
+
+        document.getElementById('coretBar').style.width = `${waterPct}%`;
+        document.getElementById('coretVal').textContent = `${waterCount}/${totalAll}`;
+
+        document.getElementById('monHpBar').style.width = `${monHp}%`;
+        document.getElementById('monHpVal').textContent = `${monHp}/100`;
+
+        const doneCount = totalPostScores.filter((v) => v !== undefined).length;
+        const pct = doneCount >= posts.length ? 100 : Math.max(1, Math.round((doneCount / posts.length) * 100));
+        document.getElementById('stageProgressFill').style.width = `${pct}%`;
+        document.getElementById('stageProgressPct').textContent = `${pct}%`;
+        document.getElementById('stageProgressBar').setAttribute('aria-valuenow', String(pct));
+        document.getElementById('stageProgressStep').textContent = `BUKTI ${currentIndex + 1} / ${posts.length}`;
+    }
+
+    function updateCandleGlow(sputter) {
+        const candle = document.getElementById('deskCandle');
+        if (!candle) return;
+        const glow = Math.max(0.06, 1 - wrongHits * 0.2);
+        candle.style.setProperty('--candle-glow', glow.toFixed(2));
+        candle.classList.toggle('is-dimmed', wrongHits > 0);
+        if (sputter) {
+            candle.classList.remove('is-sputtering');
+            void candle.offsetWidth;
+            candle.classList.add('is-sputtering');
+            setTimeout(() => candle.classList.remove('is-sputtering'), 1150);
+        }
     }
 
     function buildBgArsiran() {
@@ -1097,57 +1264,72 @@
         const NS = 'http://www.w3.org/2000/svg';
         svg.innerHTML = '';
 
-        let seed = 1337;
+        let seed = 3071;
         const rand = () => {
             seed = (seed * 16807) % 2147483647;
             return (seed - 1) / 2147483646;
         };
 
-        const levelPatches = {
-            1: [{ x: 95, y: 95, w: 220, h: 160, n: 12 }, { x: 1105, y: 95, w: 220, h: 160, n: 12 }, { x: 105, y: 635, w: 220, h: 150, n: 11 }, { x: 1095, y: 635, w: 220, h: 150, n: 11 }],
-            2: [{ x: 110, y: 340, w: 240, h: 210, n: 13 }, { x: 1090, y: 340, w: 240, h: 210, n: 13 }, { x: 260, y: 185, w: 210, h: 140, n: 10 }, { x: 940, y: 185, w: 210, h: 140, n: 10 }],
-            3: [{ x: 420, y: 85, w: 260, h: 145, n: 13 }, { x: 780, y: 85, w: 260, h: 145, n: 13 }, { x: 350, y: 610, w: 260, h: 160, n: 12 }, { x: 850, y: 610, w: 260, h: 160, n: 12 }],
-            4: [{ x: 340, y: 310, w: 260, h: 220, n: 14 }, { x: 860, y: 310, w: 260, h: 220, n: 14 }, { x: 600, y: 145, w: 280, h: 160, n: 13 }],
-            5: [{ x: 600, y: 270, w: 540, h: 320, n: 22 }, { x: 600, y: 470, w: 480, h: 240, n: 18 }, { x: 240, y: 470, w: 260, h: 220, n: 12 }, { x: 960, y: 470, w: 260, h: 220, n: 12 }]
-        };
-
-        Object.entries(levelPatches).forEach(([lvl, patches]) => {
+        for (let lvl = 1; lvl <= 5; lvl++) {
             const g = document.createElementNS(NS, 'g');
             g.setAttribute('class', 'bg-hatch-group');
-            g.dataset.level = lvl;
+            g.dataset.level = String(lvl);
 
-            patches.forEach((p) => {
-                const baseAngle = (rand() - 0.5) * 1.1;
-                for (let i = 0; i < p.n; i++) {
-                    const t = (i / Math.max(1, p.n - 1)) - 0.5;
-                    const cx = p.x + t * p.w * 0.72 + (rand() - 0.5) * 26;
-                    const cy = p.y + t * p.h * 0.45 + (rand() - 0.5) * 26;
-                    const len = 75 + rand() * 140;
-                    const ang = baseAngle + (i % 3 === 0 ? 1.18 : 0) + (rand() - 0.5) * 0.24;
-                    const x1 = cx - Math.cos(ang) * len * 0.5;
-                    const y1 = cy - Math.sin(ang) * len * 0.5;
-                    const x2 = cx + Math.cos(ang) * len * 0.5;
-                    const y2 = cy + Math.sin(ang) * len * 0.5;
-                    const mx = (x1 + x2) / 2 + (rand() - 0.5) * 14;
-                    const my = (y1 + y2) / 2 + (rand() - 0.5) * 14;
+            const clusterCount = 12 + lvl * 5;
+            for (let c = 0; c < clusterCount; c++) {
+                const cx = rand() * 1200;
+                const cy = rand() * 720;
+                const angle = (rand() - 0.5) * 2.4;
+                const strokes = 3 + Math.floor(rand() * 4);
+                const len = 36 + rand() * 76;
+
+                for (let s = 0; s < strokes; s++) {
+                    const offset = (s - strokes / 2) * (5 + rand() * 4);
+                    const px = cx + Math.cos(angle + Math.PI / 2) * offset;
+                    const py = cy + Math.sin(angle + Math.PI / 2) * offset;
+                    const x1 = px - Math.cos(angle) * len * 0.5;
+                    const y1 = py - Math.sin(angle) * len * 0.5;
+                    const x2 = px + Math.cos(angle) * len * 0.5;
+                    const y2 = py + Math.sin(angle) * len * 0.5;
 
                     const path = document.createElementNS(NS, 'path');
-                    path.setAttribute('pathLength', '100');
-                    path.setAttribute('d', `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`);
-                    const cls = i % 4 === 0 ? 'bg-stroke-red-dense' : (i % 2 === 0 ? 'bg-stroke-heavy' : 'bg-stroke-mid');
-                    path.setAttribute('class', cls);
-                    path.style.setProperty('--d', `${(i * 0.018).toFixed(3)}s`);
+                    path.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+                    path.setAttribute('stroke', lvl >= 4 && rand() > 0.72 ? '#a1253a' : '#8d869c');
+                    path.setAttribute('stroke-width', (0.8 + rand() * 1.1).toFixed(2));
+                    path.setAttribute('fill', 'none');
+                    path.setAttribute('stroke-linecap', 'round');
                     g.appendChild(path);
                 }
-            });
+            }
             svg.appendChild(g);
-        });
+        }
+    }
+
+    function applyResult(correct, total) {
+        const totalAll = Math.max(1, totalEditableAllPosts());
+        const step = Math.round(100 / totalAll);
+        const wrong = Math.max(0, total - correct);
+
+        if (correct > 0) {
+            waterCount = Math.min(totalAll, waterCount + correct);
+            monHp = waterCount >= totalAll ? 0 : Math.max(0, monHp - correct * step);
+        }
+        if (wrong > 0) {
+            privasiHp = Math.max(0, privasiHp - wrong * step);
+            wrongHits = Math.min(5, wrongHits + wrong);
+            const dangerTint = document.getElementById('dangerTint');
+            if (dangerTint) dangerTint.style.setProperty('--danger', String(Math.min(0.85, wrongHits * 0.17)));
+            document.querySelectorAll('#bgArsiranLayer .bg-hatch-group').forEach((grp) => {
+                grp.classList.toggle('is-active', Number(grp.dataset.level || 0) <= wrongHits);
+            });
+            updateCandleGlow(true);
+        }
+        updateHudBars();
     }
 
     function syncBgm(muted, paused) {
         const bgm = document.getElementById('stage3Bgm');
-        const finished = postEvaluated && currentIndex >= posts.length - 1;
-        if (!bgm || !stageEntered || finished) return;
+        if (!bgm || !stageEntered) return;
         if (muted) {
             bgm.pause();
             return;
@@ -1156,86 +1338,10 @@
         bgm.play().catch(() => {});
     }
 
-    function clearMonsterTimers() {
-        if (peekTimer) { clearTimeout(peekTimer); peekTimer = null; }
-        if (hideMonTimer) { clearTimeout(hideMonTimer); hideMonTimer = null; }
-    }
-
-    function hideMonsterNow() {
-        const monEl = document.getElementById('mon');
-        const finished = postEvaluated && currentIndex >= posts.length - 1;
-        if (monEl && !finished) {
-            monEl.classList.remove('is-peeking');
-            monEl.style.opacity = '0';
-        }
-    }
-
-    function flashMonsterGlimpse(level, holdMs) {
-        const finished = postEvaluated && currentIndex >= posts.length - 1;
-        if (finished) return;
-        const clamped = Math.max(0, Math.min(MONSTER_LURK_LEVELS.length - 1, level));
-        const cfg = MONSTER_LURK_LEVELS[clamped];
-        const monEl = document.getElementById('mon');
-        const monEmotion = document.getElementById('monEmotion');
-
-        if (hideMonTimer) { clearTimeout(hideMonTimer); hideMonTimer = null; }
-        if (monEmotion) monEmotion.textContent = cfg.label;
-        if (monEl) {
-            monEl.classList.add('is-peeking');
-            monEl.style.opacity = String(cfg.opacity);
-            monEl.style.transform = `translateY(${cfg.y}px) scale(${cfg.scale})`;
-            monEl.style.filter = `brightness(${cfg.brightness}) contrast(1.12) drop-shadow(0 8px 24px rgba(0, 0, 0, .92))`;
-        }
-        hideMonTimer = setTimeout(() => { hideMonsterNow(); }, holdMs || 1350);
-    }
-
-    function scheduleNextPeek() {
-        if (peekTimer) { clearTimeout(peekTimer); peekTimer = null; }
-        const finished = postEvaluated && currentIndex >= posts.length - 1;
-        if (!stageEntered || isPaused || !guideShownOnce || finished) return;
-        const delay = 5200 + Math.floor(Math.random() * 2200);
-        peekTimer = setTimeout(() => {
-            if (!stageEntered || isPaused) return;
-            flashMonsterGlimpse(Math.min(5, wrongHits), 1350);
-            scheduleNextPeek();
-        }, delay);
-    }
-
-    function clearAmbientTimer() {
-        if (ambientTimer) { clearTimeout(ambientTimer); ambientTimer = null; }
-    }
-
-    function scheduleNextAmbient() {
-        clearAmbientTimer();
-        const finished = postEvaluated && currentIndex >= posts.length - 1;
-        if (!stageEntered || isPaused || !guideShownOnce || finished) return;
-        const modal = document.getElementById('stage3GuideModal');
-        if (modal && !modal.hidden) return;
-        const delay = 7500 + Math.floor(Math.random() * 6000);
-        ambientTimer = setTimeout(() => {
-            if (!stageEntered || isPaused) return;
-            const gm = document.getElementById('stage3GuideModal');
-            if (gm && !gm.hidden) return;
-            let idx = Math.floor(Math.random() * AMBIENT_SOUNDS.length);
-            if (AMBIENT_SOUNDS.length > 1 && idx === lastAmbientIdx) idx = (idx + 1) % AMBIENT_SOUNDS.length;
-            lastAmbientIdx = idx;
-            window.Sfx.play(AMBIENT_SOUNDS[idx]);
-            scheduleNextAmbient();
-        }, delay);
-    }
-
     window.onSfxStateChange = (muted) => syncBgm(muted, isPaused);
     window.onPauseStateChange = (paused) => {
         isPaused = paused;
         syncBgm(window.Sfx.isMuted(), isPaused);
-        if (isPaused) {
-            clearMonsterTimers();
-            clearAmbientTimer();
-            hideMonsterNow();
-        } else {
-            scheduleNextPeek();
-            scheduleNextAmbient();
-        }
     };
 
     function setNayaEmotion(portraitKey) {
@@ -1243,7 +1349,6 @@
         const wrapEl = document.getElementById('nayaPortraitWrap');
         const tagEl = document.getElementById('nayaEmotion');
         const meta = EMOTION_META[portraitKey] || EMOTION_META['06_pegang_ponsel'];
-
         if (faceEl) {
             if (meta.img && !faceEl.src.endsWith(meta.img)) faceEl.src = meta.img;
             faceEl.classList.remove('face-pop');
@@ -1275,6 +1380,511 @@
         sayInChat('NAYA', sayText || '', portraitKey);
     };
 
+    function postFallbackSvg(postId, suffix) {
+        const sid = `s3_${postId}_${suffix}`;
+        if (postId === 1) {
+            return `<svg class="s3-post-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                    <linearGradient id="${sid}_sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#4e3d73"/>
+                        <stop offset="56%" stop-color="#cf6f61"/>
+                        <stop offset="100%" stop-color="#f2b969"/>
+                    </linearGradient>
+                    <linearGradient id="${sid}_sea" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#6b446e"/>
+                        <stop offset="100%" stop-color="#22354f"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="128" fill="url(#${sid}_sky)"/>
+                <circle cx="290" cy="96" r="28" fill="#ffe18c" opacity="0.92"/>
+                <rect y="122" width="400" height="44" fill="url(#${sid}_sea)"/>
+                <path d="M0 160 Q140 152 400 164 L400 200 L0 200 Z" fill="#c79f6b"/>
+                <path d="M35 200 L52 86 M52 86 Q24 74 8 92 M52 86 Q44 58 24 56 M52 86 Q74 64 90 82" stroke="#1e1429" stroke-width="5" stroke-linecap="round" fill="none"/>
+            </svg>`;
+        }
+        if (postId === 2) {
+            return `<svg class="s3-post-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="200" fill="#2e2736"/>
+                <rect y="142" width="400" height="58" fill="#5e4632"/>
+                <polygon points="105,54 255,34 315,68 165,88" fill="#d9b07e" stroke="#1d140e" stroke-width="3"/>
+                <polygon points="105,54 165,88 165,172 105,138" fill="#b4834e" stroke="#1d140e" stroke-width="3"/>
+                <polygon points="165,88 315,68 315,152 165,172" fill="#c9975e" stroke="#1d140e" stroke-width="3"/>
+                <polygon points="196,96 292,84 292,134 196,146" fill="#f7f4ec" stroke="#2e251e" stroke-width="2"/>
+            </svg>`;
+        }
+        return `<svg class="s3-post-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="200" fill="#2b211c"/>
+            <rect y="64" width="400" height="136" fill="#6b482e"/>
+            <rect x="196" y="60" width="142" height="114" rx="4" transform="rotate(-6 267 117)" fill="#f3ead6" stroke="#1d140e" stroke-width="3"/>
+            <ellipse cx="118" cy="144" rx="52" ry="16" fill="#e6dfd1" stroke="#1d140e" stroke-width="2.5"/>
+            <rect x="84" y="92" width="68" height="50" rx="10" fill="#f7f2e8" stroke="#1d140e" stroke-width="3"/>
+            <ellipse cx="118" cy="96" rx="29" ry="7" fill="#4f2c19"/>
+        </svg>`;
+    }
+
+    function redCircleSvgMarkup() {
+        return `<svg class="s3-red-circle-svg" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M12,10 C55,2 188,2 228,12 C239,20 238,47 224,55 C175,62 56,62 14,54 C2,45 3,18 16,9"
+                  fill="none" stroke="#c92038" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    function buildIgPageMarkup(p, isSharp) {
+        const fotoText = p.foto.previewText;
+        const captionDisplay = p.caption.originalText || p.caption.text;
+        const addDisplay = p.additionalInfo.originalText;
+        const metaDisplay = p.metadata.originalText;
+        const blurCls = (!isSharp && !postEvaluated) ? 's3-blur-target' : '';
+        const marked = markedPartsByPost[currentIndex] || [];
+
+        const renderPartRow = (partKey, labelText, bodyText) => {
+            const field = p[partKey];
+            const isMarked = marked.includes(partKey);
+            const isCorrect = postEvaluated && isFieldCorrect(field);
+            const isWrongMark = postEvaluated && !isCorrect && isMarked;
+            const isMissedDanger = postEvaluated && !isCorrect && !isMarked;
+
+            const markCls = (!postEvaluated && isMarked) ? 'is-marked-danger' : '';
+            const evalCls = !postEvaluated
+                ? ''
+                : (isCorrect ? 'is-eval-correct' : (isWrongMark ? 'is-eval-wrong' : 'is-eval-missed'));
+            const clickableCls = !postEvaluated ? 'is-clickable' : '';
+            const interactiveAttrs = (isSharp || postEvaluated)
+                ? ''
+                : `role="button" tabindex="0" aria-pressed="${isMarked ? 'true' : 'false'}"`;
+
+            let badgeHtml = `<span class="s3-mark-pill">Ditandai</span>`;
+            if (postEvaluated) {
+                if (isCorrect) {
+                    badgeHtml = `<span class="s3-eval-badge is-ok">&#10003; Benar</span>`;
+                } else if (isWrongMark) {
+                    badgeHtml = `<span class="s3-eval-badge is-wrong">&#10005; Aman</span>`;
+                } else if (isMissedDanger) {
+                    badgeHtml = `<span class="s3-eval-badge is-missed">! Terlewat</span>`;
+                }
+            }
+
+            return `
+                <div class="s3-field-row ${clickableCls} ${markCls} ${evalCls}" data-part-key="${partKey}" ${interactiveAttrs}>
+                    ${redCircleSvgMarkup()}
+                    <div class="s3-field-head">
+                        <span class="s3-field-label">${labelText}</span>
+                        ${badgeHtml}
+                    </div>
+                    <div class="${blurCls}">${bodyText}</div>
+                </div>
+            `;
+        };
+
+        return `
+            <article class="s3-ig-card">
+                <div class="s3-ig-head">
+                    <div class="s3-ig-user">
+                        <img class="s3-ig-avatar" src="{{ asset('assets/potret/naya_stage_neutral.png') }}" alt="Avatar naya.contoh">
+                        <div>
+                            <div class="s3-ig-username">naya.contoh</div>
+                            <div class="s3-ig-scenario">${p.scenarioTitle}</div>
+                        </div>
+                    </div>
+                    <span class="s3-lock-badge">Judul Terkunci</span>
+                </div>
+
+                <div class="s3-ig-photo-box" title="Foto postingan terkunci (tidak dinilai)">
+                    <span class="s3-photo-lock-tag">Foto Terkunci</span>
+                    <div class="s3-ig-photo-media ${blurCls}">
+                        ${postFallbackSvg(p.id, isSharp ? 'sharp' : 'blur')}
+                        <img src="/assets/posts/post${p.id}.jpg"
+                             alt="${p.foto.title}"
+                             onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='/assets/posts/post${p.id}.png';}else{this.remove();}">
+                        <div class="s3-photo-overlay-strip">
+                            <span><strong>${p.foto.title}:</strong> ${fotoText}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="s3-ig-likes">
+                    <span>&hearts; 128 suka</span>
+                    <span style="font-size:11px;color:#5c5372">Bukti ${currentIndex + 1}/${posts.length}</span>
+                </div>
+
+                ${renderPartRow('caption', 'Caption', captionDisplay)}
+                ${renderPartRow('additionalInfo', p.additionalInfo.label, addDisplay)}
+                ${renderPartRow('metadata', p.metadata.label, metaDisplay)}
+            </article>
+        `;
+    }
+
+    function expectedDangerCount(post) {
+        return INSPECTABLE_KEYS.filter((k) => !post[k].locked && post[k].expected !== 'keep').length;
+    }
+
+    function renderTemuanku() {
+        const listEl = document.getElementById('temuankuList');
+        const titleEl = document.getElementById('temuankuTitle');
+        const closeBtn = document.getElementById('closeCaseBtn');
+        if (!listEl) return;
+
+        const p = posts[currentIndex];
+        const marked = markedPartsByPost[currentIndex] || [];
+        const dangerCount = expectedDangerCount(p);
+
+        if (titleEl) {
+            titleEl.textContent = isTemuankuMinimized
+                ? `Temuanku (${marked.length}/${dangerCount})`
+                : 'Temuanku';
+        }
+
+        if (closeBtn) {
+            closeBtn.disabled = postEvaluated;
+            closeBtn.textContent = postEvaluated ? 'Kasus Ditutup' : 'Tutup Kasus';
+        }
+
+        if (!postEvaluated) {
+            const slotCount = Math.max(dangerCount, marked.length, 1);
+            let html = '';
+            for (let i = 0; i < slotCount; i++) {
+                const key = marked[i];
+                if (key) {
+                    const label = PART_LABELS[key] || key;
+                    html += `<li style="font-weight:700;color:#8e1b2f;"><span>${i + 1}. ${label}</span><span>&#9679;</span></li>`;
+                } else {
+                    html += `<li><span>${i + 1}. .....</span></li>`;
+                }
+            }
+            listEl.innerHTML = html;
+            return;
+        }
+
+        const rows = [];
+        marked.forEach((key, idx) => {
+            const field = p[key];
+            const label = PART_LABELS[key] || key;
+            if (isFieldCorrect(field)) {
+                rows.push(`<li class="is-verdict-ok"><span>${idx + 1}. ${label}</span><span>&#10003;</span></li>`);
+            } else {
+                rows.push(`<li class="is-verdict-wrong"><span>${idx + 1}. ${label} (Aman)</span><span>&#10005;</span></li>`);
+            }
+        });
+
+        INSPECTABLE_KEYS.forEach((key) => {
+            const field = p[key];
+            if (!field.locked && !marked.includes(key) && !isFieldCorrect(field)) {
+                const label = PART_LABELS[key] || key;
+                rows.push(`<li class="is-verdict-missed"><span>! ${label} (Terlewat)</span><span>!</span></li>`);
+            }
+        });
+
+        if (rows.length === 0) {
+            rows.push(`<li class="is-verdict-ok"><span>Tidak ada temuan (Aman)</span><span>&#10003;</span></li>`);
+        }
+
+        listEl.innerHTML = rows.join('');
+    }
+
+    function syncMarkedVisuals() {
+        const marked = markedPartsByPost[currentIndex] || [];
+        ['pageLayerBlur', 'pageLayerSharp'].forEach((layerId) => {
+            const layer = document.getElementById(layerId);
+            if (!layer) return;
+            layer.querySelectorAll('[data-part-key]').forEach((row) => {
+                const key = row.dataset.partKey;
+                const isMarked = marked.includes(key);
+                row.classList.toggle('is-marked-danger', isMarked);
+                if (layerId === 'pageLayerBlur') {
+                    row.setAttribute('aria-pressed', isMarked ? 'true' : 'false');
+                }
+            });
+        });
+        renderTemuanku();
+    }
+
+    function toggleMarkedPart(partKey) {
+        if (postEvaluated || !INSPECTABLE_KEYS.includes(partKey)) return;
+        const p = posts[currentIndex];
+        const field = p[partKey];
+        if (!field || field.locked) return;
+
+        const marked = markedPartsByPost[currentIndex];
+        const existingIdx = marked.indexOf(partKey);
+        if (existingIdx >= 0) {
+            marked.splice(existingIdx, 1);
+            field.state = 'keep';
+            window.Sfx.play('erase');
+        } else {
+            marked.push(partKey);
+            field.state = field.expected !== 'keep' ? field.expected : 'delete';
+            window.Sfx.play('scribble');
+        }
+        syncMarkedVisuals();
+    }
+
+    function syncActionButtons() {
+        const nextBtn = document.getElementById('nextPostBtn');
+        const retryBtn = document.getElementById('retryBtn');
+        const stage4Btn = document.getElementById('nextStageBtn');
+        const isLast = currentIndex >= posts.length - 1;
+
+        if (nextBtn) nextBtn.hidden = !postEvaluated || isLast;
+        if (retryBtn) retryBtn.hidden = !postEvaluated || !isLast;
+        if (stage4Btn) stage4Btn.hidden = !postEvaluated || !isLast;
+    }
+
+    function buildConciseNayaFeedback(p, wrongItems, missedItems) {
+        if (wrongItems.length === 0 && missedItems.length === 0) {
+            return 'Tepat sekali, Detektif! Semua celah privasi di postingan ini berhasil ditemukan!';
+        }
+        const notes = [];
+        missedItems.forEach((key) => {
+            notes.push(`${PART_LABELS[key]} terlewat: ${p[key].reason}`);
+        });
+        wrongItems.forEach((key) => {
+            notes.push(`${PART_LABELS[key]} sebenarnya aman: ${p[key].reason}`);
+        });
+        return notes.join(' ');
+    }
+
+    function evaluateCase() {
+        if (postEvaluated) return;
+        const p = posts[currentIndex];
+        const marked = markedPartsByPost[currentIndex] || [];
+        const editable = INSPECTABLE_KEYS.filter((k) => !p[k].locked);
+
+        let correctCount = 0;
+        const wrongItems = [];
+        const missedItems = [];
+
+        editable.forEach((key) => {
+            if (isFieldCorrect(p[key])) {
+                correctCount++;
+            } else if (marked.includes(key)) {
+                wrongItems.push(key);
+            } else {
+                missedItems.push(key);
+            }
+        });
+
+        const postScore = Math.round((correctCount / Math.max(1, editable.length)) * 100);
+        totalPostScores[currentIndex] = postScore;
+        const avgStageScore = Math.round(totalPostScores.reduce((a, b) => a + b, 0) / posts.length);
+        window.MiniGame.saveStageScore(3, avgStageScore);
+
+        postEvaluated = true;
+        applyResult(correctCount, editable.length);
+        renderBookPage();
+        syncActionButtons();
+
+        const isPerfectPost = wrongItems.length === 0 && missedItems.length === 0;
+        window.StageUI.pulse(isPerfectPost ? 'good' : 'bad');
+        window.Sfx.play(isPerfectPost ? 'good' : 'bad');
+
+        const feedbackText = buildConciseNayaFeedback(p, wrongItems, missedItems);
+        const isLast = currentIndex >= posts.length - 1;
+
+        if (isLast) {
+            const bgm = document.getElementById('stage3Bgm');
+            if (bgm) bgm.pause();
+            window.StageUI.reactMonster(avgStageScore / 100);
+            const monEmo = document.getElementById('monEmotion');
+            if (monEmo) {
+                monEmo.textContent = avgStageScore >= 100 ? 'LENYAP' : (avgStageScore >= 60 ? 'MELEMAH' : 'MERAJALELA');
+            }
+            const finalFace = avgStageScore >= 100 ? '11_lega' : (avgStageScore >= 60 ? '12_melawan' : '02_menangis_kilas_balik');
+            const summaryPrefix = avgStageScore >= 100
+                ? 'Kasus Stage 3 tuntas sempurna!'
+                : `Skor Stage 3: ${avgStageScore}/100.`;
+            window.StageUI.setFace(finalFace, `${feedbackText} ${summaryPrefix}`);
+        } else {
+            const faceKey = isPerfectPost ? '11_lega' : (wrongHits >= 2 ? '02_menangis_kilas_balik' : '04_cemas');
+            window.StageUI.setFace(faceKey, feedbackText);
+        }
+    }
+
+    function clampTemuankuPosition() {
+        const panel = document.getElementById('temuankuPanel');
+        if (!panel || !isTemuankuFloating) return;
+        const rect = panel.getBoundingClientRect();
+        const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+        const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+        temuankuPos.left = Math.max(8, Math.min(maxLeft, temuankuPos.left));
+        temuankuPos.top = Math.max(8, Math.min(maxTop, temuankuPos.top));
+        panel.style.left = `${temuankuPos.left}px`;
+        panel.style.top = `${temuankuPos.top}px`;
+    }
+
+    function resetTemuankuDock() {
+        const panel = document.getElementById('temuankuPanel');
+        const minBtn = document.getElementById('temuankuMinBtn');
+        isTemuankuFloating = false;
+        isTemuankuMinimized = false;
+        if (panel) {
+            panel.classList.remove('is-floating', 'is-dragging', 'is-minimized');
+            panel.style.left = '';
+            panel.style.top = '';
+            panel.style.width = '';
+        }
+        if (minBtn) {
+            minBtn.innerHTML = '&ndash;';
+            minBtn.title = 'Kecilkan catatan';
+            minBtn.setAttribute('aria-label', 'Kecilkan catatan');
+        }
+        renderTemuanku();
+    }
+
+    function initTemuankuControls() {
+        const panel = document.getElementById('temuankuPanel');
+        const handle = document.getElementById('temuankuHandle');
+        const minBtn = document.getElementById('temuankuMinBtn');
+        const closeBtn = document.getElementById('closeCaseBtn');
+        if (!panel || !handle || !minBtn || !closeBtn) return;
+
+        minBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.Sfx.play('click');
+            isTemuankuMinimized = !isTemuankuMinimized;
+            panel.classList.toggle('is-minimized', isTemuankuMinimized);
+            minBtn.innerHTML = isTemuankuMinimized ? '+' : '&ndash;';
+            minBtn.title = isTemuankuMinimized ? 'Buka catatan' : 'Kecilkan catatan';
+            minBtn.setAttribute('aria-label', minBtn.title);
+            renderTemuanku();
+            clampTemuankuPosition();
+        });
+
+        let dragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        handle.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            const rect = panel.getBoundingClientRect();
+            if (!isTemuankuFloating) {
+                isTemuankuFloating = true;
+                temuankuPos.left = rect.left;
+                temuankuPos.top = rect.top;
+                panel.style.width = `${isTemuankuMinimized ? 236 : rect.width}px`;
+                panel.classList.add('is-floating');
+                clampTemuankuPosition();
+            }
+            dragging = true;
+            offsetX = e.clientX - temuankuPos.left;
+            offsetY = e.clientY - temuankuPos.top;
+            panel.classList.add('is-dragging');
+            handle.setPointerCapture(e.pointerId);
+            e.preventDefault();
+        });
+
+        handle.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            temuankuPos.left = e.clientX - offsetX;
+            temuankuPos.top = e.clientY - offsetY;
+            clampTemuankuPosition();
+        });
+
+        const endDrag = (e) => {
+            if (!dragging) return;
+            dragging = false;
+            panel.classList.remove('is-dragging');
+            if (e.pointerId !== undefined && handle.hasPointerCapture(e.pointerId)) {
+                handle.releasePointerCapture(e.pointerId);
+            }
+        };
+
+        handle.addEventListener('pointerup', endDrag);
+        handle.addEventListener('pointercancel', endDrag);
+        window.addEventListener('resize', clampTemuankuPosition);
+
+        closeBtn.addEventListener('click', () => {
+            window.Sfx.play('click');
+            evaluateCase();
+        });
+    }
+
+    function resetStage3() {
+        posts = prepareStage3Posts();
+        currentIndex = 0;
+        postEvaluated = false;
+        markedPartsByPost = posts.map(() => []);
+        totalPostScores = [];
+        privasiHp = 100;
+        monHp = 100;
+        waterCount = 0;
+        wrongHits = 0;
+        const dangerTint = document.getElementById('dangerTint');
+        if (dangerTint) dangerTint.style.setProperty('--danger', '0');
+        document.querySelectorAll('#bgArsiranLayer .bg-hatch-group').forEach((grp) => grp.classList.remove('is-active'));
+        updateCandleGlow(false);
+        const monEmo = document.getElementById('monEmotion');
+        if (monEmo) monEmo.textContent = 'MENGINTAI';
+        window.StageUI.resetMonster();
+        resetTemuankuDock();
+        renderBookPage();
+        updateHudBars();
+        syncActionButtons();
+        syncBgm(window.Sfx.isMuted(), isPaused);
+        window.StageUI.setFace('07_curiga', 'Detektif, mari kita periksa ulang semua bukti postingan!');
+    }
+
+    window.onStageReset = resetStage3;
+
+    function renderBookPage() {
+        const p = posts[currentIndex];
+        document.getElementById('stageProgressStep').textContent = `BUKTI ${currentIndex + 1} / ${posts.length}`;
+        document.getElementById('pageLayerBlur').innerHTML = buildIgPageMarkup(p, false);
+        document.getElementById('pageLayerSharp').innerHTML = buildIgPageMarkup(p, true);
+        renderTemuanku();
+
+        const vp = document.getElementById('pageViewport');
+        if (vp) {
+            vp.classList.toggle('is-unlocked', postEvaluated);
+            if (postEvaluated) vp.classList.remove('lens-active');
+        }
+    }
+
+    function updateLensSizeUI() {
+        const cfg = LENS_SIZES[lensSizeIdx] || LENS_SIZES[1];
+        const vp = document.getElementById('pageViewport');
+        const label = document.getElementById('lensSizeLabel');
+        if (vp) vp.style.setProperty('--lens-r', `${cfg.radius}px`);
+        if (label) label.textContent = cfg.name;
+    }
+
+    let lastPointerDragDist = 0;
+
+    function initMagnifierPointer() {
+        const vp = document.getElementById('pageViewport');
+        if (!vp) return;
+        let downX = 0;
+        let downY = 0;
+        let isPointerDown = false;
+
+        const moveLens = (e) => {
+            if (postEvaluated) return;
+            const rect = vp.getBoundingClientRect();
+            const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+            const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+            vp.style.setProperty('--lens-x', `${x.toFixed(1)}px`);
+            vp.style.setProperty('--lens-y', `${y.toFixed(1)}px`);
+            vp.classList.add('lens-active');
+        };
+
+        vp.addEventListener('pointerenter', moveLens);
+        vp.addEventListener('pointerdown', (e) => {
+            isPointerDown = true;
+            downX = e.clientX;
+            downY = e.clientY;
+            lastPointerDragDist = 0;
+            moveLens(e);
+        });
+        vp.addEventListener('pointermove', (e) => {
+            if (isPointerDown) {
+                lastPointerDragDist = Math.max(lastPointerDragDist, Math.hypot(e.clientX - downX, e.clientY - downY));
+            }
+            moveLens(e);
+        });
+        vp.addEventListener('pointerup', () => { isPointerDown = false; });
+        vp.addEventListener('pointerleave', () => { isPointerDown = false; vp.classList.remove('lens-active'); });
+        vp.addEventListener('pointercancel', () => { isPointerDown = false; vp.classList.remove('lens-active'); });
+    }
+
     function renderGuideSlide(idx) {
         const slide = guideSlides[idx] || guideSlides[0];
         const metaEl = document.getElementById('guideStepMeta');
@@ -1293,8 +1903,6 @@
     }
 
     function openGuideModal() {
-        clearMonsterTimers();
-        clearAmbientTimer();
         guideSlideIdx = 0;
         const modal = document.getElementById('stage3GuideModal');
         if (modal) {
@@ -1312,10 +1920,8 @@
         window.Sfx.play('click');
         if (!guideShownOnce) {
             guideShownOnce = true;
-            window.StageUI.setFace('07_curiga', 'Hmm... jam dan tempatnya kelihatan. Kalau dia baca ini, dia tahu di mana kita berada!');
+            window.StageUI.setFace('07_curiga', 'Detektif, tandai semua yang bisa dipakai orang asing untuk mencariku!');
         }
-        scheduleNextPeek();
-        scheduleNextAmbient();
     }
 
     function advanceGuideSlide() {
@@ -1332,440 +1938,6 @@
         }
     }
 
-    /* ============================================================
-       POSTINGAN IG, PIN BERNOMOR, & STEMPEL AMAN / BOCOR
-       ============================================================ */
-    function postFallbackSvg(postId) {
-        if (postId === 1) {
-            return `<svg class="s3-post-svg" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <defs>
-                    <linearGradient id="s3Sky" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#3a295c"/>
-                        <stop offset="55%" stop-color="#c4625a"/>
-                        <stop offset="100%" stop-color="#f2b866"/>
-                    </linearGradient>
-                    <linearGradient id="s3Sea" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#6b446e"/>
-                        <stop offset="100%" stop-color="#22354f"/>
-                    </linearGradient>
-                </defs>
-                <rect width="400" height="112" fill="url(#s3Sky)"/>
-                <circle cx="290" cy="88" r="26" fill="#ffe18c"/>
-                <rect y="108" width="400" height="44" fill="url(#s3Sea)"/>
-                <path d="M0 146 Q140 138 400 150 L400 180 L0 180 Z" fill="#c79f6b"/>
-                <path d="M35 180 L52 72 M52 72 Q24 62 8 78 M52 72 Q44 48 24 46 M52 72 Q74 54 90 70" stroke="#1e1429" stroke-width="5" stroke-linecap="round" fill="none"/>
-            </svg>`;
-        }
-        if (postId === 2) {
-            return `<svg class="s3-post-svg" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="400" height="180" fill="#2e2736"/>
-                <rect y="128" width="400" height="52" fill="#5e4632"/>
-                <polygon points="105,46 255,28 315,60 165,78" fill="#d9b07e" stroke="#1d140e" stroke-width="3"/>
-                <polygon points="105,46 165,78 165,156 105,124" fill="#b4834e" stroke="#1d140e" stroke-width="3"/>
-                <polygon points="165,78 315,60 315,138 165,156" fill="#c9975e" stroke="#1d140e" stroke-width="3"/>
-                <polygon points="196,86 292,74 292,120 196,132" fill="#f7f4ec" stroke="#2e251e" stroke-width="2"/>
-            </svg>`;
-        }
-        return `<svg class="s3-post-svg" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="180" fill="#2b211c"/>
-            <rect y="58" width="400" height="122" fill="#6b482e"/>
-            <rect x="200" y="54" width="138" height="104" rx="4" transform="rotate(-6 269 106)" fill="#f3ead6" stroke="#1d140e" stroke-width="3"/>
-            <ellipse cx="118" cy="132" rx="48" ry="15" fill="#e6dfd1" stroke="#1d140e" stroke-width="2.5"/>
-            <rect x="86" y="82" width="64" height="48" rx="10" fill="#f7f2e8" stroke="#1d140e" stroke-width="3"/>
-            <ellipse cx="118" cy="86" rx="27" ry="7" fill="#4f2c19"/>
-        </svg>`;
-    }
-
-    function applyStampToField(key, stampKind) {
-        if (postEvaluated) return;
-        const p = posts[currentIndex];
-        const field = p[key];
-        if (!field || field.locked) return;
-
-        stampedChoices[currentIndex][key] = stampKind;
-        if (stampKind === 'safe') {
-            field.state = 'keep';
-        } else {
-            field.state = (key === 'metadata') ? 'delete' : 'modify';
-        }
-
-        window.Sfx.play(stampKind === 'safe' ? 'scribble' : 'click');
-        setNayaEmotion(stampKind === 'safe' ? '11_lega' : '07_curiga');
-        renderPostCard();
-        syncActionButtons();
-    }
-
-    function renderPostCard() {
-        const p = posts[currentIndex];
-        document.getElementById('dossierCaseLabel').textContent = `KASUS #03 • BUKTI ${currentIndex + 1}/${posts.length}`;
-
-        const fotoText = (p.foto.state === 'modify' && p.foto.safePreviewText) ? p.foto.safePreviewText : p.foto.previewText;
-        const captionText = p.caption.locked
-            ? p.caption.text
-            : (p.caption.state === 'modify' ? p.caption.safeText : (p.caption.state === 'delete' ? '<em>(Caption dihapus)</em>' : p.caption.originalText));
-        const addText = p.additionalInfo.locked
-            ? p.additionalInfo.originalText
-            : (p.additionalInfo.state === 'modify' ? p.additionalInfo.safeText : (p.additionalInfo.state === 'delete' ? '<em>(Info tambahan dihapus)</em>' : p.additionalInfo.originalText));
-        const metaText = p.metadata.locked
-            ? p.metadata.originalText
-            : (p.metadata.state === 'delete' ? '<em>(Metadata sensitif dihapus)</em>' : p.metadata.originalText);
-
-        let pinNum = 0;
-        const stampMap = stampedChoices[currentIndex] || {};
-
-        const pinHtmlFor = (key) => {
-            const field = p[key];
-            if (field.locked) return '';
-            pinNum++;
-            const st = stampMap[key];
-            const capHtml = st
-                ? `<span class="s3-clue-cap ${st === 'safe' ? 'is-safe' : 'is-leak'}">${st === 'safe' ? 'AMAN' : 'BOCOR'}</span>`
-                : '';
-            return `<span class="s3-clue-right">${capHtml}<span class="s3-pin-badge ${st ? 'is-stamped' : ''}">${pinNum}</span></span>`;
-        };
-
-        const evalCls = (key) => {
-            if (!postEvaluated || p[key].locked) return '';
-            return isFieldCorrect(p[key]) ? 'is-correct-eval' : 'is-wrong-eval';
-        };
-
-        const fotoInteract = !p.foto.locked && !postEvaluated ? 'is-interactive' : '';
-
-        document.getElementById('postCardContainer').innerHTML = `
-            <article class="s3-ig-card">
-                <div class="s3-ig-head">
-                    <div class="s3-ig-user">
-                        <img class="s3-ig-avatar" src="{{ asset('assets/potret/naya_stage_neutral.png') }}" alt="Avatar naya.contoh">
-                        <div>
-                            <div class="s3-ig-username">naya.contoh</div>
-                            <div class="s3-ig-scenario">${p.scenarioTitle}</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="s3-ig-photo-box">
-                    <div class="s3-ig-photo-media">
-                        ${postFallbackSvg(p.id)}
-                        <img src="/assets/posts/post${p.id}.jpg"
-                             alt="${p.foto.title}"
-                             onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='/assets/posts/post${p.id}.png';}else{this.remove();}">
-                    </div>
-                    <div class="s3-photo-lock-badge">FOTO TERKUNCI</div>
-                </div>
-
-                ${!p.foto.locked ? `
-                <div class="s3-clue-row ${fotoInteract} ${evalCls('foto')}" data-clue-key="foto">
-                    <div class="s3-clue-text"><strong>${p.foto.title}:</strong> ${fotoText}</div>
-                    ${pinHtmlFor('foto')}
-                </div>` : ''}
-
-                <div class="s3-ig-likes">&hearts; 128 suka</div>
-
-                <div class="s3-clue-row ${!p.caption.locked && !postEvaluated ? 'is-interactive' : ''} ${evalCls('caption')}" data-clue-key="caption">
-                    <div class="s3-clue-text">${captionText}</div>
-                    ${pinHtmlFor('caption')}
-                </div>
-
-                <div class="s3-clue-row ${!p.additionalInfo.locked && !postEvaluated ? 'is-interactive' : ''} ${evalCls('additionalInfo')}" data-clue-key="additionalInfo">
-                    <div class="s3-clue-text"><strong>${p.additionalInfo.label}:</strong> ${addText}</div>
-                    ${pinHtmlFor('additionalInfo')}
-                </div>
-
-                <div class="s3-clue-row ${!p.metadata.locked && !postEvaluated ? 'is-interactive' : ''} ${evalCls('metadata')}" data-clue-key="metadata">
-                    <div class="s3-clue-text"><strong>${p.metadata.label}:</strong> ${metaText}</div>
-                    ${pinHtmlFor('metadata')}
-                </div>
-            </article>
-        `;
-
-        document.querySelectorAll('.s3-clue-row.is-interactive').forEach((row) => {
-            row.onclick = () => {
-                if (postEvaluated || !activeStamp) return;
-                applyStampToField(row.dataset.clueKey, activeStamp);
-            };
-        });
-    }
-
-    function updateStampToolSelection() {
-        document.querySelectorAll('.s3-stamp-tool').forEach((btn) => {
-            btn.disabled = postEvaluated;
-            btn.classList.toggle('is-selected', !postEvaluated && activeStamp === btn.dataset.stamp);
-        });
-    }
-
-    function syncActionButtons() {
-        const p = posts[currentIndex];
-        const editable = FIELD_KEYS.filter((k) => !p[k].locked);
-        const stampMap = stampedChoices[currentIndex] || {};
-        const allStamped = editable.every((k) => Boolean(stampMap[k]));
-
-        const confirmBtn = document.getElementById('confirmBtn');
-        const nextBtn = document.getElementById('nextPostBtn');
-        const retryBtn = document.getElementById('retryBtn');
-        const nextStageBtn = document.getElementById('nextStageBtn');
-
-        confirmBtn.hidden = postEvaluated;
-        confirmBtn.disabled = !allStamped;
-
-        const isLast = currentIndex >= posts.length - 1;
-        nextBtn.hidden = !(postEvaluated && !isLast);
-        retryBtn.hidden = !(postEvaluated && isLast);
-        nextStageBtn.hidden = !(postEvaluated && isLast);
-        updateStampToolSelection();
-    }
-
-    function updateBattleBars() {
-        const totalAll = Math.max(1, totalEditableAllPosts());
-        const waterPct = Math.min(100, Math.round((waterCount / totalAll) * 100));
-
-        document.getElementById('privasiBar').style.width = `${privasiHp}%`;
-        document.getElementById('privasiVal').textContent = `${privasiHp}/100`;
-
-        document.getElementById('coretBar').style.width = `${waterPct}%`;
-        document.getElementById('coretVal').textContent = `${waterCount}/${totalAll}`;
-
-        document.getElementById('monHpBar').style.width = `${monHp}%`;
-        document.getElementById('monHpVal').textContent = `${monHp}/100`;
-
-        const doneCount = totalPostScores.filter((v) => v !== undefined).length;
-        const pct = doneCount >= posts.length ? 100 : Math.max(1, Math.round((doneCount / posts.length) * 100));
-        document.getElementById('stageProgressFill').style.width = `${pct}%`;
-        document.getElementById('stageProgressPct').textContent = `${pct}%`;
-        document.getElementById('stageProgressBar').setAttribute('aria-valuenow', String(pct));
-        document.getElementById('stageProgressStep').textContent = `BUKTI ${currentIndex + 1} / ${posts.length}`;
-    }
-
-    function applyResult(correct, total) {
-        const totalAll = Math.max(1, totalEditableAllPosts());
-        const step = Math.round(100 / totalAll);
-        const wrong = Math.max(0, total - correct);
-
-        if (correct > 0) {
-            waterCount = Math.min(totalAll, waterCount + correct);
-            monHp = Math.max(0, monHp - correct * step);
-        }
-        if (wrong > 0) {
-            privasiHp = Math.max(0, privasiHp - wrong * step);
-            wrongHits = Math.min(5, wrongHits + wrong);
-            const dangerTint = document.getElementById('dangerTint');
-            if (dangerTint) dangerTint.style.setProperty('--danger', String(Math.min(0.85, wrongHits * 0.17)));
-            document.querySelectorAll('#bgArsiranLayer .bg-hatch-group').forEach((grp) => {
-                grp.classList.toggle('is-active', Number(grp.dataset.level || 0) <= wrongHits);
-            });
-            flashMonsterGlimpse(Math.min(5, wrongHits), 1550);
-        }
-
-        updateBattleBars();
-    }
-
-    function openWrongModal(wrongItems) {
-        const modal = document.getElementById('wrongModal');
-        const list = document.getElementById('wrongModalList');
-        if (!modal || !list) return;
-        list.innerHTML = wrongItems.map((item) => `
-            <div class="s3-wrong-item">
-                <strong>${item.name}</strong>
-                <div class="s3-wrong-yours">Cap kamu: ${item.yours}</div>
-                <div class="s3-wrong-right">Seharusnya: ${item.expected}</div>
-                <div>${item.reason}</div>
-            </div>
-        `).join('');
-        modal.hidden = false;
-    }
-
-    function confirmCurrentPost() {
-        if (postEvaluated) return;
-        const p = posts[currentIndex];
-        const editable = FIELD_KEYS.filter((k) => !p[k].locked);
-        const stampMap = stampedChoices[currentIndex] || {};
-        if (!editable.every((k) => Boolean(stampMap[k]))) return;
-
-        postEvaluated = true;
-        activeStamp = null;
-
-        let correctCount = 0;
-        const wrongItems = [];
-        editable.forEach((key) => {
-            const field = p[key];
-            if (isFieldCorrect(field)) {
-                correctCount++;
-            } else {
-                const yoursLabel = stampMap[key] === 'safe' ? 'AMAN' : 'BOCOR';
-                const expLabel = field.expected === 'keep' ? 'AMAN' : 'BOCOR';
-                wrongItems.push({
-                    name: fieldDisplayName(p, key),
-                    yours: yoursLabel,
-                    expected: expLabel,
-                    reason: field.reason
-                });
-            }
-        });
-
-        const postScore = Math.round((correctCount / editable.length) * 100);
-        totalPostScores[currentIndex] = postScore;
-        const avgStageScore = Math.round(totalPostScores.reduce((a, b) => a + b, 0) / posts.length);
-        window.MiniGame.saveStageScore(3, avgStageScore);
-
-        applyResult(correctCount, editable.length);
-        renderPostCard();
-        syncActionButtons();
-
-        window.StageUI.pulse(wrongItems.length === 0 ? 'good' : 'bad');
-
-        if (currentIndex === posts.length - 1) {
-            clearMonsterTimers();
-            clearAmbientTimer();
-            const bgm = document.getElementById('stage3Bgm');
-            if (bgm) bgm.pause();
-            window.StageUI.reactMonster(avgStageScore / 100);
-            const monEmo = document.getElementById('monEmotion');
-            if (monEmo) {
-                monEmo.textContent = avgStageScore >= 100 ? 'LENYAP' : (avgStageScore >= 60 ? 'MELEMAH' : 'MERAJALELA');
-            }
-        } else if (correctCount === editable.length) {
-            window.StageUI.setFace('11_lega', 'Semua petunjuk di bukti ini tepat! Klik "Bukti berikutnya" untuk memeriksa berkas selanjutnya.');
-        } else {
-            window.StageUI.setFace('04_cemas', 'Ada petunjuk yang terlewat di bukti ini... Aku harus lebih teliti.');
-        }
-
-        if (wrongItems.length > 0) {
-            openWrongModal(wrongItems);
-        }
-    }
-
-    function goToNextPost() {
-        if (currentIndex >= posts.length - 1) return;
-        const folder = document.getElementById('dossierFolder');
-        window.Sfx.play('curtain');
-        if (folder) {
-            folder.classList.remove('is-flipping');
-            void folder.offsetWidth;
-            folder.classList.add('is-flipping');
-        }
-        currentIndex++;
-        postEvaluated = false;
-        activeStamp = null;
-        renderPostCard();
-        syncActionButtons();
-        updateBattleBars();
-        window.StageUI.setFace('07_curiga', `Bukti ${currentIndex + 1}/3 dibuka. Periksa tiap petunjuk ber-pin merah dengan stempel AMAN atau BOCOR.`);
-    }
-
-    function initStampDragAndClick() {
-        const clearHover = () => {
-            document.querySelectorAll('.s3-clue-row.is-drop-hover').forEach((el) => el.classList.remove('is-drop-hover'));
-        };
-
-        const findTargetRowAt = (x, y) => {
-            const el = document.elementFromPoint(x, y);
-            return el ? el.closest('.s3-clue-row.is-interactive') : null;
-        };
-
-        document.querySelectorAll('.s3-stamp-tool').forEach((btn) => {
-            btn.addEventListener('pointerdown', (e) => {
-                if (postEvaluated) return;
-                const kind = btn.dataset.stamp;
-                dragState = {
-                    kind,
-                    startX: e.clientX,
-                    startY: e.clientY,
-                    moved: false,
-                    ghost: null
-                };
-            });
-            btn.addEventListener('click', (e) => {
-                if (postEvaluated || e.detail !== 0) return;
-                const kind = btn.dataset.stamp;
-                activeStamp = (activeStamp === kind) ? null : kind;
-                window.Sfx.play('click');
-                updateStampToolSelection();
-            });
-        });
-
-        window.addEventListener('pointermove', (e) => {
-            if (!dragState) return;
-            const dist = Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY);
-            if (!dragState.moved && dist > 8) {
-                dragState.moved = true;
-                const ghost = document.createElement('div');
-                ghost.className = `s3-drag-ghost ${dragState.kind === 'safe' ? 'is-safe' : 'is-leak'}`;
-                ghost.textContent = dragState.kind === 'safe' ? 'AMAN' : 'BOCOR';
-                document.body.appendChild(ghost);
-                dragState.ghost = ghost;
-            }
-            if (dragState.moved && dragState.ghost) {
-                dragState.ghost.style.left = `${e.clientX}px`;
-                dragState.ghost.style.top = `${e.clientY}px`;
-                clearHover();
-                const target = findTargetRowAt(e.clientX, e.clientY);
-                if (target) target.classList.add('is-drop-hover');
-            }
-        });
-
-        const endDrag = (e) => {
-            if (!dragState) return;
-            const current = dragState;
-            dragState = null;
-            clearHover();
-            if (current.ghost) current.ghost.remove();
-
-            if (current.moved) {
-                const target = findTargetRowAt(e.clientX, e.clientY);
-                if (target && !postEvaluated) {
-                    applyStampToField(target.dataset.clueKey, current.kind);
-                }
-            } else if (!postEvaluated) {
-                activeStamp = (activeStamp === current.kind) ? null : current.kind;
-                window.Sfx.play('click');
-                updateStampToolSelection();
-            }
-        };
-
-        window.addEventListener('pointerup', endDrag);
-        window.addEventListener('pointercancel', endDrag);
-    }
-
-    function resetStage3(silent) {
-        posts = initialPosts();
-        initStampState();
-        currentIndex = 0;
-        totalPostScores = [];
-        postEvaluated = false;
-        activeStamp = null;
-        privasiHp = 100;
-        monHp = 100;
-        waterCount = 0;
-        wrongHits = 0;
-        dialogIndex = 0;
-
-        clearMonsterTimers();
-        clearAmbientTimer();
-        const dangerTint = document.getElementById('dangerTint');
-        if (dangerTint) dangerTint.style.setProperty('--danger', '0');
-        document.querySelectorAll('#bgArsiranLayer .bg-hatch-group').forEach((grp) => grp.classList.remove('is-active'));
-
-        const wrongModal = document.getElementById('wrongModal');
-        if (wrongModal) wrongModal.hidden = true;
-
-        window.StageUI.resetMonster();
-        hideMonsterNow();
-        document.getElementById('monEmotion').textContent = 'MENGINTAI';
-        renderPostCard();
-        syncActionButtons();
-        updateBattleBars();
-        syncBgm(window.Sfx.isMuted(), isPaused);
-
-        if (!silent) {
-            window.StageUI.setFace('07_curiga', 'Hmm... jam dan tempatnya kelihatan. Kalau dia baca ini, dia tahu di mana kita berada!');
-            scheduleNextPeek();
-            scheduleNextAmbient();
-        } else {
-            setNayaEmotion('06_pegang_ponsel');
-        }
-    }
-
-    window.onStageReset = () => resetStage3(false);
-
     window.onStageEnter = () => {
         stageEntered = true;
         syncBgm(window.Sfx.isMuted(), isPaused);
@@ -1781,35 +1953,93 @@
             });
             setTimeout(() => {
                 curtains.hidden = true;
-                if (!guideShownOnce) {
-                    openGuideModal();
-                } else {
-                    scheduleNextPeek();
-                    scheduleNextAmbient();
-                }
+                if (!guideShownOnce) openGuideModal();
             }, 1080);
         } else if (!guideShownOnce) {
             openGuideModal();
         }
     };
 
+    const monsterTaunts = [
+        'Cahaya lilinmu makin redup... dan aku membaca setiap celah di layarmu.',
+        'Koordinat, jam pulang, alamat rumah... semua terpampang jelas di balik lensamu.',
+        'Satu saja yang terlewat, aku sudah tahu di mana kamu berada.'
+    ];
+    let monsterTauntIdx = 0;
+
+    const nayaCheeringLines = [
+        'Aku percaya pada ketelitianmu, Detektif. Periksa pelan-pelan di bawah lensa!',
+        'Jangan biarkan Mata Pengintai menemukan alamat atau jadwalku!'
+    ];
+    let nayaCheerIdx = 0;
+
     document.addEventListener('DOMContentLoaded', () => {
         buildBgArsiran();
-        resetStage3(true);
-        initStampDragAndClick();
+        updateCandleGlow(false);
+        renderBookPage();
+        updateHudBars();
+        syncActionButtons();
+        updateLensSizeUI();
+        initMagnifierPointer();
+        initTemuankuControls();
+        setNayaEmotion('06_pegang_ponsel');
 
-        document.getElementById('confirmBtn').onclick = confirmCurrentPost;
-        document.getElementById('nextPostBtn').onclick = goToNextPost;
+        const nayaCard = document.getElementById('nayaCard');
+        if (nayaCard) {
+            nayaCard.onclick = () => {
+                window.Sfx.play('click');
+                const line = nayaCheeringLines[nayaCheerIdx % nayaCheeringLines.length];
+                nayaCheerIdx++;
+                window.StageUI.setFace('12_melawan', line);
+            };
+        }
+
+        const triggerMonsterWhisper = () => {
+            window.Sfx.play('ambientWhisper');
+            const line = monsterTaunts[monsterTauntIdx % monsterTaunts.length];
+            monsterTauntIdx++;
+            sayInChat('MATA PENGINTAI', line, null, 'afraid');
+        };
+        const monCard = document.getElementById('monsterCard');
+        const monSprite = document.getElementById('mon');
+        if (monCard) monCard.onclick = triggerMonsterWhisper;
+        if (monSprite) monSprite.onclick = triggerMonsterWhisper;
+
+        document.getElementById('nextPostBtn').onclick = () => {
+            if (currentIndex >= posts.length - 1) return;
+            window.Sfx.play('click');
+            currentIndex++;
+            postEvaluated = false;
+            renderBookPage();
+            updateHudBars();
+            syncActionButtons();
+            window.StageUI.setFace('07_curiga', `Sekarang cek Bukti ${currentIndex + 1} dengan kaca pembesar, Detektif!`);
+        };
+
         document.getElementById('retryBtn').onclick = () => {
             window.Sfx.play('click');
-            resetStage3(false);
+            resetStage3();
         };
-        document.getElementById('closeWrongModalBtn').onclick = () => {
+
+        document.getElementById('pageLayerBlur').addEventListener('click', (e) => {
+            if (lastPointerDragDist > 12) return;
+            const row = e.target.closest('[data-part-key]');
+            if (row) toggleMarkedPart(row.dataset.partKey);
+        });
+
+        document.getElementById('pageLayerBlur').addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const row = e.target.closest('[data-part-key]');
+            if (row) {
+                e.preventDefault();
+                toggleMarkedPart(row.dataset.partKey);
+            }
+        });
+
+        document.getElementById('lensSizeBtn').onclick = () => {
             window.Sfx.play('click');
-            document.getElementById('wrongModal').hidden = true;
-        };
-        document.getElementById('wrongModal').onclick = (e) => {
-            if (e.target.id === 'wrongModal') document.getElementById('wrongModal').hidden = true;
+            lensSizeIdx = (lensSizeIdx + 1) % LENS_SIZES.length;
+            updateLensSizeUI();
         };
 
         document.getElementById('openGuideBtn').onclick = () => {
@@ -1831,25 +2061,7 @@
         document.getElementById('dialog').onclick = () => {
             if (window.OmoriChat.isTyping()) {
                 window.OmoriChat.complete();
-                return;
             }
-            window.Sfx.play('click');
-            dialogIndex = (dialogIndex + 1) % idleDialogLines.length;
-            const line = idleDialogLines[dialogIndex];
-            sayInChat('NAYA', line.text, line.portrait, line.mood);
-        };
-
-        const monsterLine = () => {
-            flashMonsterGlimpse(Math.min(5, wrongHits), 1550);
-            window.StageUI.pulse('bad');
-            sayInChat('MATA PENGINTAI', 'Foto, tag lokasi, dan metadata EXIF-mu selalu meninggalkan jejak yang bisa kubaca...', '04_cemas', 'tense');
-        };
-        document.getElementById('mon').onclick = monsterLine;
-        document.getElementById('monsterCard').onclick = monsterLine;
-
-        document.getElementById('nayaCard').onclick = () => {
-            window.StageUI.pulse('good');
-            sayInChat('NAYA', 'Tarik napas dulu. Cap tiap petunjuk ber-pin merah dengan AMAN atau BOCOR.', '12_melawan', 'normal');
         };
     });
 </script>
