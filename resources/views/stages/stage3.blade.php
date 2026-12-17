@@ -242,6 +242,125 @@
         overflow: auto;
     }
 
+    .s3-note-row {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1.5px solid #2b2336;
+        padding: 6px 7px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .s3-note-row.is-ok {
+        border-color: #1d6b4b;
+        background: rgba(143, 191, 174, 0.28);
+    }
+
+    .s3-note-row.is-bad {
+        border-color: #9e1c36;
+        background: rgba(255, 112, 136, 0.18);
+    }
+
+    .s3-note-row.is-lantern-target {
+        outline: 2.5px solid #e09a2b;
+        background: rgba(255, 224, 130, 0.35);
+    }
+
+    .s3-note-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .s3-note-check {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        display: inline-grid;
+        place-items: center;
+        border: 2px solid #1c1624;
+        background: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .s3-note-check.is-picked {
+        background: #231b38;
+        color: #fff;
+    }
+
+    .s3-note-check.is-ok {
+        background: #1d6b4b;
+        border-color: #0e3d29;
+        color: #fff;
+    }
+
+    .s3-note-check.is-bad {
+        background: #9e1c36;
+        border-color: #5b1121;
+        color: #fff;
+    }
+
+    .s3-note-title {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #1c1624;
+        line-height: 1.2;
+    }
+
+    .s3-note-btns,
+    .s3-note-subbtns {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .s3-note-btn {
+        flex: 1;
+        font-size: 11.5px;
+        padding: 3px 6px;
+        background: #e6dfd0;
+        color: #1c1624;
+        border: 1.5px solid #4a4468;
+        box-shadow: 0 2px 0 #1c1624;
+    }
+
+    .s3-note-btn:hover:not(:disabled) {
+        background: #d5cbb8;
+        color: #000;
+        border-color: #000;
+    }
+
+    .s3-note-btn.is-safe-on {
+        background: #17382e;
+        border-color: #1d6b4b;
+        color: #fff;
+    }
+
+    .s3-note-btn.is-warn-on {
+        background: #5b1121;
+        border-color: #c0405a;
+        color: #fff;
+    }
+
+    .s3-note-subbtns {
+        padding-left: 10px;
+        border-left: 2px solid #9e1c36;
+    }
+
+    .s3-note-subbtns .s3-note-btn {
+        font-size: 11px;
+        padding: 2px 6px;
+        background: #fff8ee;
+    }
+
+    .s3-note-subbtns .s3-note-btn.is-sub-on {
+        background: #4a1626;
+        border-color: #9e1c36;
+        color: #fff;
+    }
+
     .s3-notes-empty {
         font-size: 12.5px;
         color: #5a5068;
@@ -256,6 +375,85 @@
         margin-top: auto;
         padding-top: 4px;
     }
+
+    .s3-notes-actions button,
+    .s3-notes-actions .btn {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    /* Pop-up Modal Kesalahan */
+    .s3-wrong-card {
+        width: min(560px, 95vw);
+        max-height: 86vh;
+        overflow: auto;
+        background: #f4ede0;
+        color: #161224;
+        border: 3px solid #000;
+        --sketch-border: #9e1c36;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.94);
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: left;
+        animation: cardIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .s3-wrong-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border-bottom: 2px solid #9e1c36;
+        padding-bottom: 8px;
+    }
+
+    .s3-wrong-head h2 {
+        color: #5b1121;
+        font-size: 19px;
+    }
+
+    .s3-wrong-stamp {
+        padding: 2px 8px;
+        border: 2px solid #9e1c36;
+        color: #9e1c36;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        transform: rotate(-4deg);
+    }
+
+    .s3-wrong-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .s3-wrong-item {
+        background: #fffaf2;
+        border: 2px solid #161224;
+        border-left: 5px solid #9e1c36;
+        padding: 9px 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 13.5px;
+        line-height: 1.4;
+    }
+
+    .s3-wrong-item strong {
+        color: #161224;
+    }
+
+    .s3-wrong-meta {
+        display: grid;
+        gap: 2px;
+        font-size: 12.5px;
+    }
+
+    .s3-wrong-yours { color: #9e1c36; font-weight: 700; }
+    .s3-wrong-right { color: #1d6b4b; font-weight: 700; }
 
     /* Kolom tengah: Buku Detektif */
     .s3-book-stage {
@@ -993,6 +1191,24 @@
     </div>
 @endsection
 
+@section('modals')
+    <div id="wrongModal" class="modal-backdrop" hidden>
+        <div class="s3-wrong-card sketch-frame" role="dialog" aria-modal="true" aria-labelledby="wrongModalTitle">
+            <div class="s3-wrong-head">
+                <h2 id="wrongModalTitle">Temuan Belum Tepat</h2>
+                <span class="s3-wrong-stamp">CELAH PRIVASI</span>
+            </div>
+            <p style="font-size:13.5px;color:#3c3654">
+                Ada bagian yang masih membuka celah bagi Mata Pengintai. Pelajari catatan koreksi di bawah:
+            </p>
+            <div class="s3-wrong-list" id="wrongModalList"></div>
+            <div class="row" style="justify-content:flex-end;margin-top:4px">
+                <button type="button" class="main" id="closeWrongModalBtn">Mengerti</button>
+            </div>
+        </div>
+    </div>
+@endsection
+
 @section('scripts')
 <script>
     /* ============================================================
@@ -1134,6 +1350,9 @@
         { name: 'Besar',  radius: 100 }
     ];
 
+    const FIELD_KEYS = ['foto', 'caption', 'additionalInfo', 'metadata'];
+    const MAX_SKILL_CHARGE = 3;
+
     let posts = initialPosts();
     let currentIndex = 0;
     let totalPostScores = [];
@@ -1141,6 +1360,386 @@
     let bookOpened = false;
     let lensSizeIdx = 1;
     let lanternHighlightField = null;
+
+    // Status UI catatan detektif per postingan & field (tidak mengubah isi initialPosts)
+    let notesUi = [];
+    let privasiHp = 100;
+    let monHp = 100;
+    let waterCount = 0;
+    let skillCharge = 0;
+    let wrongHits = 0;
+
+    function initNotesUi() {
+        notesUi = posts.map((p) => {
+            const entry = {};
+            FIELD_KEYS.forEach((k) => {
+                entry[k] = { mode: null, picked: false };
+            });
+            return entry;
+        });
+    }
+
+    function totalEditableAllPosts() {
+        return posts.reduce((sum, p) => {
+            return sum + FIELD_KEYS.filter((k) => !p[k].locked).length;
+        }, 0);
+    }
+
+    function fieldDisplayName(p, key) {
+        if (key === 'foto') return 'Foto';
+        if (key === 'caption') return 'Caption';
+        return p[key].label;
+    }
+
+    function replacementOptionsFor(key, field) {
+        if (key === 'foto') {
+            return [{ state: 'modify', label: 'Blur Resi' }];
+        }
+        if (key === 'caption') {
+            return [
+                { state: 'modify', label: 'Ubah Aman' },
+                { state: 'delete', label: 'Hapus' }
+            ];
+        }
+        if (key === 'additionalInfo') {
+            const opts = [];
+            if (field.safeText && field.safeText !== '(Dihapus)') {
+                opts.push({ state: 'modify', label: 'Ubah Aman' });
+            }
+            opts.push({ state: 'delete', label: 'Hapus' });
+            return opts;
+        }
+        return [{ state: 'delete', label: 'Hapus' }];
+    }
+
+    function describeChosenState(key, field) {
+        if (field.state === 'keep') return 'Aman (Pertahankan)';
+        if (field.state === 'modify') {
+            return key === 'foto' ? 'Oversharing – Blur Resi' : 'Oversharing – Ubah Aman';
+        }
+        if (field.state === 'delete') return 'Oversharing – Hapus';
+        return '-';
+    }
+
+    function describeExpectedAnswer(key, field) {
+        if (field.expected === 'keep') return 'Aman';
+        if (field.expected === 'delete') return 'Oversharing – Hapus';
+        if (key === 'foto') return 'Oversharing – Blur Resi';
+        if (field.expected === 'modify' && field.allowDelete) {
+            return 'Oversharing – Ubah Aman atau Hapus';
+        }
+        return 'Oversharing – Ubah Aman';
+    }
+
+    function updateBattleBars() {
+        const totalAll = Math.max(1, totalEditableAllPosts());
+        const waterPct = Math.min(100, Math.round((waterCount / totalAll) * 100));
+
+        document.getElementById('privasiBar').style.width = `${privasiHp}%`;
+        document.getElementById('privasiVal').textContent = `${privasiHp}/100`;
+
+        document.getElementById('waterBar').style.width = `${waterPct}%`;
+        document.getElementById('waterVal').textContent = `${waterCount}/${totalAll}`;
+
+        document.getElementById('monHpBar').style.width = `${monHp}%`;
+        document.getElementById('monHpVal').textContent = `${monHp}/100`;
+
+        const doneCount = totalPostScores.filter((v) => v !== undefined).length;
+        const pct = doneCount >= posts.length ? 100 : Math.max(1, Math.round((doneCount / posts.length) * 100));
+        document.getElementById('stageProgressFill').style.width = `${pct}%`;
+        document.getElementById('stageProgressPct').textContent = `${pct}%`;
+        document.getElementById('stageProgressBar').setAttribute('aria-valuenow', String(pct));
+        document.getElementById('stageProgressStep').textContent = `BUKTI ${currentIndex + 1} / ${posts.length}`;
+
+        updateLanternUI();
+    }
+
+    function updateLanternUI() {
+        const btn = document.getElementById('lanternSkillBtn');
+        const statusEl = document.getElementById('lanternStatus');
+        if (!btn) return;
+        const ready = bookOpened && !postEvaluated && skillCharge >= MAX_SKILL_CHARGE;
+        btn.disabled = !ready;
+        btn.classList.toggle('is-ready', ready);
+        if (statusEl) {
+            statusEl.textContent = ready ? 'SIAP! Sorot bukti' : `Isi ${skillCharge}/${MAX_SKILL_CHARGE} benar`;
+        }
+        btn.querySelectorAll('.charge-pip').forEach((pip) => {
+            const idx = Number(pip.dataset.pip || 0);
+            pip.classList.toggle('filled', idx <= skillCharge);
+        });
+    }
+
+    function applyResult(correct, total) {
+        const totalAll = Math.max(1, totalEditableAllPosts());
+        const step = Math.round(100 / totalAll);
+        const wrong = Math.max(0, total - correct);
+
+        if (correct > 0) {
+            waterCount = Math.min(totalAll, waterCount + correct);
+            monHp = Math.max(0, monHp - correct * step);
+            skillCharge = Math.min(MAX_SKILL_CHARGE, skillCharge + correct);
+        }
+        if (wrong > 0) {
+            privasiHp = Math.max(0, privasiHp - wrong * step);
+            wrongHits = Math.min(5, wrongHits + wrong);
+            const dangerTint = document.getElementById('dangerTint');
+            if (dangerTint) dangerTint.style.setProperty('--danger', String(Math.min(0.85, wrongHits * 0.17)));
+            document.querySelectorAll('#bgArsiranLayer .bg-hatch-group').forEach((grp) => {
+                grp.classList.toggle('is-active', Number(grp.dataset.level || 0) <= wrongHits);
+            });
+        }
+
+        updateBattleBars();
+    }
+
+    function renderDetectiveNotes() {
+        const listEl = document.getElementById('notesChecklist');
+        const badgeEl = document.getElementById('notesStatusBadge');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const nextBtn = document.getElementById('nextPostBtn');
+        const endWrap = document.getElementById('endStageActions');
+
+        if (!bookOpened) {
+            badgeEl.textContent = 'TERTUTUP';
+            listEl.innerHTML = '<div class="s3-notes-empty">Buka Berkas Penyelidikan di tengah untuk mulai memeriksa bukti.</div>';
+            confirmBtn.hidden = false;
+            confirmBtn.disabled = true;
+            nextBtn.hidden = true;
+            endWrap.hidden = true;
+            return;
+        }
+
+        const p = posts[currentIndex];
+        const editable = FIELD_KEYS.filter((k) => !p[k].locked);
+        const uiMap = notesUi[currentIndex];
+
+        badgeEl.textContent = postEvaluated ? 'TERVERIFIKASI' : `BUKTI ${currentIndex + 1}/${posts.length}`;
+
+        listEl.innerHTML = editable.map((key) => {
+            const field = p[key];
+            const ui = uiMap[key];
+            const ok = postEvaluated ? isFieldCorrect(field) : null;
+            const rowCls = postEvaluated ? (ok ? 'is-ok' : 'is-bad') : '';
+            const lanternCls = lanternHighlightField === key ? 'is-lantern-target' : '';
+            const checkCls = postEvaluated ? (ok ? 'is-ok' : 'is-bad') : (ui.picked ? 'is-picked' : '');
+            const checkGlyph = postEvaluated ? (ok ? '&#10003;' : '&#10005;') : (ui.picked ? '&#8226;' : '');
+            const replacements = replacementOptionsFor(key, field);
+            const dis = postEvaluated ? 'disabled' : '';
+
+            const subHtml = ui.mode === 'oversharing'
+                ? `<div class="s3-note-subbtns">
+                    ${replacements.map((opt) => `
+                        <button type="button" ${dis}
+                                class="s3-note-btn ${ui.picked && field.state === opt.state ? 'is-sub-on' : ''}"
+                                data-act="sub" data-key="${key}" data-state="${opt.state}">${opt.label}</button>
+                    `).join('')}
+                   </div>`
+                : '';
+
+            return `
+                <div class="s3-note-row ${rowCls} ${lanternCls}">
+                    <div class="s3-note-top">
+                        <span class="s3-note-check ${checkCls}">${checkGlyph}</span>
+                        <span class="s3-note-title">${fieldDisplayName(p, key)}</span>
+                    </div>
+                    <div class="s3-note-btns">
+                        <button type="button" ${dis}
+                                class="s3-note-btn ${ui.mode === 'safe' ? 'is-safe-on' : ''}"
+                                data-act="safe" data-key="${key}">Aman</button>
+                        <button type="button" ${dis}
+                                class="s3-note-btn ${ui.mode === 'oversharing' ? 'is-warn-on' : ''}"
+                                data-act="oversharing" data-key="${key}">Oversharing</button>
+                    </div>
+                    ${subHtml}
+                </div>
+            `;
+        }).join('');
+
+        listEl.querySelectorAll('button[data-act]').forEach((btn) => {
+            btn.onclick = () => {
+                if (postEvaluated) return;
+                const key = btn.dataset.key;
+                const act = btn.dataset.act;
+                const field = posts[currentIndex][key];
+                const ui = notesUi[currentIndex][key];
+
+                if (window.Sfx) window.Sfx.play('click');
+
+                if (act === 'safe') {
+                    ui.mode = 'safe';
+                    ui.picked = true;
+                    field.state = 'keep';
+                } else if (act === 'oversharing') {
+                    ui.mode = 'oversharing';
+                    const reps = replacementOptionsFor(key, field);
+                    if (reps.length === 1) {
+                        field.state = reps[0].state;
+                        ui.picked = true;
+                    } else {
+                        const validSub = reps.some((r) => r.state === field.state);
+                        if (!validSub) {
+                            field.state = 'keep';
+                            ui.picked = false;
+                        }
+                    }
+                } else if (act === 'sub') {
+                    ui.mode = 'oversharing';
+                    field.state = btn.dataset.state;
+                    ui.picked = true;
+                }
+
+                renderBookPage();
+                renderDetectiveNotes();
+            };
+        });
+
+        const allPicked = editable.every((k) => uiMap[k].picked);
+        confirmBtn.hidden = postEvaluated;
+        confirmBtn.disabled = !allPicked;
+
+        const isLastPost = currentIndex >= posts.length - 1;
+        nextBtn.hidden = !(postEvaluated && !isLastPost);
+        endWrap.hidden = !(postEvaluated && isLastPost);
+        updateLanternUI();
+    }
+
+    function openWrongModal(wrongItems) {
+        const modal = document.getElementById('wrongModal');
+        const list = document.getElementById('wrongModalList');
+        if (!modal || !list) return;
+        list.innerHTML = wrongItems.map((item) => `
+            <div class="s3-wrong-item">
+                <strong>${item.name}</strong>
+                <div class="s3-wrong-meta">
+                    <span class="s3-wrong-yours">Pilihanmu: ${item.yours}</span>
+                    <span class="s3-wrong-right">Jawaban yang benar: ${item.expected}</span>
+                </div>
+                <div>${item.reason}</div>
+            </div>
+        `).join('');
+        modal.hidden = false;
+    }
+
+    function confirmCurrentFindings() {
+        if (!bookOpened || postEvaluated) return;
+        const p = posts[currentIndex];
+        const editable = FIELD_KEYS.filter((k) => !p[k].locked);
+        if (!editable.every((k) => notesUi[currentIndex][k].picked)) return;
+
+        postEvaluated = true;
+        lanternHighlightField = null;
+
+        let correctCount = 0;
+        const wrongItems = [];
+        editable.forEach((key) => {
+            const field = p[key];
+            if (isFieldCorrect(field)) {
+                correctCount++;
+            } else {
+                wrongItems.push({
+                    name: fieldDisplayName(p, key),
+                    yours: describeChosenState(key, field),
+                    expected: describeExpectedAnswer(key, field),
+                    reason: field.reason
+                });
+            }
+        });
+
+        const postScore = Math.round((correctCount / editable.length) * 100);
+        totalPostScores[currentIndex] = postScore;
+        const avgStageScore = Math.round(totalPostScores.reduce((a, b) => a + b, 0) / posts.length);
+        window.MiniGame.saveStageScore(3, avgStageScore);
+
+        applyResult(correctCount, editable.length);
+        renderBookPage();
+        renderDetectiveNotes();
+
+        if (wrongItems.length === 0) {
+            window.StageUI.pulse('good');
+        } else {
+            window.StageUI.pulse('bad');
+        }
+
+        if (currentIndex === posts.length - 1) {
+            window.StageUI.reactMonster(avgStageScore / 100);
+            const monEmo = document.getElementById('monEmotion');
+            if (monEmo) {
+                monEmo.textContent = avgStageScore >= 100 ? 'LENYAP' : (avgStageScore >= 60 ? 'MELEMAH' : 'MERAJALELA');
+            }
+        } else if (correctCount === editable.length) {
+            window.StageUI.setFace('11_lega', 'Bukti halaman ini aman! Tekan "Balik halaman" untuk memeriksa bukti berikutnya.');
+        } else {
+            window.StageUI.setFace('04_cemas', 'Ada celah yang terlewat di bukti ini... Aku harus lebih teliti.');
+        }
+
+        if (wrongItems.length > 0) {
+            openWrongModal(wrongItems);
+        }
+    }
+
+    function flipToNextPage() {
+        if (currentIndex >= posts.length - 1) return;
+        const shell = document.getElementById('bookShell');
+        if (window.Sfx) window.Sfx.play('curtain');
+        if (shell) {
+            shell.classList.remove('page-turning');
+            void shell.offsetWidth;
+            shell.classList.add('page-turning');
+        }
+        setTimeout(() => {
+            currentIndex++;
+            postEvaluated = false;
+            lanternHighlightField = null;
+            renderBookPage();
+            renderDetectiveNotes();
+            updateBattleBars();
+            window.StageUI.setFace('07_curiga', `Bukti ${currentIndex + 1}/3 terbuka. Gunakan kaca pembesar untuk memeriksa bagian yang buram.`);
+        }, 220);
+    }
+
+    function resetStage3(silent) {
+        posts = initialPosts();
+        initNotesUi();
+        currentIndex = 0;
+        totalPostScores = [];
+        postEvaluated = false;
+        bookOpened = false;
+        lanternHighlightField = null;
+        privasiHp = 100;
+        monHp = 100;
+        waterCount = 0;
+        skillCharge = 0;
+        wrongHits = 0;
+
+        const dangerTint = document.getElementById('dangerTint');
+        if (dangerTint) dangerTint.style.setProperty('--danger', '0');
+        document.querySelectorAll('#bgArsiranLayer .bg-hatch-group').forEach((grp) => grp.classList.remove('is-active'));
+
+        const cover = document.getElementById('bookCover');
+        const shell = document.getElementById('bookShell');
+        if (cover) {
+            cover.hidden = false;
+            cover.classList.remove('is-opening');
+        }
+        if (shell) {
+            shell.hidden = true;
+            shell.classList.remove('book-entering', 'page-turning');
+        }
+        const wrongModal = document.getElementById('wrongModal');
+        if (wrongModal) wrongModal.hidden = true;
+
+        window.StageUI.resetMonster();
+        document.getElementById('monEmotion').textContent = 'MENGINTAI';
+        updateBattleBars();
+        renderDetectiveNotes();
+
+        if (!silent) {
+            window.StageUI.setFace('07_curiga', 'Berkas Penyelidikan tertutup lagi. Klik sampul untuk mulai memeriksa.');
+        }
+    }
+
+    window.onStageReset = () => resetStage3(false);
 
     function postFallbackSvg(postId) {
         if (postId === 1) {
@@ -1345,6 +1944,8 @@
                 shell.classList.add('book-entering');
             }
             renderBookPage();
+            renderDetectiveNotes();
+            updateBattleBars();
             window.StageUI.setFace('07_curiga', 'Berkas Penyelidikan sudah terbuka! Pakai Kaca Pembesar untuk memeriksa bagian yang buram.');
         }, 380);
     }
@@ -1355,13 +1956,48 @@
     };
 
     document.addEventListener('DOMContentLoaded', () => {
+        resetStage3(true);
         updateLensSizeUI();
         initMagnifierPointer();
+
         document.getElementById('bookCover').onclick = openDossierBook;
+        document.getElementById('confirmBtn').onclick = confirmCurrentFindings;
+        document.getElementById('nextPostBtn').onclick = flipToNextPage;
+        document.getElementById('retryBtn').onclick = () => {
+            if (window.Sfx) window.Sfx.play('click');
+            resetStage3(false);
+        };
+        document.getElementById('closeWrongModalBtn').onclick = () => {
+            if (window.Sfx) window.Sfx.play('click');
+            document.getElementById('wrongModal').hidden = true;
+        };
+        document.getElementById('wrongModal').onclick = (e) => {
+            if (e.target.id === 'wrongModal') {
+                document.getElementById('wrongModal').hidden = true;
+            }
+        };
         document.getElementById('lensSizeBtn').onclick = () => {
             if (window.Sfx) window.Sfx.play('click');
             lensSizeIdx = (lensSizeIdx + 1) % LENS_SIZES.length;
             updateLensSizeUI();
+        };
+        document.getElementById('lanternSkillBtn').onclick = () => {
+            if (!bookOpened || postEvaluated || skillCharge < MAX_SKILL_CHARGE) return;
+            const p = posts[currentIndex];
+            const editable = FIELD_KEYS.filter((k) => !p[k].locked);
+            const target = editable.find((k) => p[k].expected !== 'keep' && !isFieldCorrect(p[k]))
+                || editable.find((k) => !isFieldCorrect(p[k]))
+                || editable[0];
+            if (!target) return;
+
+            lanternHighlightField = target;
+            skillCharge = 0;
+            renderBookPage();
+            renderDetectiveNotes();
+            updateBattleBars();
+            if (window.Sfx) window.Sfx.play('lantern');
+            window.StageUI.pulse('good');
+            window.StageUI.setFace('12_melawan', `Lentera Pikiran menyorot "${fieldDisplayName(p, target)}"—periksa baik-baik bagian itu!`);
         };
     });
 </script>
