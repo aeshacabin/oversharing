@@ -7,7 +7,7 @@
     /* =========================================================
        STAGE 3: BUKU DETEKTIF (3 Kolom, muat 1366x768 tanpa scroll)
        ========================================================= */
-    #play.omori-stage.s3-stage {
+    #play.omori-stage {
         padding: 8px 14px 10px;
         gap: 8px;
         grid-template-rows: auto minmax(0, 1fr);
@@ -16,7 +16,7 @@
             "arena";
     }
 
-    .s3-stage .omori-topbar {
+    #play.omori-stage .omori-topbar {
         padding: 2px 4px;
     }
 
@@ -51,40 +51,40 @@
     }
 
     /* Penyesuaian kartu Stage 1 agar pas di 1366x768 */
-    .s3-stage .omori-card.sticky-note {
+    #play.omori-stage .omori-card.sticky-note {
         width: 100%;
         margin-top: 10px;
         padding: 18px 8px 7px;
         gap: 5px;
     }
 
-    .s3-stage .naya-card.sticky-note,
-    .s3-stage .monster-card.sticky-note {
+    #play.omori-stage .naya-card.sticky-note,
+    #play.omori-stage .monster-card.sticky-note {
         animation: none;
     }
 
-    .s3-stage .omori-card.sticky-note .emotion-tag {
+    #play.omori-stage .omori-card.sticky-note .emotion-tag {
         top: -13px;
         font-size: 13px;
         padding: 2px 6px;
         width: 80%;
     }
 
-    .s3-stage .omori-card.sticky-note .card-portrait {
+    #play.omori-stage .omori-card.sticky-note .card-portrait {
         aspect-ratio: auto;
         height: 98px;
     }
 
-    .s3-stage .omori-card-name {
+    #play.omori-stage .omori-card-name {
         font-size: 12px;
         padding-top: 0;
     }
 
-    .s3-stage .stat-track {
+    #play.omori-stage .stat-track {
         height: 18px;
     }
 
-    .s3-stage .stat-val {
+    #play.omori-stage .stat-val {
         font-size: 12px;
         padding: 0 7px;
     }
@@ -961,7 +961,7 @@
         body {
             overflow: auto;
         }
-        #play.omori-stage.s3-stage {
+        #play.omori-stage {
             position: relative;
             min-height: 100vh;
             height: auto;
@@ -1192,6 +1192,28 @@
 @endsection
 
 @section('modals')
+    <div id="stage3GuideModal" class="modal-backdrop" hidden>
+        <div class="guide-chat-wrap" role="dialog" aria-modal="true" aria-labelledby="guideSpeaker">
+            <div class="omori-nameplate sketch-frame" id="guideSpeaker">NAYA</div>
+            <div class="omori-chatbox sketch-frame" id="guideChatBox" tabindex="0" title="Klik untuk melanjutkan tutorial">
+                <p class="omori-say" id="guideSay"></p>
+                <span class="omori-cursor-hand" id="guideCursor" hidden>
+                    <svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true">
+                        <path d="M2 9 H15 V4 L26 11 L15 18 V13 H2 Z"
+                              fill="#ffffff"
+                              stroke="#c0405a"
+                              stroke-width="2.4"
+                              stroke-linejoin="miter"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="guide-actions-bar">
+                <span class="guide-step-meta" id="guideStepMeta">Briefing 1 / 4 — Klik kotak dialog untuk lanjut</span>
+                <button type="button" class="guide-skip-btn" id="skipGuideBtn">Lewati</button>
+            </div>
+        </div>
+    </div>
+
     <div id="wrongModal" class="modal-backdrop" hidden>
         <div class="s3-wrong-card sketch-frame" role="dialog" aria-modal="true" aria-labelledby="wrongModalTitle">
             <div class="s3-wrong-head">
@@ -1662,6 +1684,9 @@
         }
 
         if (currentIndex === posts.length - 1) {
+            clearAmbientTimer();
+            const bgm = document.getElementById('stage3Bgm');
+            if (bgm) bgm.pause();
             window.StageUI.reactMonster(avgStageScore / 100);
             const monEmo = document.getElementById('monEmotion');
             if (monEmo) {
@@ -1729,13 +1754,279 @@
         const wrongModal = document.getElementById('wrongModal');
         if (wrongModal) wrongModal.hidden = true;
 
+        clearAmbientTimer();
         window.StageUI.resetMonster();
         document.getElementById('monEmotion').textContent = 'MENGINTAI';
         updateBattleBars();
         renderDetectiveNotes();
+        syncBgm(window.Sfx.isMuted(), isPaused);
 
         if (!silent) {
             window.StageUI.setFace('07_curiga', 'Berkas Penyelidikan tertutup lagi. Klik sampul untuk mulai memeriksa.');
+            scheduleNextAmbient();
+        } else {
+            setNayaEmotion('06_pegang_ponsel');
+        }
+    }
+
+    let stageEntered = false;
+    let isPaused = false;
+    let guideShownOnce = false;
+    let guideSlideIdx = 0;
+    let dialogIndex = 0;
+    let ambientTimer = null;
+    let lastAmbientIdx = -1;
+
+    const AMBIENT_SOUNDS = ['ambientWhisper', 'ambientCreak', 'ambientDrip'];
+
+    const EMOTION_META = {
+        '06_pegang_ponsel':        { label: 'NEUTRAL', cls: 'mood-bimbang', mood: 'normal', img: '/assets/potret/naya_stage_neutral.png' },
+        '11_lega':                 { label: 'LEGA',    cls: 'mood-lega',    mood: 'happy',  img: '/assets/potret/naya_stage_lega.png' },
+        '12_melawan':              { label: 'MELAWAN', cls: 'mood-melawan', mood: 'tense',  img: '/assets/potret/naya_stage_melawan.png' },
+        '07_curiga':               { label: 'CURIGA',  cls: 'mood-curiga',  mood: 'tense',  img: '/assets/potret/naya_stage_curiga.png' },
+        '04_cemas':                { label: 'CEMAS',   cls: 'mood-curiga',  mood: 'afraid', img: '/assets/potret/naya_stage_cemas.png' },
+        '02_menangis_kilas_balik': { label: 'TERLUKA', cls: 'mood-terluka', mood: 'afraid', img: '/assets/potret/naya_stage_terluka.png' }
+    };
+
+    const guideSlides = [
+        { speaker: 'NAYA', mood: 'tense',  text: 'Ada 3 Berkas Penyelidikan postingan Instagram yang harus diperiksa sebelum jatuh ke tangan Mata Pengintai.' },
+        { speaker: 'NAYA', mood: 'normal', text: 'Klik sampul merah untuk membuka berkas! Bagian yang belum diperiksa tampil buram—arahkan Kaca Pembesar (atau ubah ukurannya) untuk membacanya tajam.' },
+        { speaker: 'NAYA', mood: 'afraid', text: 'Centang tiap baris di Catatan Detektif (Aman / Oversharing), lalu tekan Konfirmasi temuan. Jawaban benar mengisi bar air & Lentera Pikiran!' },
+        { speaker: 'NAYA', mood: 'happy',  text: 'Hati-hati, kesalahan menurunkan hati Naya dan menajamkan arsiran gelap Mata Pengintai!' }
+    ];
+
+    const idleDialogLines = [
+        { text: 'Arahkan Kaca Pembesar ke bagian buram untuk melihat isi aslinya dengan jelas.', portrait: '07_curiga', mood: 'tense' },
+        { text: 'Bagian bertanda terkunci sudah aman, jadi fokus ke baris di Catatan Detektif saja.', portrait: '11_lega', mood: 'normal' },
+        { text: 'Kumpulkan 3 jawaban benar untuk menyalakan Lentera Pikiran!', portrait: '12_melawan', mood: 'happy' }
+    ];
+
+    function buildBgArsiran() {
+        const svg = document.getElementById('bgArsiranLayer');
+        if (!svg) return;
+        const NS = 'http://www.w3.org/2000/svg';
+        svg.innerHTML = '';
+
+        let seed = 1337;
+        const rand = () => {
+            seed = (seed * 16807) % 2147483647;
+            return (seed - 1) / 2147483646;
+        };
+
+        const levelPatches = {
+            1: [
+                { x: 95,   y: 95,  w: 220, h: 160, n: 12 },
+                { x: 1105, y: 95,  w: 220, h: 160, n: 12 },
+                { x: 105,  y: 635, w: 220, h: 150, n: 11 },
+                { x: 1095, y: 635, w: 220, h: 150, n: 11 }
+            ],
+            2: [
+                { x: 110,  y: 340, w: 240, h: 210, n: 13 },
+                { x: 1090, y: 340, w: 240, h: 210, n: 13 },
+                { x: 260,  y: 185, w: 210, h: 140, n: 10 },
+                { x: 940,  y: 185, w: 210, h: 140, n: 10 }
+            ],
+            3: [
+                { x: 420,  y: 85,  w: 260, h: 145, n: 13 },
+                { x: 780,  y: 85,  w: 260, h: 145, n: 13 },
+                { x: 350,  y: 610, w: 260, h: 160, n: 12 },
+                { x: 850,  y: 610, w: 260, h: 160, n: 12 }
+            ],
+            4: [
+                { x: 340,  y: 310, w: 260, h: 220, n: 14 },
+                { x: 860,  y: 310, w: 260, h: 220, n: 14 },
+                { x: 600,  y: 145, w: 280, h: 160, n: 13 }
+            ],
+            5: [
+                { x: 600,  y: 270, w: 540, h: 320, n: 22 },
+                { x: 600,  y: 470, w: 480, h: 240, n: 18 },
+                { x: 240,  y: 470, w: 260, h: 220, n: 12 },
+                { x: 960,  y: 470, w: 260, h: 220, n: 12 }
+            ]
+        };
+
+        Object.entries(levelPatches).forEach(([lvl, patches]) => {
+            const g = document.createElementNS(NS, 'g');
+            g.setAttribute('class', 'bg-hatch-group');
+            g.dataset.level = lvl;
+
+            patches.forEach((p) => {
+                const baseAngle = (rand() - 0.5) * 1.1;
+                for (let i = 0; i < p.n; i++) {
+                    const t = (i / Math.max(1, p.n - 1)) - 0.5;
+                    const cx = p.x + t * p.w * 0.72 + (rand() - 0.5) * 26;
+                    const cy = p.y + t * p.h * 0.45 + (rand() - 0.5) * 26;
+                    const len = 75 + rand() * 140;
+                    const ang = baseAngle + (i % 3 === 0 ? 1.18 : 0) + (rand() - 0.5) * 0.24;
+                    const x1 = cx - Math.cos(ang) * len * 0.5;
+                    const y1 = cy - Math.sin(ang) * len * 0.5;
+                    const x2 = cx + Math.cos(ang) * len * 0.5;
+                    const y2 = cy + Math.sin(ang) * len * 0.5;
+                    const mx = (x1 + x2) / 2 + (rand() - 0.5) * 14;
+                    const my = (y1 + y2) / 2 + (rand() - 0.5) * 14;
+
+                    const path = document.createElementNS(NS, 'path');
+                    path.setAttribute('pathLength', '100');
+                    path.setAttribute('d', `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`);
+                    const cls = i % 4 === 0 ? 'bg-stroke-red-dense' : (i % 2 === 0 ? 'bg-stroke-heavy' : 'bg-stroke-mid');
+                    path.setAttribute('class', cls);
+                    path.style.setProperty('--d', `${(i * 0.018).toFixed(3)}s`);
+                    g.appendChild(path);
+                }
+            });
+
+            svg.appendChild(g);
+        });
+    }
+
+    function syncBgm(muted, paused) {
+        const bgm = document.getElementById('stage3Bgm');
+        const finished = postEvaluated && currentIndex >= posts.length - 1;
+        if (!bgm || !stageEntered || finished) return;
+        if (muted) {
+            bgm.pause();
+            return;
+        }
+        bgm.volume = paused ? 0.14 : 0.36;
+        bgm.play().catch(() => {});
+    }
+
+    function clearAmbientTimer() {
+        if (ambientTimer) {
+            clearTimeout(ambientTimer);
+            ambientTimer = null;
+        }
+    }
+
+    function scheduleNextAmbient() {
+        clearAmbientTimer();
+        const finished = postEvaluated && currentIndex >= posts.length - 1;
+        if (!stageEntered || isPaused || !guideShownOnce || finished) return;
+        const modal = document.getElementById('stage3GuideModal');
+        if (modal && !modal.hidden) return;
+        const delay = 7500 + Math.floor(Math.random() * 6000);
+        ambientTimer = setTimeout(() => {
+            if (!stageEntered || isPaused) return;
+            const gm = document.getElementById('stage3GuideModal');
+            if (gm && !gm.hidden) return;
+            let idx = Math.floor(Math.random() * AMBIENT_SOUNDS.length);
+            if (AMBIENT_SOUNDS.length > 1 && idx === lastAmbientIdx) {
+                idx = (idx + 1) % AMBIENT_SOUNDS.length;
+            }
+            lastAmbientIdx = idx;
+            window.Sfx.play(AMBIENT_SOUNDS[idx]);
+            scheduleNextAmbient();
+        }, delay);
+    }
+
+    window.onSfxStateChange = (muted) => syncBgm(muted, isPaused);
+    window.onPauseStateChange = (paused) => {
+        isPaused = paused;
+        syncBgm(window.Sfx.isMuted(), isPaused);
+        if (isPaused) {
+            clearAmbientTimer();
+        } else {
+            scheduleNextAmbient();
+        }
+    };
+
+    function setNayaEmotion(portraitKey) {
+        const faceEl = document.getElementById('face');
+        const wrapEl = document.getElementById('nayaPortraitWrap');
+        const tagEl = document.getElementById('nayaEmotion');
+        const meta = EMOTION_META[portraitKey] || EMOTION_META['06_pegang_ponsel'];
+
+        if (faceEl) {
+            if (meta.img && !faceEl.src.endsWith(meta.img)) {
+                faceEl.src = meta.img;
+            }
+            faceEl.classList.remove('face-pop');
+            void faceEl.offsetWidth;
+            faceEl.classList.add('face-pop');
+        }
+        if (wrapEl) wrapEl.className = 'card-portrait ' + meta.cls;
+        if (tagEl) {
+            tagEl.textContent = meta.label;
+            tagEl.className = 'emotion-tag ' + meta.cls;
+        }
+    }
+
+    function sayInChat(speaker, text, portraitKey, moodOverride) {
+        if (portraitKey) setNayaEmotion(portraitKey);
+        const meta = EMOTION_META[portraitKey] || EMOTION_META['06_pegang_ponsel'];
+        const isMonster = speaker !== 'NAYA';
+        window.OmoriChat.speak(
+            document.getElementById('say'),
+            document.getElementById('chatSpeaker'),
+            document.getElementById('chatCursor'),
+            speaker,
+            text,
+            {
+                voice: isMonster ? 'talkMonster' : 'talk',
+                mood: moodOverride || meta.mood,
+                speed: isMonster ? 26 : 20
+            }
+        );
+    }
+
+    window.onCustomFace = function (portraitKey, sayText) {
+        sayInChat('NAYA', sayText || '', portraitKey);
+    };
+
+    function renderGuideSlide(idx) {
+        const slide = guideSlides[idx] || guideSlides[0];
+        const metaEl = document.getElementById('guideStepMeta');
+        if (metaEl) {
+            const actionHint = idx >= guideSlides.length - 1 ? 'Klik kotak dialog untuk mulai!' : 'Klik kotak dialog untuk lanjut';
+            metaEl.textContent = `Briefing ${idx + 1} / ${guideSlides.length} — ${actionHint}`;
+        }
+        window.OmoriChat.speak(
+            document.getElementById('guideSay'),
+            document.getElementById('guideSpeaker'),
+            document.getElementById('guideCursor'),
+            slide.speaker,
+            slide.text,
+            { voice: 'talk', mood: slide.mood, speed: 19 }
+        );
+    }
+
+    function openGuideModal() {
+        clearAmbientTimer();
+        guideSlideIdx = 0;
+        const modal = document.getElementById('stage3GuideModal');
+        if (modal) {
+            modal.hidden = false;
+            const chatBox = document.getElementById('guideChatBox');
+            if (chatBox) chatBox.focus();
+            renderGuideSlide(0);
+        }
+    }
+
+    function closeGuideModal() {
+        if (window.OmoriChat.isTyping()) {
+            window.OmoriChat.complete();
+        }
+        const modal = document.getElementById('stage3GuideModal');
+        if (modal) modal.hidden = true;
+        window.Sfx.play('click');
+        if (!guideShownOnce) {
+            guideShownOnce = true;
+            window.StageUI.setFace('07_curiga', 'Berkas Penyelidikan tertutup di depan kita. Klik sampul merah tua untuk membukanya!');
+        }
+        scheduleNextAmbient();
+    }
+
+    function advanceGuideSlide() {
+        if (window.OmoriChat.isTyping()) {
+            window.OmoriChat.complete();
+            return;
+        }
+        window.Sfx.play('click');
+        if (guideSlideIdx < guideSlides.length - 1) {
+            guideSlideIdx++;
+            renderGuideSlide(guideSlideIdx);
+        } else {
+            closeGuideModal();
         }
     }
 
@@ -1950,15 +2241,76 @@
         }, 380);
     }
 
-    window.onCustomFace = function (portraitKey, sayText) {
-        const sayEl = document.getElementById('say');
-        if (sayEl) sayEl.textContent = sayText || '';
+    window.onStageEnter = () => {
+        stageEntered = true;
+        syncBgm(window.Sfx.isMuted(), isPaused);
+        const curtains = document.getElementById('stageCurtains');
+        if (curtains) {
+            curtains.hidden = false;
+            curtains.classList.remove('is-open');
+            window.Sfx.play('curtain');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    curtains.classList.add('is-open');
+                });
+            });
+            setTimeout(() => {
+                curtains.hidden = true;
+                if (!guideShownOnce) {
+                    openGuideModal();
+                } else {
+                    scheduleNextAmbient();
+                }
+            }, 1080);
+        } else if (!guideShownOnce) {
+            openGuideModal();
+        }
     };
 
     document.addEventListener('DOMContentLoaded', () => {
+        buildBgArsiran();
         resetStage3(true);
         updateLensSizeUI();
         initMagnifierPointer();
+
+        document.getElementById('openGuideBtn').onclick = () => {
+            window.Sfx.play('click');
+            openGuideModal();
+        };
+        document.getElementById('guideChatBox').onclick = advanceGuideSlide;
+        document.getElementById('guideChatBox').onkeydown = (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                advanceGuideSlide();
+            }
+        };
+        document.getElementById('skipGuideBtn').onclick = closeGuideModal;
+        document.getElementById('stage3GuideModal').onclick = (e) => {
+            if (e.target.id === 'stage3GuideModal') closeGuideModal();
+        };
+
+        document.getElementById('dialog').onclick = () => {
+            if (window.OmoriChat.isTyping()) {
+                window.OmoriChat.complete();
+                return;
+            }
+            window.Sfx.play('click');
+            dialogIndex = (dialogIndex + 1) % idleDialogLines.length;
+            const line = idleDialogLines[dialogIndex];
+            sayInChat('NAYA', line.text, line.portrait, line.mood);
+        };
+
+        const monsterLine = () => {
+            window.StageUI.pulse('bad');
+            sayInChat('MATA PENGINTAI', 'Foto, tag lokasi, dan metadata EXIF-mu selalu meninggalkan jejak yang bisa kubaca...', '04_cemas', 'tense');
+        };
+        document.getElementById('mon').onclick = monsterLine;
+        document.getElementById('monsterCard').onclick = monsterLine;
+
+        document.getElementById('nayaCard').onclick = () => {
+            window.StageUI.pulse('good');
+            sayInChat('NAYA', 'Tarik napas dulu. Gunakan kaca pembesar dan periksa tiap bukti dengan teliti.', '12_melawan', 'normal');
+        };
 
         document.getElementById('bookCover').onclick = openDossierBook;
         document.getElementById('confirmBtn').onclick = confirmCurrentFindings;
