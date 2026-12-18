@@ -3,7 +3,7 @@
     $monsters = [
         1 => ['key' => '1_lidah_tinta_v2', 'name' => 'Lidah Tinta', 'bg' => 'tinta', 'tagline' => 'Ia ingin kamu menumpahkan semuanya.'],
         2 => ['key' => '2_si_dua_mulut_v2', 'name' => 'Si Dua Mulut', 'bg' => 'topeng', 'tagline' => 'Wajah ramahnya menyembunyikan kata yang berbahaya.'],
-        3 => ['key' => '3_mata_pengintai', 'name' => 'Mata Pengintai', 'bg' => 'mata', 'tagline' => 'Ia membaca foto, lokasi, dan jammu.'],
+        3 => ['key' => '3_mata_pengintai_v2', 'name' => 'Mata Pengintai', 'bg' => 'mata', 'tagline' => 'Ia membaca foto, lokasi, dan jammu.'],
         4 => ['key' => '4_gema', 'name' => 'Gema', 'bg' => 'gema', 'tagline' => 'Sekali terdengar, tidak bisa ditarik lagi.'],
     ];
     $mon = $monsters[$stageNum] ?? $monsters[1];
