@@ -55,10 +55,13 @@
             overflow: hidden;
         }
 
-        .intro-mon-frame img {
+        .intro-mon-frame img,
+        .intro-mon-frame canvas {
             width: 100%;
             height: 100%;
             object-fit: contain;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
             filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
             animation: introMonFloat 4.2s ease-in-out infinite;
         }
@@ -242,7 +245,11 @@
                 <div class="omori-chatbox sketch-frame intro-stage1-box">
                     <div class="intro-stage1-body">
                         <div class="intro-mon-frame">
-                            <img src="{{ asset('assets/monster/' . $mon['key'] . '.png') }}" alt="Monster {{ $mon['name'] }}">
+                            @hasSection('intro_monster')
+                                @yield('intro_monster')
+                            @else
+                                <img src="{{ asset('assets/monster/' . $mon['key'] . '.png') }}" alt="Monster {{ $mon['name'] }}">
+                            @endif
                         </div>
                         <div class="intro-info-col">
                             <span class="intro-kicker">Bayangan Menunggu</span>

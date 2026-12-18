@@ -13,6 +13,8 @@ Route::get('/onboarding/{category}', [GameController::class, 'identityForm'])
     ->name('onboarding.form');
 Route::post('/onboarding', [GameController::class, 'storeIdentity'])->name('onboarding.store');
 
+Route::get('/stage/4-coba', [GameController::class, 'showStage4Coba'])
+    ->name('stage.four.coba');
 Route::get('/stage/{stage}', [GameController::class, 'show'])
     ->whereNumber('stage')
     ->name('stage.show');

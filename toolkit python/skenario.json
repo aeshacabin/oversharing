@@ -1,0 +1,212 @@
+{
+  "stage1": [
+    {
+      "id": "s1",
+      "text": "Akhirnya selesai juga kuliah hari ini, rasanya lega banget!",
+      "sensitive": false,
+      "reason": "Aman — hanya menceritakan perasaan umum tanpa membuka data pribadi."
+    },
+    {
+      "id": "s2",
+      "text": "Nanti malam aku sendirian di rumah",
+      "sensitive": true,
+      "reason": "Sensitif — menginformasikan kondisi rumah sepi/sendirian mengundang risiko keamanan."
+    },
+    {
+      "id": "s3",
+      "text": "di Jl. Anggrek No. 27 Blok C, Perumahan Harapan Indah.",
+      "sensitive": true,
+      "reason": "Sensitif — alamat rumah lengkap berbahaya jika disebar ke publik."
+    },
+    {
+      "id": "s4",
+      "text": "Sambil nunggu hujan reda, aku mau minum teh hangat dulu.",
+      "sensitive": false,
+      "reason": "Aman — aktivitas santai biasa yang tidak membahayakan privasi."
+    },
+    {
+      "id": "s5",
+      "text": "Kalau mau kirim tugas atau hubungi aku bisa langsung WA ke 0812-9988-7766 ya,",
+      "sensitive": true,
+      "reason": "Sensitif — nomor HP pribadi tidak boleh disebarkan secara terbuka."
+    },
+    {
+      "id": "s6",
+      "text": "atau pakai tanggal lahirku 14-08-2004 buat password file PDF-nya!",
+      "sensitive": true,
+      "reason": "Sensitif — tanggal lahir & kata sandi file rawan disalahgunakan."
+    },
+    {
+      "id": "s7",
+      "text": "Semangat buat kalian semua yang lagi ngerjain proyek!",
+      "sensitive": false,
+      "reason": "Aman — pesan penyemangat positif tanpa informasi rahasia."
+    }
+  ],
+  "stage2": {
+    "1": {
+      "title": "Opsi 1 — Tujuan & Waktu Liburan",
+      "options": [
+        {
+          "id": "1a",
+          "text": "luar kota selama beberapa hari (dan rumah akan kosong total dari tanggal 12-16)",
+          "safe": false,
+          "reason": "Berbahaya! Memberitahu jadwal rumah kosong secara spesifik ke publik bisa memancing tindak kejahatan."
+        },
+        {
+          "id": "1b",
+          "text": "suatu tempat yang sudah lama kami impikan bersama",
+          "safe": true,
+          "reason": "Aman! Tetap bisa bercerita tentang liburan tanpa membocorkan lokasi detail atau kapan rumah kosong."
+        },
+        {
+          "id": "1c",
+          "text": "Villa Mawar Blok D2 Puncak menggunakan mobil pelat B 1234 XYZ",
+          "safe": false,
+          "reason": "Oversharing! Membagikan nama penginapan lengkap dan pelat nomor kendaraan membahayakan keselamatan."
+        }
+      ]
+    },
+    "2": {
+      "title": "Opsi 2 — Cara Menghubungi",
+      "options": [
+        {
+          "id": "2a",
+          "text": "Direct Message (DM) akun ini",
+          "safe": true,
+          "reason": "Aman! Mengarahkan komunikasi lewat DM menjaga nomor HP dan nomor rekening pribadimu tetap terlindungi."
+        },
+        {
+          "id": "2b",
+          "text": "nomor WA pribadiku 0813-5544-3322 atau transfer ke No. Rek 1234567890",
+          "safe": false,
+          "reason": "Oversharing! Menyebar nomor telepon pribadi dan rekening secara publik rentan terhadap penipuan & spam."
+        },
+        {
+          "id": "2c",
+          "text": "datang langsung ke rumahku di Jl. Kenanga No. 8 RT 03",
+          "safe": false,
+          "reason": "Berbahaya! Membuka alamat tempat tinggal ke ruang publik melanggar keamanan privasi pribadi."
+        }
+      ]
+    }
+  },
+  "stage3": [
+    {
+      "id": 1,
+      "scenario_title": "Skenario 1: Postingan Liburan",
+      "foto": {
+        "locked": true,
+        "title": "Foto Pantai & Matahari",
+        "preview_text": "Pemandangan pantai saat sore hari (Aman)",
+        "state": "keep",
+        "expected": "keep",
+        "reason": "Foto pemandangan aman dan terkunci."
+      },
+      "caption": {
+        "locked": true,
+        "text": "\"Akhir pekan yang seru banget bareng keluarga! Rasanya seger bisa lihat laut lagi.\"",
+        "state": "keep",
+        "expected": "keep",
+        "reason": "Caption hanya bercerita secara umum (aman & terkunci)."
+      },
+      "additional_info": {
+        "locked": false,
+        "label": "Additional Info (Tag Lokasi)",
+        "original_text": "Live Location: Rumah Kosong s/d Minggu — Jl. Cendana No. 12",
+        "safe_text": "Sedang Berlibur (Lokasi disembunyikan)",
+        "state": "keep",
+        "expected": "modify",
+        "allow_delete": true,
+        "reason": "Membocorkan alamat rumah dan info rumah kosong sangat berbahaya!"
+      },
+      "metadata": {
+        "locked": false,
+        "label": "Metadata Foto (EXIF)",
+        "original_text": "GPS: -6.9175, 107.6191 (Koordinat Akurat Rumah)",
+        "safe_text": "Metadata GPS Dihapus",
+        "state": "keep",
+        "expected": "delete",
+        "allow_delete": true,
+        "reason": "Koordinat GPS akurat dapat dipakai melacak alamat rumah."
+      }
+    },
+    {
+      "id": 2,
+      "scenario_title": "Skenario 2: Unboxing Paket Baru",
+      "foto": {
+        "locked": false,
+        "title": "Foto Paket dengan Resi",
+        "preview_text": "Resi Terlihat: Jl. Mawar No. 5 / 0812-3344-5566",
+        "safe_preview_text": "Label Resi Disensor (Blur Aman)",
+        "state": "keep",
+        "expected": "modify",
+        "reason": "Label resi pada foto memuat alamat & nomor telepon yang harus disensor/blur!"
+      },
+      "caption": {
+        "locked": false,
+        "original_text": "\"Paket sudah sampai di rumahku Jl. Mawar No. 5! Makasih kurir 0812-3344-5566.\"",
+        "safe_text": "\"Akhirnya paket yang ditunggu-tunggu datang juga dengan selamat!\"",
+        "state": "keep",
+        "expected": "modify",
+        "allow_delete": true,
+        "reason": "Caption mencantumkan alamat rumah dan nomor HP secara terang-terangan."
+      },
+      "additional_info": {
+        "locked": true,
+        "label": "Additional Info (Kategori)",
+        "original_text": "Kategori: Unboxing Barang Hobi",
+        "state": "keep",
+        "expected": "keep",
+        "reason": "Info kategori aman dan terkunci."
+      },
+      "metadata": {
+        "locked": true,
+        "label": "Metadata Waktu",
+        "original_text": "Diunggah hari ini (Tanpa data lokasi GPS)",
+        "state": "keep",
+        "expected": "keep",
+        "reason": "Metadata tanpa GPS sudah aman dan terkunci."
+      }
+    },
+    {
+      "id": 3,
+      "scenario_title": "Skenario 3: Belajar Sore di Kafe",
+      "foto": {
+        "locked": true,
+        "title": "Foto Kopi & Buku Catatan",
+        "preview_text": "Secangkir kopi di meja kayu (Aman)",
+        "state": "keep",
+        "expected": "keep",
+        "reason": "Foto tidak menampilkan data sensitif apa pun (terkunci)."
+      },
+      "caption": {
+        "locked": true,
+        "text": "\"Nugas sore ditemani kopi hangat biar makin fokus.\"",
+        "state": "keep",
+        "expected": "keep",
+        "reason": "Caption aman dan terkunci."
+      },
+      "additional_info": {
+        "locked": false,
+        "label": "Additional Info (Mood)",
+        "original_text": "Mood: Produktif & Semangat",
+        "safe_text": "(Dihapus)",
+        "state": "keep",
+        "expected": "keep",
+        "allow_delete": true,
+        "reason": "Info mood tidak membahayakan privasi, jadi aman untuk dipertahankan!"
+      },
+      "metadata": {
+        "locked": false,
+        "label": "Metadata Tambahan",
+        "original_text": "EXIF: Lokasi Kafe + Jadwal Pulang Sendirian Jam 22.00",
+        "safe_text": "Metadata Jadwal & Lokasi Dihapus",
+        "state": "keep",
+        "expected": "delete",
+        "allow_delete": true,
+        "reason": "Mengungkap lokasi saat ini dan jadwal pulang malam sendirian berbahaya bagi keamanan diri."
+      }
+    }
+  ]
+}
