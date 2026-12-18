@@ -199,32 +199,7 @@
         background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 34%, rgba(10, 4, 5, 0.56) 76%, rgba(2, 1, 3, 0.92) 100%);
     }
 
-    /* Kotak dialog rapi dan tidak terpotong di bawah layar */
-    .s3-desk-stage .omori-chat-wrap {
-        width: min(760px, calc(100% - 390px));
-        min-width: 440px;
-        margin: 0 auto;
-        flex-shrink: 0;
-        z-index: 8;
-    }
-
-    .s3-desk-stage .omori-nameplate {
-        margin-bottom: 4px;
-        padding: 3px 14px;
-        font-size: 14px;
-    }
-
-    .s3-desk-stage .omori-chatbox {
-        min-height: 62px;
-        max-height: 92px;
-        padding: 10px 48px 12px 16px;
-        overflow-y: auto;
-    }
-
-    .s3-desk-stage .omori-say {
-        font-size: 15.5px;
-        line-height: 1.42;
-    }
+    /* Kotak dialog memakai gaya & kelas Stage 1 dari game.css tanpa override custom */
 
     /* Bar atas tidak menimpa postingan */
     .s3-desk-stage .omori-topbar {
@@ -241,7 +216,7 @@
         width: 100%;
         padding-bottom: 0;
         min-height: 0;
-        z-index: 4;
+        z-index: 10;
     }
 
     .s3-desk-mat {
@@ -256,14 +231,14 @@
         box-shadow:
             inset 0 0 0 2px rgba(178, 214, 192, 0.16),
             0 14px 32px rgba(0, 0, 0, 0.72);
-        padding: 10px 16px 9px;
+        padding: 9px 16px 8px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 5px;
         min-height: 0;
-        overflow: hidden;
+        overflow: visible;
     }
 
     .s3-desk-mat::before {
@@ -280,6 +255,7 @@
         position: relative;
         width: min(370px, 100%);
         margin: 0 auto;
+        min-height: 0;
         flex: 0 1 auto;
         max-height: 100%;
         overflow: hidden;
@@ -355,14 +331,14 @@
         background: #ffffff;
         color: #161224;
         border: 2px solid #110d1a;
-        padding: 6px 9px 7px;
-        min-height: 344px;
+        padding: 6px 9px;
+        min-height: 312px;
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
         gap: 4px;
         font-size: 11.5px;
-        line-height: 1.25;
+        line-height: 1.24;
     }
 
     .s3-ig-head {
@@ -407,7 +383,7 @@
     .s3-ig-photo-box {
         position: relative;
         width: 100%;
-        height: min(15.5vh, 120px);
+        height: clamp(90px, 13.8vh, 112px);
         background: #2b2238;
         border: 1.5px solid #161224;
         overflow: hidden;
@@ -658,7 +634,8 @@
         flex-direction: column;
         gap: 12px;
         align-self: start;
-        z-index: 5;
+        position: relative;
+        z-index: 16;
     }
 
     .s3-temuanku-card {
@@ -789,6 +766,8 @@
     }
 
     .s3-temuanku-btn {
+        position: relative;
+        z-index: 3;
         width: 100%;
         padding: 7px 10px;
         font-size: 13px;
@@ -883,6 +862,74 @@
 
     .s3-jumpscare-overlay.is-active .s3-jumpscare-backdrop {
         animation: s3JumpscareDistort 3s steps(2, end) forwards;
+    }
+
+    .s3-jumpscare-stage {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(12px, 2.2vh, 22px);
+        width: 100%;
+        pointer-events: none;
+    }
+
+    .s3-jumpscare-text {
+        margin: 0;
+        font-family: 'Pix', monospace;
+        font-size: clamp(40px, 6.6vw, 84px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: center;
+        color: #ff243b;
+        text-shadow:
+            0 0 8px rgba(255, 42, 66, 0.95),
+            0 0 26px rgba(210, 12, 36, 0.95),
+            4px 4px 0 #000,
+            -3px -3px 0 #000;
+        filter: url(#omori-turb-heavy-2);
+    }
+
+    .s3-jumpscare-overlay.is-active .s3-jumpscare-text {
+        animation: s3JumpscareTextGlitch 3s steps(2, end) forwards;
+    }
+
+    @keyframes s3JumpscareTextGlitch {
+        0%   { opacity: 0; transform: scale(1.26) translate(-4px, 0); }
+        4%   { opacity: 1; transform: scale(1.04) translate(4px, -2px); }
+        8%   { opacity: 0.72; transform: scale(1) translate(-3px, 2px); }
+        12%  { opacity: 1; transform: scale(1) translate(0, 0); }
+        28%  { opacity: 0.85; transform: translate(3px, -1px) skewX(-3deg); }
+        31%  { opacity: 1; transform: translate(-2px, 1px) skewX(2deg); }
+        35%  { opacity: 1; transform: translate(0, 0) skewX(0deg); }
+        58%  { opacity: 0.75; transform: translate(-4px, 0) skewX(3deg); }
+        62%  { opacity: 1; transform: translate(0, 0) skewX(0deg); }
+        86%  { opacity: 1; transform: scale(1); }
+        100% { opacity: 0; transform: scale(0.86); }
+    }
+
+    #game.s3-jumpscare-shake {
+        animation: s3JumpscareShake 0.4s steps(2, end) 1;
+    }
+
+    @keyframes s3JumpscareShake {
+        0%, 100% { transform: translate(0, 0); }
+        16% { transform: translate(-4px, 2px); }
+        34% { transform: translate(4px, -3px); }
+        52% { transform: translate(-3px, -2px); }
+        70% { transform: translate(3px, 2px); }
+        86% { transform: translate(-2px, 1px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #game.s3-jumpscare-shake {
+            animation: none !important;
+            transform: none !important;
+        }
     }
 
     @keyframes s3JumpscareOverlay {
@@ -1266,33 +1313,50 @@
         box-shadow: 0 6px 14px rgba(0, 0, 0, 0.78);
     }
 
-    /* Tombol aksi ditempatkan di bawah tulisan petunjuk agar tidak menimpa */
+    /* Tombol aksi ditempatkan sejajar di bawah tulisan petunjuk dengan jarak proporsional */
     .s3-mat-actions {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 14px;
+        width: 100%;
         position: relative;
-        z-index: 5;
-        margin-top: 2px;
+        z-index: 12;
+        margin-top: 3px;
+        flex: none;
     }
 
-    .s3-mat-actions[hidden] {
-        display: none;
+    .s3-mat-actions[hidden],
+    .s3-desk-stage .s3-action-pill[hidden] {
+        display: none !important;
     }
 
-    .s3-action-pill {
+    .s3-desk-stage .s3-action-pill {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        flex: 0 0 auto;
         width: auto;
-        min-width: 146px;
-        height: 36px;
-        padding: 0 14px;
-        font-size: 12px;
+        min-width: 158px;
+        height: 38px;
+        padding: 0 18px;
+        font-size: 12.5px;
         font-weight: 700;
+        line-height: 1;
         letter-spacing: 0.04em;
         text-transform: uppercase;
-        gap: 7px;
+        gap: 8px;
+        cursor: pointer;
+        position: relative;
+        z-index: 12;
         animation: none;
+    }
+
+    .s3-desk-stage .s3-action-pill > * {
+        pointer-events: none;
     }
 
     @media (max-width: 1140px) {
@@ -1317,10 +1381,6 @@
                 "arena"
                 "lens"
                 "chat";
-        }
-        .s3-desk-stage .omori-chat-wrap {
-            width: 100%;
-            min-width: 0;
         }
         .s3-desk-decor {
             display: none;
@@ -1409,43 +1469,46 @@
     <div class="omori-dark-vignette" aria-hidden="true"></div>
     <div class="omori-danger-tint" id="dangerTint" aria-hidden="true"></div>
 
-    {{-- Efek jumpscare sepasang mata merah Mata Pengintai di tengah layar saat jawaban salah --}}
+    {{-- Efek jumpscare sepasang mata merah Mata Pengintai & tulisan KAMU SALAH. di tengah layar (~3 detik) --}}
     <div class="s3-jumpscare-overlay" id="watcherJumpscare" aria-hidden="true" hidden>
         <div class="s3-jumpscare-backdrop"></div>
         <img class="s3-jumpscare-silhouette" src="{{ asset('assets/monster/3_mata_pengintai_v2.png') }}" alt="">
-        <svg class="s3-jumpscare-eyes" viewBox="0 0 640 240" aria-hidden="true">
-            <defs>
-                <radialGradient id="s3EyeScleraGlow" cx="50%" cy="50%" r="55%">
-                    <stop offset="0%" stop-color="#ff495c"/>
-                    <stop offset="48%" stop-color="#c4162c"/>
-                    <stop offset="84%" stop-color="#52040e"/>
-                    <stop offset="100%" stop-color="#140105"/>
-                </radialGradient>
-                <linearGradient id="s3EyeSlitGlow" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#2b0107"/>
-                    <stop offset="50%" stop-color="#090002"/>
-                    <stop offset="100%" stop-color="#2b0107"/>
-                </linearGradient>
-            </defs>
-            {{-- Mata Kiri (gaya arsiran tinta Mata Pengintai) --}}
-            <g class="s3-js-lid">
-                <path d="M24 120 Q145 24 278 120 Q145 216 24 120 Z" fill="#060208" stroke="#000" stroke-width="10"/>
-                <path d="M40 120 Q145 42 262 120 Q145 198 40 120 Z" fill="url(#s3EyeScleraGlow)" stroke="#120206" stroke-width="5"/>
-                <path d="M58 96 L88 112 M72 148 L104 134 M236 94 L208 110 M228 148 L200 132 M112 66 L124 88 M188 68 L176 90" stroke="#1f0208" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
-                <ellipse cx="151" cy="120" rx="22" ry="62" fill="#ff2e46" opacity="0.58"/>
-                <path d="M151 54 Q169 120 151 186 Q133 120 151 54 Z" fill="url(#s3EyeSlitGlow)" stroke="#ff6b7d" stroke-width="2"/>
-                <path d="M28 116 Q145 22 276 116 M34 126 Q145 210 268 126" fill="none" stroke="#08030a" stroke-width="6" stroke-linecap="round"/>
-            </g>
-            {{-- Mata Kanan (gaya arsiran tinta Mata Pengintai) --}}
-            <g class="s3-js-lid">
-                <path d="M362 120 Q495 24 616 120 Q495 216 362 120 Z" fill="#060208" stroke="#000" stroke-width="10"/>
-                <path d="M378 120 Q495 42 600 120 Q495 198 378 120 Z" fill="url(#s3EyeScleraGlow)" stroke="#120206" stroke-width="5"/>
-                <path d="M398 96 L428 112 M412 148 L444 134 M576 94 L548 110 M568 148 L540 132 M452 66 L464 88 M528 68 L516 90" stroke="#1f0208" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
-                <ellipse cx="489" cy="120" rx="22" ry="62" fill="#ff2e46" opacity="0.58"/>
-                <path d="M489 54 Q507 120 489 186 Q471 120 489 54 Z" fill="url(#s3EyeSlitGlow)" stroke="#ff6b7d" stroke-width="2"/>
-                <path d="M364 116 Q495 22 612 116 M372 126 Q495 210 606 126" fill="none" stroke="#08030a" stroke-width="6" stroke-linecap="round"/>
-            </g>
-        </svg>
+        <div class="s3-jumpscare-stage">
+            <svg class="s3-jumpscare-eyes" viewBox="0 0 640 240" aria-hidden="true">
+                <defs>
+                    <radialGradient id="s3EyeScleraGlow" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#ff495c"/>
+                        <stop offset="48%" stop-color="#c4162c"/>
+                        <stop offset="84%" stop-color="#52040e"/>
+                        <stop offset="100%" stop-color="#140105"/>
+                    </radialGradient>
+                    <linearGradient id="s3EyeSlitGlow" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2b0107"/>
+                        <stop offset="50%" stop-color="#090002"/>
+                        <stop offset="100%" stop-color="#2b0107"/>
+                    </linearGradient>
+                </defs>
+                {{-- Mata Kiri (gaya arsiran tinta Mata Pengintai) --}}
+                <g class="s3-js-lid">
+                    <path d="M24 120 Q145 24 278 120 Q145 216 24 120 Z" fill="#060208" stroke="#000" stroke-width="10"/>
+                    <path d="M40 120 Q145 42 262 120 Q145 198 40 120 Z" fill="url(#s3EyeScleraGlow)" stroke="#120206" stroke-width="5"/>
+                    <path d="M58 96 L88 112 M72 148 L104 134 M236 94 L208 110 M228 148 L200 132 M112 66 L124 88 M188 68 L176 90" stroke="#1f0208" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+                    <ellipse cx="151" cy="120" rx="22" ry="62" fill="#ff2e46" opacity="0.58"/>
+                    <path d="M151 54 Q169 120 151 186 Q133 120 151 54 Z" fill="url(#s3EyeSlitGlow)" stroke="#ff6b7d" stroke-width="2"/>
+                    <path d="M28 116 Q145 22 276 116 M34 126 Q145 210 268 126" fill="none" stroke="#08030a" stroke-width="6" stroke-linecap="round"/>
+                </g>
+                {{-- Mata Kanan (gaya arsiran tinta Mata Pengintai) --}}
+                <g class="s3-js-lid">
+                    <path d="M362 120 Q495 24 616 120 Q495 216 362 120 Z" fill="#060208" stroke="#000" stroke-width="10"/>
+                    <path d="M378 120 Q495 42 600 120 Q495 198 378 120 Z" fill="url(#s3EyeScleraGlow)" stroke="#120206" stroke-width="5"/>
+                    <path d="M398 96 L428 112 M412 148 L444 134 M576 94 L548 110 M568 148 L540 132 M452 66 L464 88 M528 68 L516 90" stroke="#1f0208" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+                    <ellipse cx="489" cy="120" rx="22" ry="62" fill="#ff2e46" opacity="0.58"/>
+                    <path d="M489 54 Q507 120 489 186 Q471 120 489 54 Z" fill="url(#s3EyeSlitGlow)" stroke="#ff6b7d" stroke-width="2"/>
+                    <path d="M364 116 Q495 22 612 116 M372 126 Q495 210 606 126" fill="none" stroke="#08030a" stroke-width="6" stroke-linecap="round"/>
+                </g>
+            </svg>
+            <div class="s3-jumpscare-text">KAMU SALAH.</div>
+        </div>
     </div>
 
     {{-- Dekorasi Meja Investigasi (Lampu meja hangat, berkas KASUS OVERSHARE, tumpukan dokumen, dan lilin) --}}
@@ -1920,6 +1983,7 @@
     }
 
     let watcherJumpscareTimer = null;
+    let watcherShakeTimer = null;
 
     function stopJumpscareAudio() {
         const jsAudio = document.getElementById('stage3JumpscareSfx');
@@ -1934,7 +1998,13 @@
             clearTimeout(watcherJumpscareTimer);
             watcherJumpscareTimer = null;
         }
+        if (watcherShakeTimer) {
+            clearTimeout(watcherShakeTimer);
+            watcherShakeTimer = null;
+        }
         stopJumpscareAudio();
+        const gameEl = document.getElementById('game');
+        if (gameEl) gameEl.classList.remove('s3-jumpscare-shake');
         const overlay = document.getElementById('watcherJumpscare');
         if (overlay) {
             overlay.classList.remove('is-active');
@@ -1951,13 +2021,25 @@
         void overlay.offsetWidth;
         overlay.classList.add('is-active');
 
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const gameEl = document.getElementById('game');
+        if (gameEl && !prefersReducedMotion) {
+            void gameEl.offsetWidth;
+            gameEl.classList.add('s3-jumpscare-shake');
+            watcherShakeTimer = setTimeout(() => {
+                gameEl.classList.remove('s3-jumpscare-shake');
+            }, 410);
+        }
+
         const jsAudio = document.getElementById('stage3JumpscareSfx');
-        if (jsAudio && !(window.Sfx && window.Sfx.isMuted())) {
-            jsAudio.volume = 0.42;
-            try { jsAudio.currentTime = 0; } catch (e) {}
-            jsAudio.play().catch(() => {});
-        } else if (window.Sfx && typeof window.Sfx.play === 'function') {
-            window.Sfx.play('ambientWhisper');
+        if (!(window.Sfx && window.Sfx.isMuted())) {
+            if (jsAudio) {
+                jsAudio.volume = 0.42;
+                try { jsAudio.currentTime = 0; } catch (e) {}
+                jsAudio.play().catch(() => {});
+            } else if (window.Sfx && typeof window.Sfx.play === 'function') {
+                window.Sfx.play('ambientWhisper');
+            }
         }
 
         watcherJumpscareTimer = setTimeout(() => {
@@ -2024,18 +2106,137 @@
         }
     }
 
-    function sayInChat(speaker, text, portraitKey, moodOverride) {
-        if (portraitKey) setNayaEmotion(portraitKey);
+    let dialogPages = [''];
+    let dialogPageIdx = 0;
+    let activeDialogMeta = { speaker: 'NAYA', portraitKey: '06_pegang_ponsel', moodOverride: undefined };
+
+    function paginateDialogText(text, sayEl) {
+        const raw = String(text || '').trim();
+        if (!raw) return [''];
+
+        if (!sayEl || !sayEl.isConnected || sayEl.clientWidth <= 40 || typeof document === 'undefined') {
+            const words = raw.split(/\s+/).filter(Boolean);
+            const fallback = [];
+            let cur = '';
+            words.forEach((w) => {
+                const cand = cur ? `${cur} ${w}` : w;
+                if (cand.length <= 155) {
+                    cur = cand;
+                } else {
+                    if (cur) fallback.push(cur);
+                    cur = w;
+                }
+            });
+            if (cur) fallback.push(cur);
+            return fallback.length ? fallback : [raw];
+        }
+
+        const cs = window.getComputedStyle(sayEl);
+        const probe = document.createElement('p');
+        probe.className = 'omori-say';
+        probe.style.position = 'fixed';
+        probe.style.left = '-9999px';
+        probe.style.top = '0';
+        probe.style.visibility = 'hidden';
+        probe.style.pointerEvents = 'none';
+        probe.style.margin = '0';
+        probe.style.padding = '0';
+        probe.style.width = `${sayEl.clientWidth}px`;
+        probe.style.fontSize = cs.fontSize;
+        probe.style.fontFamily = cs.fontFamily;
+        probe.style.lineHeight = cs.lineHeight;
+        probe.style.letterSpacing = cs.letterSpacing;
+        probe.style.animation = 'none';
+        document.body.appendChild(probe);
+
+        const countLines = (wordList) => {
+            if (!wordList.length) return 0;
+            probe.innerHTML = '';
+            wordList.forEach((w) => {
+                const s = document.createElement('span');
+                s.className = 'omori-word';
+                s.textContent = w;
+                probe.appendChild(s);
+            });
+            let lines = 0;
+            let lastTop = null;
+            Array.from(probe.children).forEach((el) => {
+                const top = el.offsetTop;
+                if (lastTop === null || Math.abs(top - lastTop) > 4) {
+                    lines++;
+                    lastTop = top;
+                }
+            });
+            return lines;
+        };
+
+        try {
+            const allWords = raw.split(/\s+/).filter(Boolean);
+            if (countLines(allWords) <= 3) return [raw];
+
+            const sentences = (raw.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [raw])
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+            const pages = [];
+            let curWords = [];
+
+            sentences.forEach((sent) => {
+                const sWords = sent.split(/\s+/).filter(Boolean);
+                const cand = curWords.concat(sWords);
+                if (countLines(cand) <= 3) {
+                    curWords = cand;
+                    return;
+                }
+                if (curWords.length > 0) {
+                    pages.push(curWords.join(' '));
+                    curWords = [];
+                }
+                if (countLines(sWords) <= 3) {
+                    curWords = sWords;
+                } else {
+                    sWords.forEach((w) => {
+                        const wCand = curWords.concat([w]);
+                        if (countLines(wCand) <= 3 || curWords.length === 0) {
+                            curWords = wCand;
+                        } else {
+                            pages.push(curWords.join(' '));
+                            curWords = [w];
+                        }
+                    });
+                }
+            });
+
+            if (curWords.length > 0) {
+                pages.push(curWords.join(' '));
+            }
+            return pages.length ? pages : [raw];
+        } finally {
+            probe.remove();
+        }
+    }
+
+    function speakCurrentDialogPage() {
+        const { speaker, portraitKey, moodOverride } = activeDialogMeta;
         const meta = EMOTION_META[portraitKey] || EMOTION_META['06_pegang_ponsel'];
         const isMonster = speaker !== 'NAYA';
+        const pageText = dialogPages[dialogPageIdx] || '';
         window.OmoriChat.speak(
             document.getElementById('say'),
             document.getElementById('chatSpeaker'),
             document.getElementById('chatCursor'),
             speaker,
-            text,
+            pageText,
             { voice: isMonster ? 'talkMonster' : 'talk', mood: moodOverride || meta.mood, speed: isMonster ? 26 : 20 }
         );
+    }
+
+    function sayInChat(speaker, text, portraitKey, moodOverride) {
+        if (portraitKey) setNayaEmotion(portraitKey);
+        activeDialogMeta = { speaker: speaker || 'NAYA', portraitKey, moodOverride };
+        dialogPages = paginateDialogText(text, document.getElementById('say'));
+        dialogPageIdx = 0;
+        speakCurrentDialogPage();
     }
 
     window.onCustomFace = function (portraitKey, sayText) {
@@ -2090,6 +2291,12 @@
                   fill="none" stroke="#c92038" stroke-width="2.6" stroke-linecap="round"/>
         </svg>`;
     }
+
+    const POST_PHOTO_THEMES = {
+        1: 'Liburan Sore di Pantai',
+        2: 'Unboxing Paket Baru',
+        3: 'Belajar Sore di Kafe'
+    };
 
     function buildIgPageMarkup(p, isSharp) {
         const fotoText = (p.id === 1 || p.id === 3)
@@ -2150,10 +2357,10 @@
             <article class="s3-ig-card">
                 <div class="s3-ig-head">
                     <div class="s3-ig-user">
-                        <img class="s3-ig-avatar" src="{{ asset('assets/potret/naya_stage_neutral.png') }}" alt="Avatar naya.contoh">
+                        <img class="s3-ig-avatar" src="{{ asset('assets/potret/naya_stage_neutral.png') }}" alt="Avatar naya.imoet">
                         <div>
-                            <div class="s3-ig-username">naya.contoh</div>
-                            <div class="s3-ig-scenario">${p.scenarioTitle}</div>
+                            <div class="s3-ig-username">naya.imoet</div>
+                            <div class="s3-ig-scenario">${POST_PHOTO_THEMES[p.id] || p.foto.title}</div>
                         </div>
                     </div>
                 </div>
@@ -2174,7 +2381,7 @@
 
                 <div class="s3-ig-likes">
                     <span>&hearts; 128 suka</span>
-                    <span style="font-size:11px;color:#5c5372">Postingan ${currentIndex + 1}/${posts.length}</span>
+                    <span style="font-size:11px;color:#5c5372">${currentIndex + 1} / ${posts.length}</span>
                 </div>
 
                 ${renderPartRow('caption', 'Caption', captionDisplay)}
@@ -2295,10 +2502,44 @@
         const stage4Btn = document.getElementById('nextStageBtn');
         const isLast = currentIndex >= posts.length - 1;
 
-        if (actionsWrap) actionsWrap.hidden = !postEvaluated;
-        if (nextBtn) nextBtn.hidden = !postEvaluated || isLast;
-        if (retryBtn) retryBtn.hidden = !postEvaluated || !isLast;
-        if (stage4Btn) stage4Btn.hidden = !postEvaluated || !isLast;
+        if (actionsWrap) {
+            actionsWrap.hidden = !postEvaluated;
+            actionsWrap.style.display = postEvaluated ? 'flex' : 'none';
+        }
+        if (nextBtn) {
+            const showNext = postEvaluated && !isLast;
+            nextBtn.hidden = !showNext;
+            nextBtn.disabled = !showNext;
+            nextBtn.style.display = showNext ? 'inline-flex' : 'none';
+        }
+        if (retryBtn) {
+            const showEnd = postEvaluated && isLast;
+            retryBtn.hidden = !showEnd;
+            retryBtn.disabled = !showEnd;
+            retryBtn.style.display = showEnd ? 'inline-flex' : 'none';
+        }
+        if (stage4Btn) {
+            const showStage4 = postEvaluated && isLast;
+            stage4Btn.hidden = !showStage4;
+            stage4Btn.style.display = showStage4 ? 'inline-flex' : 'none';
+        }
+    }
+
+    function goToNextPost(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        if (!postEvaluated || currentIndex >= posts.length - 1) return;
+        window.Sfx.play('click');
+        clearWatcherJumpscare();
+        currentIndex++;
+        postEvaluated = false;
+        renderBookPage();
+        updateHudBars();
+        syncActionButtons();
+        const themeTitle = POST_PHOTO_THEMES[posts[currentIndex].id] || posts[currentIndex].foto.title;
+        window.StageUI.setFace('07_curiga', `Sekarang periksa "${themeTitle}" dengan kaca pembesar, Detektif!`);
     }
 
     function buildConciseNayaFeedback(p, wrongItems, missedItems) {
@@ -2655,6 +2896,8 @@
     let nayaCheerIdx = 0;
 
     document.addEventListener('DOMContentLoaded', () => {
+        const playStageEl = document.getElementById('play');
+        if (playStageEl) playStageEl.classList.add('s3-desk-stage');
         clearWatcherJumpscare();
         updateCandleGlow(false);
         renderBookPage();
@@ -2693,17 +2936,10 @@
         if (monCard) monCard.onclick = triggerMonsterWhisper;
         if (monSprite) monSprite.onclick = triggerMonsterWhisper;
 
-        document.getElementById('nextPostBtn').onclick = () => {
-            if (currentIndex >= posts.length - 1) return;
-            window.Sfx.play('click');
-            clearWatcherJumpscare();
-            currentIndex++;
-            postEvaluated = false;
-            renderBookPage();
-            updateHudBars();
-            syncActionButtons();
-            window.StageUI.setFace('07_curiga', `Sekarang cek Postingan ${currentIndex + 1} dengan kaca pembesar, Detektif!`);
-        };
+        const nextPostBtn = document.getElementById('nextPostBtn');
+        if (nextPostBtn) {
+            nextPostBtn.addEventListener('click', goToNextPost);
+        }
 
         document.getElementById('retryBtn').onclick = () => {
             window.Sfx.play('click');
@@ -2744,6 +2980,12 @@
         document.getElementById('dialog').onclick = () => {
             if (window.OmoriChat.isTyping()) {
                 window.OmoriChat.complete();
+                return;
+            }
+            if (dialogPageIdx < dialogPages.length - 1) {
+                window.Sfx.play('click');
+                dialogPageIdx++;
+                speakCurrentDialogPage();
             }
         };
     });
