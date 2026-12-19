@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Oversharing awareness classifier and SQLite log writer for Laravel MiniPBL."""
 
 from __future__ import annotations
 
