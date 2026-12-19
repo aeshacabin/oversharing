@@ -87,6 +87,18 @@ class GameController extends Controller
         ]);
     }
 
+    public function showStage4Coba(Request $request)
+    {
+        if (! $this->hasParticipant($request)) {
+            return redirect()->route('onboarding.category');
+        }
+
+        return view('stages.stage4coba', [
+            'currentStage' => 4,
+            'totalStages' => 4,
+        ]);
+    }
+
     public function result(Request $request)
     {
         if (! $this->hasParticipant($request)) {

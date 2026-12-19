@@ -92,16 +92,20 @@
             top: 51%;
             transform: translate(-50%, -50%);
             width: min(1040px, 95vw);
-            height: clamp(320px, 50vh, 460px);
+            height: clamp(300px, 46vh, 430px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(14px, 2.2vw, 26px);
             pointer-events: none;
         }
 
         .hero-anchor {
-            position: absolute;
-            left: 50%;
-            top: 58%;
-            transform: translate(-50%, -50%);
-            height: 84%;
+            position: relative;
+            order: 3;
+            flex: 0 0 auto;
+            height: 80%;
+            margin-top: 26px;
             z-index: 4;
             pointer-events: auto;
         }
@@ -172,24 +176,27 @@
             50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
         }
 
-        /* 4 Monster mengelilingi Naya dengan sorot & label stage saat hover */
+        /* 4 Monster berjejer simetris dengan jarak sama persis mengapit Naya di tengah */
         .monster-node {
-            position: absolute;
-            transform: translate(-50%, -50%);
+            position: relative;
+            flex: 0 1 auto;
+            max-width: 19%;
             pointer-events: auto;
             cursor: pointer;
             z-index: 2;
         }
 
-        .monster-node.slot-0 { left: 33%; top: 47%; height: 74%; animation: monsterFloatA 4.8s ease-in-out infinite; }
-        .monster-node.slot-1 { left: 16%; top: 52%; height: 70%; animation: monsterFloatB 5.6s ease-in-out -1.6s infinite; }
-        .monster-node.slot-2 { left: 67%; top: 47%; height: 74%; animation: monsterFloatB 5.1s ease-in-out -2.7s infinite; }
-        .monster-node.slot-3 { left: 84%; top: 52%; height: 70%; animation: monsterFloatA 6.0s ease-in-out -2.1s infinite reverse; }
+        .monster-node.slot-1 { order: 1; height: 64%; margin-top: 32px; animation: monsterFloatB 5.6s ease-in-out -1.6s infinite; }
+        .monster-node.slot-0 { order: 2; height: 68%; margin-top: -28px; animation: monsterFloatA 4.8s ease-in-out infinite; }
+        .monster-node.slot-2 { order: 4; height: 68%; margin-top: -28px; animation: monsterFloatB 5.1s ease-in-out -2.7s infinite; }
+        .monster-node.slot-3 { order: 5; height: 64%; margin-top: 32px; animation: monsterFloatA 6.0s ease-in-out -2.1s infinite reverse; }
 
         .lurk-monster {
             display: block;
             height: 100%;
             width: auto;
+            max-width: 100%;
+            object-fit: contain;
             opacity: 0.52;
             filter: brightness(0.55) contrast(1.12) saturate(0.78) drop-shadow(0 0 16px rgba(0, 0, 0, 0.96));
             animation: monsterBreath 4.4s ease-in-out infinite;
@@ -276,17 +283,13 @@
         }
 
         @keyframes monsterFloatA {
-            0%, 100% { transform: translate(-50%, -50%) translate3d(0px, 6px, 0) rotate(-1.2deg); }
-            25%      { transform: translate(-50%, -50%) translate3d(12px, -14px, 0) rotate(1.4deg); }
-            50%      { transform: translate(-50%, -50%) translate3d(-4px, -26px, 0) rotate(2deg); }
-            75%      { transform: translate(-50%, -50%) translate3d(-13px, -10px, 0) rotate(-1.5deg); }
+            0%, 100% { transform: translate3d(0px, 4px, 0) rotate(-1deg); }
+            50%      { transform: translate3d(0px, -12px, 0) rotate(1.2deg); }
         }
 
         @keyframes monsterFloatB {
-            0%, 100% { transform: translate(-50%, -50%) translate3d(0px, 5px, 0) rotate(1.2deg); }
-            25%      { transform: translate(-50%, -50%) translate3d(-12px, -12px, 0) rotate(-1.5deg); }
-            50%      { transform: translate(-50%, -50%) translate3d(6px, -25px, 0) rotate(-2deg); }
-            75%      { transform: translate(-50%, -50%) translate3d(13px, -8px, 0) rotate(1.4deg); }
+            0%, 100% { transform: translate3d(0px, 3px, 0) rotate(1deg); }
+            50%      { transform: translate3d(0px, -11px, 0) rotate(-1.2deg); }
         }
 
         #page.title-mode {
@@ -1501,12 +1504,13 @@
         }
 
         @media (max-width: 860px) {
-            .center-stage { top: 49%; height: clamp(230px, 38vh, 320px); }
-            .hero-anchor { left: 50%; height: 85%; }
-            .monster-node.slot-0 { left: 31%; top: 48%; height: 58%; }
-            .monster-node.slot-1 { left: 14%; top: 53%; height: 54%; }
-            .monster-node.slot-2 { left: 69%; top: 48%; height: 58%; }
-            .monster-node.slot-3 { left: 86%; top: 53%; height: 54%; }
+            .center-stage { top: 49%; width: 96vw; height: clamp(200px, 35vh, 280px); gap: clamp(6px, 1.5vw, 12px); }
+            .hero-anchor { height: 78%; margin-top: 16px; }
+            .monster-node { max-width: 19%; }
+            .monster-node.slot-1 { height: 54%; margin-top: 22px; }
+            .monster-node.slot-0 { height: 58%; margin-top: -18px; }
+            .monster-node.slot-2 { height: 58%; margin-top: -18px; }
+            .monster-node.slot-3 { height: 54%; margin-top: 22px; }
             .monster-tag { font-size: 9.5px; padding: 2px 6px; }
             .prop-glow { left: 50%; width: 175px; height: 175px; }
             .hero-title { white-space: normal; }
@@ -1582,7 +1586,7 @@
                 <span class="monster-tag sketch-frame"><span class="monster-tag-text" data-label="Stage 3 • Mata Pengintai">Stage 3 • Mata Pengintai</span></span>
             </div>
             <div class="monster-node slot-3 is-focused" data-idx="3">
-                <img class="lurk-monster is-pixel" src="{{ asset('assets/monster/4_gema.png') }}" alt="Gema">
+                <img class="lurk-monster is-pixel" src="{{ asset('assets/monster/4_gema_tv_full.png') }}" alt="Gema">
                 <span class="monster-tag sketch-frame"><span class="monster-tag-text" data-label="Stage 4 • Gema">Stage 4 • Gema</span></span>
             </div>
             <div class="hero-anchor">
@@ -2506,7 +2510,8 @@
                     { src: "{{ asset('assets/monster/3_mata_pengintai_v2.png') }}", label: 'Mata Pengintai (Sketsa)', pixel: true },
                     { src: "{{ asset('assets/monster/3_mata_pengintai.png') }}", label: 'Mata Pengintai (Klasik)', pixel: true },
                     { src: "{{ asset('assets/monster/4_gema_v2.png') }}", label: 'Gema (Sketsa)', pixel: true },
-                    { src: "{{ asset('assets/monster/4_gema.png') }}", label: 'Gema (Klasik)', pixel: true }
+                    { src: "{{ asset('assets/monster/4_gema.png') }}", label: 'Gema (Klasik)', pixel: true },
+                    { src: "{{ asset('assets/monster/4_gema_tv.png') }}", label: 'Gema (Terbaru)', pixel: true }
                 ]
             },
             {
