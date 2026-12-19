@@ -162,8 +162,10 @@ class AwarenessLoggerService
         }
 
         $command = array_merge([$binary, $script], $args);
-        $pending = Process::timeout(15);
-
+        $pending = Process::timeout(15)->env([
+    'SystemRoot' => getenv('SystemRoot') ?: 'C:\\Windows',
+    'PYTHONHASHSEED' => '0',
+]);
         if ($payload !== null) {
             $command[] = '--stdin';
             $json = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
