@@ -741,6 +741,27 @@
         if (stepEl) stepEl.textContent = `KALIMAT ${currentSentenceIdx + 1} / ${stage1Sentences.length}`;
     }
 
+    function getMissingSensitiveCount() {
+        return currentWords().filter((w) => w.sensitive && !crossedIds.has(w.id)).length;
+    }
+
+    function updateSwordState() {
+        const btn = document.getElementById('confirmBtn');
+        if (!btn) return;
+        const missing = getMissingSensitiveCount();
+        const ready = !isLocked && missing === 0;
+        btn.classList.toggle('is-locked-action', !isLocked && missing > 0);
+        btn.classList.toggle('is-ready', ready);
+        btn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+        if (crossedIds.size === 0) {
+            btn.title = 'Coret kata-kata sensitif terlebih dahulu sebelum melanjutkan';
+        } else if (missing > 0) {
+            btn.title = `Masih ada ${missing} kata sensitif yang belum ditemukan`;
+        } else {
+            btn.title = 'Semua kata sensitif ditemukan! Klik Pedang untuk konfirmasi & lanjut';
+        }
+    }
+
     function updateBattleBars() {
         const words = currentWords();
         const totalSensitive = words.filter((w) => w.sensitive).length;
@@ -756,14 +777,15 @@
         document.getElementById('privasiBar').style.width = privasi + '%';
         document.getElementById('privasiVal').textContent = privasi + '/100';
 
-        const coretPct = Math.min(100, Math.round((crossedIds.size / totalSensitive) * 100));
+        const coretPct = Math.min(100, Math.round((sensCut / Math.max(1, totalSensitive)) * 100));
         document.getElementById('coretBar').style.width = coretPct + '%';
-        document.getElementById('coretVal').textContent = `${crossedIds.size}/${totalSensitive}`;
+        document.getElementById('coretVal').textContent = `${sensCut}/${totalSensitive}`;
 
         document.getElementById('monHpBar').style.width = monHp + '%';
         document.getElementById('monHpVal').textContent = monHp + '/100';
 
         updateStageProgress();
+        updateSwordState();
     }
 
     function syncLockState() {
@@ -772,6 +794,7 @@
             btn.setAttribute('aria-pressed', crossedIds.has(id) ? 'true' : 'false');
         });
         updateLanternUI();
+        updateSwordState();
     }
 
     function buildSentenceReview(words, forcedFailNote) {
@@ -1003,6 +1026,7 @@
         syncLockState();
         updateBattleBars();
         updateLanternUI();
+        updateSwordState();
         window.StageUI.resetMonster();
         hideMonsterNow();
         document.getElementById('monEmotion').textContent = 'MENGINTAI';
@@ -1034,6 +1058,25 @@
     }
 
     function confirmCurrentSentence() {
+        if (isLocked) return;
+        const missing = getMissingSensitiveCount();
+        if (missing > 0) {
+            const btn = document.getElementById('confirmBtn');
+            window.Sfx.play('bad');
+            if (btn) {
+                btn.classList.remove('shake-deny');
+                void btn.offsetWidth;
+                btn.classList.add('shake-deny');
+                setTimeout(() => btn.classList.remove('shake-deny'), 320);
+            }
+            if (crossedIds.size === 0) {
+                sayInChat('NAYA', 'Aku belum mencoret satu pun kata sensitif! Cari dan coret dulu kata yang berbahaya sebelum menekan Pedang.', '04_cemas', 'afraid');
+            } else {
+                sayInChat('NAYA', `Belum bisa lanjut! Masih ada ${missing} kata sensitif yang harus kucari dan coret di kalimat ini.`, '04_cemas', 'tense');
+            }
+            return;
+        }
+
         isLocked = true;
         dialogIndex = 0;
         clearMonsterTimers();
@@ -1046,7 +1089,7 @@
         updateStageProgress();
 
         const isLastSentence = currentSentenceIdx >= stage1Sentences.length - 1;
-        const ratio = res.correctCount / res.totalWords;
+        const ratio = res.score / 100;
         window.StageUI.reactMonster(ratio);
 
         const monEmotion = document.getElementById('monEmotion');
@@ -1152,9 +1195,16 @@
         };
         document.getElementById('confirmBtn').onclick = confirmCurrentSentence;
         document.getElementById('nextSentenceBtn').onclick = () => {
+            if (!isLocked || !sentenceResults[currentSentenceIdx] || currentSentenceIdx >= stage1Sentences.length - 1) return;
             window.Sfx.play('good');
             currentSentenceIdx++;
             resetSentenceState(false);
+        };
+        document.getElementById('nextStageBtn').onclick = (e) => {
+            if (!isLocked || sentenceResults.filter(Boolean).length < stage1Sentences.length) {
+                e.preventDefault();
+                return;
+            }
         };
         document.getElementById('retryBtn').onclick = () => {
             window.Sfx.play('click');
