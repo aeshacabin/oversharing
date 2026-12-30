@@ -253,14 +253,20 @@
     /* Kartu Postingan Instagram di atas alas hijau dengan ukuran konsisten */
     .s3-page-viewport {
         position: relative;
-        width: min(370px, 100%);
+        width: min(404px, 100%);
         margin: 0 auto;
         min-height: 0;
         flex: 0 1 auto;
         max-height: 100%;
-        overflow: hidden;
+        overflow: visible;
         touch-action: none;
         cursor: crosshair;
+    }
+
+    .s3-page-clip {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
         box-shadow: 0 12px 26px rgba(0, 0, 0, 0.56);
     }
 
@@ -286,41 +292,29 @@
 
     .s3-page-viewport.lens-active .s3-page-layer.is-sharp {
         opacity: 1;
-        clip-path: circle(var(--lens-r, 34px) at var(--lens-x, -200px) var(--lens-y, -200px));
+        clip-path: circle(var(--lens-r, 84px) at var(--lens-x, -200px) var(--lens-y, -200px));
     }
 
     .s3-magnifier-ring {
         position: absolute;
         left: 0;
         top: 0;
-        width: calc(var(--lens-r, 34px) * 2);
-        height: calc(var(--lens-r, 34px) * 2);
-        border-radius: 50%;
-        border: 3.5px solid #2b2118;
-        box-shadow:
-            0 0 0 2px #c89d54,
-            inset 0 0 10px rgba(255, 255, 255, 0.35),
-            0 8px 18px rgba(0, 0, 0, 0.55);
-        background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.18) 0%, transparent 56%);
-        transform: translate(calc(var(--lens-x, -200px) - var(--lens-r, 34px)), calc(var(--lens-y, -200px) - var(--lens-r, 34px)));
+        width: calc(var(--lens-r, 84px) * 2);
+        height: calc(var(--lens-r, 84px) * 2);
+        transform: translate(calc(var(--lens-x, -200px) - var(--lens-r, 84px)), calc(var(--lens-y, -200px) - var(--lens-r, 84px)));
+        overflow: visible;
         pointer-events: none;
-        z-index: 8;
+        z-index: 16;
         opacity: 0;
-        transition: opacity 0.1s ease;
+        transition: opacity 0.12s ease;
     }
 
-    .s3-magnifier-ring::after {
-        content: '';
-        position: absolute;
-        width: 12px;
-        height: 40px;
-        background: linear-gradient(90deg, #4b2d1b 0%, #7d4e2d 55%, #3b2214 100%);
-        border: 2px solid #120b07;
-        border-radius: 4px;
-        right: -10px;
-        bottom: -26px;
-        transform: rotate(-42deg);
-        transform-origin: top center;
+    .s3-magnifier-svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+        filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.68));
     }
 
     .s3-page-viewport.lens-active .s3-magnifier-ring {
@@ -383,7 +377,7 @@
     .s3-ig-photo-box {
         position: relative;
         width: 100%;
-        height: clamp(90px, 13.8vh, 112px);
+        height: clamp(114px, 16.8vh, 140px);
         background: #2b2238;
         border: 1.5px solid #161224;
         overflow: hidden;
@@ -967,26 +961,30 @@
         66% { transform: translate(-3px, 1px) skewX(-0.9deg); }
     }
 
-    /* Pilihan 2 ukuran Kaca Pembesar (Kecil & Sedang) di kiri bawah seperti referensi */
+    /* Pilihan 3 ukuran Kaca Pembesar (Kecil, Sedang, Besar) di kiri bawah */
     .s3-lens-dock {
         position: absolute;
-        left: clamp(22px, 2.8vw, 56px);
-        bottom: clamp(14px, 2.4vh, 30px);
+        left: clamp(14px, 1.8vw, 38px);
+        bottom: clamp(14px, 2.2vh, 28px);
         z-index: 12;
         display: flex;
         align-items: stretch;
-        gap: 10px;
+        gap: 8px;
     }
 
     .s3-lens-option {
-        width: 72px;
-        height: 66px;
+        width: 82px;
+        height: 84px;
         padding: 7px 6px 6px;
-        border: 2.5px solid #2b2016;
-        border-radius: 6px;
-        background: linear-gradient(180deg, #b8986b 0%, #8a6b43 100%);
-        color: #1f140b;
-        box-shadow: 0 0 0 2px #0c0805, 0 8px 18px rgba(0, 0, 0, 0.85);
+        border: 2.5px solid #2c1e12;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #c7a26a 0%, #8f6a3b 58%, #6d4c26 100%);
+        color: #1f140a;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 240, 200, 0.55),
+            inset 0 -2px 0 rgba(48, 28, 12, 0.45),
+            0 0 0 2px #0c0805,
+            0 8px 18px rgba(0, 0, 0, 0.85);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1005,20 +1003,26 @@
     }
 
     .s3-lens-option.is-active {
-        background: linear-gradient(180deg, #eed29d 0%, #c69c5c 100%);
-        border-color: #fff2cc;
-        box-shadow: 0 0 0 2px #000, 0 0 16px rgba(255, 206, 118, 0.45), 0 8px 18px rgba(0, 0, 0, 0.9);
+        background: linear-gradient(180deg, #f5dba5 0%, #d4a45c 58%, #ab7c3c 100%);
+        border-color: #fff4d4;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 252, 235, 0.8),
+            inset 0 -2px 0 rgba(92, 58, 20, 0.4),
+            0 0 0 2px #000,
+            0 0 18px rgba(255, 206, 118, 0.5),
+            0 8px 18px rgba(0, 0, 0, 0.9);
     }
 
     .s3-lens-option:not(.is-active) {
-        opacity: 0.78;
+        opacity: 0.8;
         filter: brightness(0.86);
     }
 
     .s3-lens-option svg {
-        width: 28px;
-        height: 28px;
+        width: 44px;
+        height: 44px;
         display: block;
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
     }
 
     /* Properti Ruangan Meja (Kiri: lampu meja, berkas KASUS OVERSHARE & tumpukan dokumen; Kanan: dokumen) */
@@ -1048,7 +1052,7 @@
     .s3-dossier-stack {
         position: absolute;
         left: clamp(22px, 2.8vw, 56px);
-        bottom: clamp(102px, 14.5vh, 146px);
+        bottom: clamp(124px, 17vh, 168px);
         width: 215px;
         height: 146px;
         pointer-events: none;
@@ -1256,6 +1260,31 @@
 
     .s3-desk-stage .s3-action-pill > * {
         pointer-events: none;
+    }
+
+    @media (min-width: 1181px) {
+        .s3-desk-stage .omori-chat-wrap {
+            width: min(700px, calc(100vw - 600px));
+        }
+    }
+
+    @media (min-width: 901px) and (max-width: 1180px) {
+        .s3-lens-option {
+            width: 66px;
+            height: 70px;
+            font-size: 11px;
+        }
+        .s3-lens-option svg {
+            width: 34px;
+            height: 34px;
+        }
+        .s3-lens-dock {
+            gap: 6px;
+            left: 12px;
+        }
+        .s3-desk-stage .omori-chat-wrap {
+            width: min(600px, calc(100vw - 470px));
+        }
     }
 
     @media (max-width: 1140px) {
@@ -1518,10 +1547,78 @@
         {{-- Tengah: Alas meja hijau tua + Postingan IG + Petunjuk + Tombol Aksi --}}
         <section class="omori-center-col s3-center-col">
             <div class="s3-desk-mat">
-                <div class="s3-page-viewport" id="pageViewport" style="--lens-r: 34px;">
-                    <div class="s3-page-layer" id="pageLayerBlur"></div>
-                    <div class="s3-page-layer is-sharp" id="pageLayerSharp" aria-hidden="true"></div>
-                    <div class="s3-magnifier-ring" id="magnifierRing" aria-hidden="true"></div>
+                <div class="s3-page-viewport" id="pageViewport" style="--lens-r: 84px;">
+                    <div class="s3-page-clip">
+                        <div class="s3-page-layer" id="pageLayerBlur"></div>
+                        <div class="s3-page-layer is-sharp" id="pageLayerSharp" aria-hidden="true"></div>
+                    </div>
+                    <div class="s3-magnifier-ring" id="magnifierRing" aria-hidden="true">
+                        <svg class="s3-magnifier-svg" viewBox="0 0 200 200" overflow="visible" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="s3BrassOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fff0bd"/>
+                                    <stop offset="22%" stop-color="#d8a855"/>
+                                    <stop offset="50%" stop-color="#8b5f24"/>
+                                    <stop offset="76%" stop-color="#e8bf6f"/>
+                                    <stop offset="100%" stop-color="#5c3b13"/>
+                                </linearGradient>
+                                <linearGradient id="s3BrassInner" x1="100%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#4e3210"/>
+                                    <stop offset="45%" stop-color="#c99646"/>
+                                    <stop offset="75%" stop-color="#f7e3a6"/>
+                                    <stop offset="100%" stop-color="#6b461a"/>
+                                </linearGradient>
+                                <radialGradient id="s3GlassEdgeTint" cx="50%" cy="50%" r="50%">
+                                    <stop offset="78%" stop-color="rgba(220, 245, 255, 0)"/>
+                                    <stop offset="93%" stop-color="rgba(195, 232, 245, 0.14)"/>
+                                    <stop offset="100%" stop-color="rgba(140, 200, 220, 0.34)"/>
+                                </radialGradient>
+                                <linearGradient id="s3GlassSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="rgba(255,255,255,0.48)"/>
+                                    <stop offset="55%" stop-color="rgba(255,255,255,0.12)"/>
+                                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                                </linearGradient>
+                                <linearGradient id="s3Ferrule" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#5a3912"/>
+                                    <stop offset="35%" stop-color="#f0cb7e"/>
+                                    <stop offset="68%" stop-color="#a87630"/>
+                                    <stop offset="100%" stop-color="#3f260b"/>
+                                </linearGradient>
+                                <linearGradient id="s3WoodHandle" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#2b1409"/>
+                                    <stop offset="28%" stop-color="#6e381c"/>
+                                    <stop offset="50%" stop-color="#96512c"/>
+                                    <stop offset="74%" stop-color="#522611"/>
+                                    <stop offset="100%" stop-color="#210e06"/>
+                                </linearGradient>
+                            </defs>
+                            {{-- Gagang kayu mahoni & ferrule kuningan (sudut 45 derajat) --}}
+                            <g transform="translate(100 100) rotate(-45)">
+                                <rect x="-12" y="109" width="24" height="22" rx="3" fill="url(#s3Ferrule)" stroke="#1d1106" stroke-width="2.4"/>
+                                <line x1="-11" y1="115" x2="11" y2="115" stroke="#fff3c9" stroke-width="1.4" opacity="0.55"/>
+                                <line x1="-11" y1="126" x2="11" y2="126" stroke="#362009" stroke-width="1.6" opacity="0.7"/>
+                                <path d="M-11 131 L11 131 Q15 170 14 205 Q13 216 0 218 Q-13 216 -14 205 Q-15 170 -11 131 Z" fill="url(#s3WoodHandle)" stroke="#140904" stroke-width="2.6"/>
+                                <path d="M-4 136 Q-5 170 -4 202" fill="none" stroke="#c88154" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+                                <ellipse cx="0" cy="211" rx="12.5" ry="7.5" fill="url(#s3BrassOuter)" stroke="#1d1106" stroke-width="2.2"/>
+                                <circle cx="0" cy="214" r="3" fill="#fff0bd" opacity="0.65"/>
+                            </g>
+                            {{-- Pantulan & tint kaca pembesar halus agar teks di bawah tetap tajam --}}
+                            <circle cx="100" cy="100" r="99.5" fill="url(#s3GlassEdgeTint)"/>
+                            <path d="M26 78 A78 78 0 0 1 82 24" fill="none" stroke="url(#s3GlassSheen)" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M40 58 A70 70 0 0 1 62 39" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M168 134 A76 76 0 0 1 134 168" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="4.5" stroke-linecap="round"/>
+                            {{-- Bezel kuningan antik berlapis (bukaan dalam tepat r=100) --}}
+                            <path fill-rule="evenodd" d="M100 -16 A116 116 0 1 0 100 216 A116 116 0 1 0 100 -16 Z M100 0 A100 100 0 1 1 100 200 A100 100 0 1 1 100 0 Z" fill="url(#s3BrassOuter)" stroke="#241507" stroke-width="3.2"/>
+                            <circle cx="100" cy="100" r="105" fill="none" stroke="url(#s3BrassInner)" stroke-width="6.5"/>
+                            <circle cx="100" cy="100" r="100" fill="none" stroke="#1d1106" stroke-width="2.6"/>
+                            <circle cx="100" cy="100" r="111" fill="none" stroke="#fff2c4" stroke-width="1.2" opacity="0.55"/>
+                            {{-- Paku keling dekoratif di bingkai kuningan --}}
+                            <circle cx="100" cy="-9" r="2.6" fill="#fff0bd" stroke="#3c240c" stroke-width="1"/>
+                            <circle cx="-9" cy="100" r="2.6" fill="#fff0bd" stroke="#3c240c" stroke-width="1"/>
+                            <circle cx="209" cy="100" r="2.6" fill="#d8a855" stroke="#3c240c" stroke-width="1"/>
+                            <circle cx="100" cy="209" r="2.6" fill="#d8a855" stroke="#3c240c" stroke-width="1"/>
+                        </svg>
+                    </div>
                 </div>
                 <p class="s3-mat-hint" id="matHint">Arahkan kaca pembesar, lalu klik bagian berbahaya (Foto / Caption / Info / Metadata)</p>
                 <div class="s3-mat-actions" id="matActions" hidden>
@@ -1581,23 +1678,43 @@
         </div>
     </div>
 
-    {{-- Kiri bawah: 2 pilihan ukuran kaca pembesar (Kecil & Sedang) seperti properti meja detektif --}}
+    {{-- Kiri bawah: 3 pilihan ukuran kaca pembesar (Kecil, Sedang, Besar) --}}
     <div class="s3-lens-dock" role="group" aria-label="Ukuran Kaca Pembesar">
-        <button type="button" class="s3-lens-option is-active" id="lensBtnSmall" data-lens-size="small" aria-pressed="true" title="Kaca pembesar ukuran kecil">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-                <circle cx="14" cy="13" r="6.5" fill="rgba(255,250,235,0.28)" stroke="#24160d" stroke-width="2.5"/>
-                <circle cx="14" cy="13" r="5" fill="none" stroke="#c89d54" stroke-width="1"/>
-                <line x1="18.8" y1="17.8" x2="26.5" y2="25.5" stroke="#24160d" stroke-width="3.6" stroke-linecap="round"/>
+        <button type="button" class="s3-lens-option" id="lensBtnSmall" data-lens-size="small" aria-pressed="false" title="Kaca pembesar ukuran kecil">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <g transform="translate(21 19) rotate(-45)">
+                    <rect x="-3" y="9" width="6" height="5" rx="1" fill="#d8a855" stroke="#241507" stroke-width="1.3"/>
+                    <path d="M-2.8 14 L2.8 14 L3.6 25 Q0 27 -3.6 25 Z" fill="#6b3519" stroke="#180b04" stroke-width="1.4"/>
+                    <circle cx="0" cy="0" r="8.5" fill="rgba(225,244,255,0.4)" stroke="#241507" stroke-width="3.6"/>
+                    <circle cx="0" cy="0" r="8.5" fill="none" stroke="#e4b866" stroke-width="1.7"/>
+                    <path d="M-5 -2.5 A5.8 5.8 0 0 1 -1 -5.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+                </g>
             </svg>
             <span>Kecil</span>
         </button>
-        <button type="button" class="s3-lens-option" id="lensBtnMedium" data-lens-size="medium" aria-pressed="false" title="Kaca pembesar ukuran sedang">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-                <circle cx="13" cy="12" r="9.5" fill="rgba(255,250,235,0.28)" stroke="#24160d" stroke-width="2.5"/>
-                <circle cx="13" cy="12" r="7.5" fill="none" stroke="#c89d54" stroke-width="1"/>
-                <line x1="19.8" y1="18.8" x2="27.5" y2="26.5" stroke="#24160d" stroke-width="4" stroke-linecap="round"/>
+        <button type="button" class="s3-lens-option is-active" id="lensBtnMedium" data-lens-size="medium" aria-pressed="true" title="Kaca pembesar ukuran sedang">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <g transform="translate(20 18) rotate(-45)">
+                    <rect x="-3.4" y="12" width="6.8" height="5.5" rx="1" fill="#d8a855" stroke="#241507" stroke-width="1.3"/>
+                    <path d="M-3.2 17.5 L3.2 17.5 L4 27 Q0 29 -4 27 Z" fill="#6b3519" stroke="#180b04" stroke-width="1.4"/>
+                    <circle cx="0" cy="0" r="12" fill="rgba(225,244,255,0.42)" stroke="#241507" stroke-width="4"/>
+                    <circle cx="0" cy="0" r="12" fill="none" stroke="#f0c874" stroke-width="1.9"/>
+                    <path d="M-7.5 -3 A8.2 8.2 0 0 1 -1.5 -8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity="0.82"/>
+                </g>
             </svg>
             <span>Sedang</span>
+        </button>
+        <button type="button" class="s3-lens-option" id="lensBtnLarge" data-lens-size="large" aria-pressed="false" title="Kaca pembesar ukuran besar">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <g transform="translate(19 18) rotate(-45)">
+                    <rect x="-3.8" y="15.2" width="7.6" height="5.2" rx="1" fill="#d8a855" stroke="#241507" stroke-width="1.3"/>
+                    <path d="M-3.5 20.4 L3.5 20.4 L4.2 28.5 Q0 30.2 -4.2 28.5 Z" fill="#6b3519" stroke="#180b04" stroke-width="1.4"/>
+                    <circle cx="0" cy="0" r="15.5" fill="rgba(225,244,255,0.45)" stroke="#241507" stroke-width="4.2"/>
+                    <circle cx="0" cy="0" r="15.5" fill="none" stroke="#f5d282" stroke-width="2.1"/>
+                    <path d="M-10 -3.8 A10.8 10.8 0 0 1 -2 -10.5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" opacity="0.85"/>
+                </g>
+            </svg>
+            <span>Besar</span>
         </button>
     </div>
 
@@ -1778,10 +1895,11 @@
        TAHAP 2(B)-(D): KACA PEMBESAR (KECIL/SEDANG), JUMPSCARE 3S + SFX
        ============================================================ */
     const LENS_RADII = {
-        small: 34,
-        medium: 62
+        small: 56,
+        medium: 84,
+        large: 112
     };
-    let currentLensKey = 'small';
+    let currentLensKey = 'medium';
     const INSPECTABLE_KEYS = ['foto', 'caption', 'additionalInfo', 'metadata'];
     const PART_LABELS = {
         foto: 'Foto',
@@ -2246,9 +2364,9 @@
                     <div class="s3-photo-status-slot">${fotoState.badgeHtml}</div>
                     <div class="s3-ig-photo-media ${blurCls}">
                         ${postFallbackSvg(p.id, isSharp ? 'sharp' : 'blur')}
-                        <img src="/assets/posts/post${p.id}.jpg"
+                        <img src="/assets/posts/post${p.id}.png"
                              alt="${p.foto.title}"
-                             onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='/assets/posts/post${p.id}.png';}else{this.remove();}">
+                             onerror="this.remove();">
                         <div class="s3-photo-overlay-strip">
                             <span><strong>${p.foto.title}:</strong> ${fotoText}</span>
                         </div>

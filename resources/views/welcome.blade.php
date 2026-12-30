@@ -772,22 +772,111 @@
             transition: opacity 0.65s ease;
         }
 
+        /* Semi-VHS global overlay saat mode prolog/storyboard aktif */
+        .vhs-cinema-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 18;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 48%, transparent 46%, rgba(4, 2, 10, 0.72) 100%),
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0) 0px,
+                    rgba(0, 0, 0, 0) 2px,
+                    rgba(255, 255, 255, 0.025) 3px,
+                    rgba(0, 0, 0, 0.16) 4px
+                );
+        }
+
+        #game.story-cinema-mode .vhs-cinema-overlay {
+            opacity: 1;
+        }
+
+        .vhs-tracking-band {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -12%;
+            height: 44px;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(195, 225, 255, 0.06) 35%,
+                rgba(255, 255, 255, 0.08) 50%,
+                rgba(255, 130, 165, 0.05) 65%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: vhsBandDrift 9s linear infinite;
+        }
+
+        @keyframes vhsBandDrift {
+            0%   { transform: translateY(0vh); opacity: 0.45; }
+            50%  { opacity: 0.85; }
+            100% { transform: translateY(120vh); opacity: 0.4; }
+        }
+
+        .vhs-rec-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff3b5c;
+            box-shadow: 0 0 8px rgba(255, 59, 92, 0.85);
+            animation: vhsRecBlink 1.2s steps(2, start) infinite;
+        }
+
+        @keyframes vhsRecBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.25; }
+        }
+
         .ut-intro-wrap {
-            width: min(640px, 92vw);
+            width: min(680px, 92vw);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 24px;
+            gap: 16px;
             z-index: 6;
             padding: 12px 0;
         }
 
+        .ut-vhs-osd-top {
+            width: min(580px, 90vw);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(236, 228, 248, 0.78);
+            text-shadow:
+                -1px 0 rgba(90, 225, 255, 0.3),
+                1px 0 rgba(255, 76, 114, 0.35),
+                1px 1px 0 #000;
+        }
+
+        .ut-vhs-osd-left,
+        .ut-vhs-osd-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .ut-frame {
-            width: min(520px, 88vw);
+            width: min(580px, 90vw);
             aspect-ratio: 16 / 10;
             background: #07050f;
-            border: 3px solid #6b647d;
-            box-shadow: 0 0 0 3px #000, inset 0 0 36px rgba(0, 0, 0, 0.9);
+            border: 3px solid #7d7392;
+            box-shadow:
+                0 0 0 3px #000,
+                0 0 28px rgba(130, 96, 185, 0.16),
+                inset 0 0 38px rgba(0, 0, 0, 0.92);
             overflow: hidden;
             position: relative;
         }
@@ -809,6 +898,68 @@
             object-fit: cover;
             display: block;
             image-rendering: pixelated;
+            transform: none;
+            animation: none;
+        }
+
+        /* Bingkai viewfinder sudut kamera VHS di dalam frame panel */
+        .ut-vhs-corners {
+            position: absolute;
+            inset: 10px;
+            pointer-events: none;
+            z-index: 9;
+            opacity: 0.42;
+            background:
+                linear-gradient(#f2eafd, #f2eafd) top left / 14px 2px no-repeat,
+                linear-gradient(#f2eafd, #f2eafd) top left / 2px 14px no-repeat,
+                linear-gradient(#f2eafd, #f2eafd) top right / 14px 2px no-repeat,
+                linear-gradient(#f2eafd, #f2eafd) top right / 2px 14px no-repeat,
+                linear-gradient(#f2eafd, #f2eafd) bottom left / 14px 2px no-repeat,
+                linear-gradient(#f2eafd, #f2eafd) bottom left / 2px 14px no-repeat,
+                linear-gradient(#f2eafd, #f2eafd) bottom right / 14px 2px no-repeat,
+                linear-gradient(#f2eafd, #f2eafd) bottom right / 2px 14px no-repeat;
+        }
+
+        .ut-vhs-stamp {
+            position: absolute;
+            right: 16px;
+            bottom: 13px;
+            z-index: 9;
+            pointer-events: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: rgba(255, 224, 174, 0.72);
+            text-shadow:
+                -1px 0 rgba(90, 225, 255, 0.28),
+                1px 0 rgba(255, 76, 114, 0.3),
+                1px 1px 0 #000;
+        }
+
+        .ut-vhs-switch-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -18%;
+            height: 22%;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(130, 232, 255, 0.22) 32%,
+                rgba(255, 255, 255, 0.34) 50%,
+                rgba(255, 92, 132, 0.22) 68%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: utVhsSweep 0.62s ease-out forwards;
+        }
+
+        @keyframes utVhsSweep {
+            0%   { transform: translateY(0%); opacity: 0.88; }
+            70%  { opacity: 0.45; }
+            100% { transform: translateY(560%); opacity: 0; }
         }
 
         .ut-sprite {
@@ -1023,30 +1174,80 @@
         }
 
         .ut-dialogue-box {
-            width: min(540px, 88vw);
+            width: min(580px, 90vw);
             min-height: 5.4em;
             cursor: pointer;
             text-align: left;
-            padding: 4px 6px;
+            padding: 12px 16px 14px;
+            background: linear-gradient(180deg, rgba(14, 11, 22, 0.72), rgba(6, 5, 11, 0.88));
+            border: 1.5px solid rgba(164, 152, 194, 0.3);
+            box-shadow: 0 0 0 2px #000, inset 0 0 22px rgba(0, 0, 0, 0.65);
+            position: relative;
         }
 
         .ut-dialogue-text {
             font-size: clamp(18px, 2.2vw, 22px);
-            line-height: 1.78;
+            line-height: 1.72;
             letter-spacing: 0.04em;
             color: #ffffff;
-            text-shadow: 2px 2px 0 #000;
+            text-shadow:
+                -1px 0 rgba(90, 225, 255, 0.24),
+                1px 0 rgba(255, 76, 114, 0.28),
+                2px 2px 0 #000;
             margin: 0;
         }
 
+        .ut-dialogue-text.typing::after {
+            content: '▌';
+            margin-left: 3px;
+            color: #f5b96b;
+            opacity: 0.9;
+            animation: vhsRecBlink 0.7s steps(2, start) infinite;
+        }
+
+        .ut-next-caret {
+            position: absolute;
+            right: 12px;
+            bottom: 8px;
+            font-size: 13px;
+            color: #f5b96b;
+            text-shadow: 0 0 8px rgba(245, 185, 107, 0.65);
+            animation: utPromptBlink 1.1s ease-in-out infinite;
+        }
+
+        .ut-next-caret[hidden] {
+            display: none;
+        }
+
         .ut-footer-bar {
-            width: min(540px, 88vw);
+            width: min(580px, 90vw);
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding-top: 2px;
+        }
+
+        .ut-vhs-progress {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            box-shadow: 0 0 0 1px #000;
+        }
+
+        .ut-vhs-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b8d, #f5b96b);
+            box-shadow: 0 0 10px rgba(245, 185, 107, 0.55);
+            transition: width 0.45s ease;
+        }
+
+        .ut-footer-row {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding-top: 8px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .ut-dots {
@@ -1100,9 +1301,76 @@
             display: grid;
             place-items: center;
             text-align: center;
+            overflow: hidden;
             opacity: 1;
             transition: opacity 0.32s ease;
             animation: utTitleFadeIn 0.35s ease;
+        }
+
+        .ut-title-slam::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 50% 48%, transparent 38%, rgba(4, 2, 10, 0.85) 100%),
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0) 0px,
+                    rgba(0, 0, 0, 0) 2px,
+                    rgba(255, 255, 255, 0.03) 3px,
+                    rgba(0, 0, 0, 0.22) 4px
+                );
+        }
+
+        .ut-vhs-gate-osd {
+            position: absolute;
+            inset: clamp(18px, 3.2vh, 32px) clamp(20px, 3vw, 40px);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(236, 228, 248, 0.62);
+            text-shadow:
+                -1px 0 rgba(90, 225, 255, 0.26),
+                1px 0 rgba(255, 76, 114, 0.3);
+        }
+
+        .ut-vhs-gate-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .ut-gate-wipe {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 46%;
+            height: 0;
+            opacity: 0;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                rgba(130, 232, 255, 0.24),
+                rgba(255, 255, 255, 0.65),
+                rgba(255, 92, 132, 0.28)
+            );
+        }
+
+        .ut-title-slam.is-exiting .ut-gate-wipe {
+            animation: utGateWipeFlash 0.32s ease forwards;
+        }
+
+        @keyframes utGateWipeFlash {
+            0%   { height: 2px; opacity: 0.9; transform: scaleY(1); }
+            55%  { height: 34px; opacity: 0.72; transform: scaleY(1.2); }
+            100% { height: 100vh; opacity: 0; top: 0; }
         }
 
         .ut-title-slam.is-exiting {
@@ -1111,13 +1379,16 @@
         }
 
         .ut-title-content {
+            position: relative;
+            z-index: 2;
             opacity: 0;
-            animation: utTitleReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+            animation: utTitleReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
         }
 
         @keyframes utTitleReveal {
-            from { opacity: 0; transform: scale(1.06); }
-            to   { opacity: 1; transform: scale(1); }
+            0%   { opacity: 0; transform: scale(1.06) skewX(-2deg); }
+            65%  { opacity: 0.95; transform: scale(1.01) skewX(1deg); }
+            100% { opacity: 1; transform: scale(1) skewX(0deg); }
         }
 
         .ut-space-prompt {
@@ -1145,7 +1416,10 @@
             letter-spacing: 0.08em;
             color: #ffffff;
             margin: 0;
-            text-shadow: 0 0 24px rgba(255, 122, 149, 0.4);
+            text-shadow:
+                -1.5px 0 rgba(90, 225, 255, 0.42),
+                1.5px 0 rgba(255, 76, 114, 0.55),
+                0 0 26px rgba(255, 122, 149, 0.42);
         }
 
         .ut-title-slam p {
@@ -1156,11 +1430,26 @@
             color: #ff9eb1;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            .vhs-tracking-band,
+            .vhs-rec-dot,
+            .ut-vhs-switch-bar,
+            .ut-next-caret,
+            .ut-dialogue-text.typing::after {
+                animation: none !important;
+            }
+        }
+
         @media (max-width: 680px) {
+            .ut-vhs-osd-top,
             .ut-frame,
             .ut-dialogue-box,
             .ut-footer-bar {
                 width: 92vw;
+            }
+            .ut-vhs-gate-osd {
+                font-size: 10px;
+                letter-spacing: 0.1em;
             }
             .ut-layer-portrait {
                 width: 68px;
@@ -1550,7 +1839,8 @@
 </svg>
 
 <div id="game">
-    <audio id="storyIntroBgm" src="{{ asset('assets/audio/undertale-intro.mp3') }}" preload="auto"></audio>
+    <audio id="storyGateSfx" src="{{ asset('assets/audio/undertale-intro-sfx.mp3') }}" preload="auto"></audio>
+    <audio id="storyIntroBgm" src="{{ asset('assets/audio/once-upon-a-time.mp3') }}" preload="auto" loop></audio>
     <img id="bg" src="{{ asset('assets/latar/judul.png') }}" alt="">
     <svg id="bgArsiranLayer" class="bg-arsiran-layer" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="omori-dark-vignette" aria-hidden="true"></div>
@@ -1558,6 +1848,7 @@
     <canvas id="fx" width="240" height="135"></canvas>
     <canvas id="emberCanvas" width="320" height="180"></canvas>
     <div class="crt-overlay" aria-hidden="true"></div>
+    <div class="vhs-cinema-overlay" aria-hidden="true"><div class="vhs-tracking-band"></div></div>
     <div class="horror-flash" id="horrorFlash" aria-hidden="true"></div>
 
     <div class="welcome-topbar">
@@ -1821,12 +2112,24 @@
     sfxBtn.onclick = () => {
         window.Sfx.toggle();
         updateSfxBtn();
+        const muted = window.Sfx.isMuted();
+        const gateSfx = document.getElementById('storyGateSfx');
         const storyBgm = document.getElementById('storyIntroBgm');
-        if (storyBgm && currentScreen === 'story') {
-            if (window.Sfx.isMuted()) {
+        if (currentScreen === 'story-gate' && gateSfx) {
+            if (muted) {
+                gateSfx.pause();
+            } else {
+                gateSfx.muted = false;
+                gateSfx.volume = 0.62;
+                gateSfx.play().catch(() => {});
+            }
+        }
+        if (currentScreen === 'story' && storyBgm) {
+            if (muted) {
                 storyBgm.pause();
             } else {
-                storyBgm.volume = 0.55;
+                storyBgm.muted = false;
+                storyBgm.volume = 0.56;
                 storyBgm.play().catch(() => {});
             }
         }
@@ -2004,16 +2307,101 @@
     }
 
     let storyBgmStarted = false;
+    let storyTimecodeTimer = null;
+    let storyTapeSeconds = 0;
+
+    function formatVhsClock(sec) {
+        const total = Math.max(0, Math.floor(sec));
+        const h = String(Math.floor(total / 3600)).padStart(2, '0');
+        const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+        const s = String(total % 60).padStart(2, '0');
+        return `${h}:${m}:${s}`;
+    }
+
+    function updateVhsClockDisplay() {
+        const clockEl = document.getElementById('utVhsClock');
+        if (clockEl) clockEl.textContent = formatVhsClock(storyTapeSeconds);
+    }
+
+    function startVhsClock() {
+        stopVhsClock();
+        storyTapeSeconds = 0;
+        updateVhsClockDisplay();
+        storyTimecodeTimer = setInterval(() => {
+            storyTapeSeconds++;
+            updateVhsClockDisplay();
+        }, 1000);
+    }
+
+    function stopVhsClock() {
+        if (storyTimecodeTimer) {
+            clearInterval(storyTimecodeTimer);
+            storyTimecodeTimer = null;
+        }
+    }
+
+    function stopGateSfx(fadeMs = 160) {
+        const gateSfx = document.getElementById('storyGateSfx');
+        if (!gateSfx) return;
+        if (gateSfx.paused || fadeMs <= 0) {
+            gateSfx.pause();
+            try { gateSfx.currentTime = 0; } catch (e) {}
+            gateSfx.volume = 0.62;
+            return;
+        }
+        const startVol = gateSfx.volume || 0.62;
+        const start = performance.now();
+        const step = (now) => {
+            const p = Math.min(1, (now - start) / fadeMs);
+            gateSfx.volume = Math.max(0, startVol * (1 - p));
+            if (p < 1) {
+                requestAnimationFrame(step);
+            } else {
+                gateSfx.pause();
+                try { gateSfx.currentTime = 0; } catch (e) {}
+                gateSfx.volume = 0.62;
+            }
+        };
+        requestAnimationFrame(step);
+    }
+
+    function playGateSfx() {
+        const gateSfx = document.getElementById('storyGateSfx');
+        if (!gateSfx || window.Sfx.isMuted()) return;
+        gateSfx.muted = false;
+        gateSfx.loop = false;
+        gateSfx.volume = 0.62;
+        try { gateSfx.currentTime = 0; } catch (e) {}
+        const attempt = gateSfx.play();
+        if (attempt && typeof attempt.catch === 'function') {
+            attempt.catch(() => {
+                if (storyUnlockHandler) return;
+                storyUnlockHandler = () => {
+                    if (currentScreen !== 'story-gate' || window.Sfx.isMuted()) return;
+                    gateSfx.muted = false;
+                    gateSfx.volume = 0.62;
+                    gateSfx.play().catch(() => {});
+                    if (storyUnlockHandler) {
+                        window.removeEventListener('pointerdown', storyUnlockHandler);
+                        window.removeEventListener('keydown', storyUnlockHandler);
+                        storyUnlockHandler = null;
+                    }
+                };
+                window.addEventListener('pointerdown', storyUnlockHandler, { once: true });
+                window.addEventListener('keydown', storyUnlockHandler, { once: true });
+            });
+        }
+    }
 
     function startStoryBgm(forceRestart = false) {
         const bgm = document.getElementById('storyIntroBgm');
         if (!bgm || window.Sfx.isMuted()) return;
         bgm.muted = false;
         if (forceRestart) {
-            bgm.currentTime = 0;
+            try { bgm.currentTime = 0; } catch (e) {}
         }
-        bgm.volume = 0.55;
-        bgm.loop = false;
+        bgm.volume = 0.56;
+        bgm.loop = true;
         storyBgmStarted = true;
         const attempt = bgm.play();
         if (attempt && typeof attempt.catch === 'function') {
@@ -2022,7 +2410,7 @@
                 storyUnlockHandler = () => {
                     if (currentScreen !== 'story' || window.Sfx.isMuted()) return;
                     bgm.muted = false;
-                    bgm.volume = 0.55;
+                    bgm.volume = 0.56;
                     bgm.play().catch(() => {});
                     if (storyUnlockHandler) {
                         window.removeEventListener('pointerdown', storyUnlockHandler);
@@ -2039,7 +2427,9 @@
     function leaveStoryMode() {
         clearStoryTimers();
         detachStoryListeners();
+        stopGateSfx(0);
         stopStoryBgm(0);
+        stopVhsClock();
         storySlamActive = false;
         storyBgmStarted = false;
         const gameEl = document.getElementById('game');
@@ -2093,18 +2483,34 @@
         storySlamActive = true;
         clearStoryTimers();
         detachStoryListeners();
-        stopStoryBgm(900);
-        window.Sfx.play('titleSlam');
+        stopStoryBgm(700);
+        stopVhsClock();
+        playGateSfx();
 
         const slam = document.createElement('div');
         slam.id = 'utTitleSlam';
         slam.className = 'ut-title-slam';
-        slam.innerHTML = '<div><h2>OVER/SHARE</h2><p>Pikir Sebelum Posting</p></div>';
+        slam.innerHTML = `
+            <div class="ut-vhs-gate-osd" aria-hidden="true">
+                <div class="ut-vhs-gate-row">
+                    <span class="ut-vhs-osd-left"><span class="vhs-rec-dot"></span> &#9654; PLAY</span>
+                    <span>SP ${formatVhsClock(storyTapeSeconds)}</span>
+                </div>
+                <div class="ut-vhs-gate-row">
+                    <span>TAPE: NAYA_MEMORY.VHS</span>
+                    <span>HI-FI STEREO</span>
+                </div>
+            </div>
+            <div class="ut-title-content">
+                <h2>OVER/SHARE</h2>
+                <p>Pikir Sebelum Posting</p>
+            </div>
+        `;
         document.body.appendChild(slam);
 
         storyAutoTimer = setTimeout(() => {
             navigateWithCurtains(STAGE_URLS[1]);
-        }, 2100);
+        }, 2200);
     }
 
     function renderStoryIntroGate() {
@@ -2117,6 +2523,11 @@
         const gameEl = document.getElementById('game');
         if (gameEl) gameEl.classList.add('story-cinema-mode');
 
+        const gateSfx = document.getElementById('storyGateSfx');
+        if (gateSfx) {
+            gateSfx.preload = 'auto';
+            if (gateSfx.readyState === 0) gateSfx.load();
+        }
         const bgm = document.getElementById('storyIntroBgm');
         if (bgm) {
             bgm.preload = 'auto';
@@ -2126,8 +2537,27 @@
         const gate = document.createElement('div');
         gate.id = 'utOpeningGate';
         gate.className = 'ut-title-slam';
-        gate.innerHTML = '<div class="ut-title-content"><h2>OVER/SHARE</h2><p>Pikir Sebelum Posting</p><div class="ut-space-prompt">Tekan [SPACE] untuk melanjutkan</div></div>';
+        gate.innerHTML = `
+            <div class="ut-vhs-gate-osd" aria-hidden="true">
+                <div class="ut-vhs-gate-row">
+                    <span class="ut-vhs-osd-left"><span class="vhs-rec-dot"></span> &#9654; PLAY</span>
+                    <span>SP 00:00:00</span>
+                </div>
+                <div class="ut-vhs-gate-row">
+                    <span>TAPE: NAYA_MEMORY.VHS</span>
+                    <span>HI-FI STEREO</span>
+                </div>
+            </div>
+            <div class="ut-title-content">
+                <h2>OVER/SHARE</h2>
+                <p>Pikir Sebelum Posting</p>
+                <div class="ut-space-prompt">Tekan [SPACE] untuk melanjutkan</div>
+            </div>
+            <div class="ut-gate-wipe" aria-hidden="true"></div>
+        `;
         document.body.appendChild(gate);
+
+        playGateSfx();
 
         let gateTriggered = false;
         const enterStoryboard = () => {
@@ -2136,23 +2566,25 @@
 
             if (bgm && !window.Sfx.isMuted()) {
                 bgm.muted = true;
-                bgm.currentTime = 0;
+                try { bgm.currentTime = 0; } catch (e) {}
                 const prime = bgm.play();
                 if (prime && typeof prime.then === 'function') {
                     prime.then(() => {
                         if (!storyBgmStarted) {
                             bgm.pause();
-                            bgm.currentTime = 0;
+                            try { bgm.currentTime = 0; } catch (e) {}
                         }
                     }).catch(() => {});
                 }
             }
 
+            stopGateSfx(180);
             window.Sfx.play('click');
             detachStoryListeners();
             gate.classList.add('is-exiting');
             storyFadeTimer = setTimeout(() => {
                 gate.remove();
+                startVhsClock();
                 startStoryBgm(true);
                 renderStory(0);
             }, 320);
@@ -2182,37 +2614,65 @@
         const gameEl = document.getElementById('game');
         if (gameEl) gameEl.classList.add('story-cinema-mode');
         if (index === 0 && !storyBgmStarted) {
+            startVhsClock();
             startStoryBgm(false);
         }
 
-        const isLast = index >= STORY.length - 1;
+        const total = STORY.length;
+        const isLast = index >= total - 1;
+        const numStr = String(index + 1).padStart(2, '0');
+        const totStr = String(total).padStart(2, '0');
+        const progressPct = Math.round(((index + 1) / total) * 100);
         const dotsHtml = STORY.map((_, i) => `<span class="ut-dot ${i === index ? 'is-active' : ''}"></span>`).join('');
         const panelFn = STORY_PANELS[index] || STORY_PANELS[0];
 
         pageEl.innerHTML = `
             <section class="ut-intro-wrap" aria-label="Prolog Kisah Naya">
+                <div class="ut-vhs-osd-top" aria-hidden="true">
+                    <span class="ut-vhs-osd-left">
+                        <span class="vhs-rec-dot"></span>
+                        <span>&#9654; PLAY</span>
+                        <span style="opacity:.7">MEMORI ${numStr} / ${totStr}</span>
+                    </span>
+                    <span class="ut-vhs-osd-right">
+                        <span id="utVhsClock">${formatVhsClock(storyTapeSeconds)}</span>
+                        <span style="opacity:.65">SP</span>
+                    </span>
+                </div>
+
                 <div class="ut-frame">
                     <div class="ut-scene is-fading" id="utScene">
                         ${panelFn()}
                     </div>
+                    <div class="ut-vhs-corners" aria-hidden="true"></div>
+                    <span class="ut-vhs-stamp" aria-hidden="true">REC // ${numStr}-${totStr}</span>
+                    <div class="ut-vhs-switch-bar" aria-hidden="true"></div>
                 </div>
 
                 <div class="ut-dialogue-box" id="utDialogueBox" title="Klik untuk mempercepat atau lanjut">
                     <p class="ut-dialogue-text" id="storyText"></p>
+                    <span class="ut-next-caret" id="utNextCaret" hidden aria-hidden="true">&#9662;</span>
                 </div>
 
                 <div class="ut-footer-bar">
-                    <div class="ut-dots" aria-hidden="true">${dotsHtml}</div>
-                    <span class="ut-hint">Klik / Spasi lanjut</span>
-                    <button type="button" class="ut-skip-btn" id="btnSkipStory">Lewati [ESC]</button>
+                    <div class="ut-vhs-progress" aria-hidden="true">
+                        <div class="ut-vhs-progress-fill" style="width:${progressPct}%"></div>
+                    </div>
+                    <div class="ut-footer-row">
+                        <div class="ut-dots" aria-hidden="true">${dotsHtml}</div>
+                        <span class="ut-hint">Klik / [SPACE] lanjut</span>
+                        <button type="button" class="ut-skip-btn" id="btnSkipStory">Lewati [ESC]</button>
+                    </div>
                 </div>
             </section>
         `;
 
         const sceneEl = document.getElementById('utScene');
         const storyTextEl = document.getElementById('storyText');
+        const caretEl = document.getElementById('utNextCaret');
         const boxEl = document.getElementById('utDialogueBox');
         const fullText = STORY[index][1];
+        updateVhsClockDisplay();
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
@@ -2232,6 +2692,7 @@
         };
 
         typeStoryUndertale(storyTextEl, fullText, () => {
+            if (caretEl) caretEl.hidden = false;
             storyAutoTimer = setTimeout(advanceFromSlide, 2600);
         });
 
@@ -2241,6 +2702,7 @@
                 clearStoryTimers();
                 storyTextEl.classList.remove('typing');
                 storyTextEl.textContent = fullText;
+                if (caretEl) caretEl.hidden = false;
                 storyAutoTimer = setTimeout(advanceFromSlide, 2200);
                 return;
             }
