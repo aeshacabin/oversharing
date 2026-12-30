@@ -4,22 +4,46 @@
 
 @section('styles')
 <style>
+    #page.screen {
+        overflow: hidden;
+        padding: 14px 24px;
+    }
+
     .result-stage1-wrap {
         width: min(840px, 94vw);
+        max-height: calc(100vh - 28px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         position: relative;
         z-index: 5;
         animation: cardIn .24s cubic-bezier(.16, 1, .3, 1);
     }
 
+    .result-stage1-wrap .omori-nameplate {
+        flex: none;
+        align-self: flex-start;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100% - 16px);
+        text-align: center;
+        margin-bottom: 8px;
+        z-index: 8;
+    }
+
     .result-stage1-box {
+        width: 100%;
+        flex: 0 1 auto;
+        min-height: 0;
         background: rgba(8, 6, 14, 0.96);
         color: #ebe7f7;
-        padding: 20px 24px;
+        padding: 18px 22px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        max-height: 86vh;
-        overflow-y: auto;
+        gap: 12px;
+        overflow: visible;
+        cursor: default;
         text-align: left;
     }
 
@@ -117,11 +141,46 @@
     }
 
     .result-review-scroll {
-        max-height: 210px;
+        flex: 1 1 auto;
+        min-height: 110px;
+        max-height: clamp(135px, 28vh, 220px);
         overflow-y: auto;
-        padding-right: 6px;
-        border-top: 1px dashed rgba(174, 180, 204, 0.25);
-        padding-top: 12px;
+        overflow-x: hidden;
+        padding: 12px;
+        gap: 12px;
+        scrollbar-width: thin;
+        scrollbar-color: #6b618f #0b0814;
+    }
+
+    .result-review-scroll::-webkit-scrollbar {
+        width: 6px;
+        height: 0;
+    }
+
+    .result-review-scroll::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    .result-review-scroll::-webkit-scrollbar-track {
+        background: #0b0814;
+    }
+
+    .result-review-scroll::-webkit-scrollbar-thumb {
+        background: #6b618f;
+        border-radius: 3px;
+    }
+
+    .result-review-section {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .result-review-scroll .fb-item {
+        word-break: break-word;
+        overflow-wrap: anywhere;
     }
 
     .result-actions {
@@ -185,18 +244,27 @@
     }
 
     @media (max-width: 680px) {
+        #page.screen {
+            padding: 10px 12px;
+        }
+
+        .result-stage1-wrap {
+            max-height: calc(100vh - 20px);
+        }
+
         .result-stage1-box {
-            padding: 16px;
+            padding: 14px;
+            gap: 10px;
         }
 
         .result-hero-body {
             grid-template-columns: 1fr;
-            gap: 14px;
+            gap: 10px;
             text-align: center;
         }
 
         .result-portrait-frame {
-            width: min(180px, 52vw);
+            width: min(128px, 40vw);
             margin: 0 auto;
         }
 
@@ -322,14 +390,15 @@
 
         const reviews = window.MiniGame.getStageReviews();
         const reviewBox = document.getElementById('stageReviewsBox');
-        const entries = Object.keys(reviews).sort((a, b) => Number(a) - Number(b));
+        const entries = Object.keys(reviews)
+            .filter((k) => reviews[k] && Array.isArray(reviews[k].items))
+            .sort((a, b) => Number(a) - Number(b));
         if (reviewBox && entries.length > 0) {
             reviewBox.innerHTML = '';
             entries.forEach((key) => {
                 const rev = reviews[key];
-                if (!rev || !Array.isArray(rev.items)) return;
-
                 const section = document.createElement('div');
+                section.className = 'result-review-section';
                 const head = document.createElement('div');
                 head.className = 'result-review-head';
 
