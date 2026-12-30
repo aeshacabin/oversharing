@@ -864,6 +864,7 @@
     const chosen = {};
     const queues = {};
     const sentenceScores = [];
+    const sentenceReviews = [];
     let activeSlot = null;
     let currentCandidate = null;
     let isLocked = false;
@@ -1503,6 +1504,38 @@
         const qScore = Math.round((safeCount / nSlots) * 20);
         sentenceScores[currentSentenceIdx] = qScore;
         const totalScore = sentenceScores.reduce((acc, v) => acc + (v || 0), 0);
+
+        const curItems = [];
+        for (let s = 1; s <= nSlots; s++) {
+            const c = chosen[s];
+            if (!c) {
+                curItems.push({
+                    ok: false,
+                    title: `[Kalimat ${currentSentenceIdx + 1}] Belum diisi (Bagian ${s})`,
+                    detail: forcedBlackout ? 'Waktu habis karena kehabisan nyawa di kalimat ini.' : 'Bagian ini belum diisi.'
+                });
+            } else {
+                curItems.push({
+                    ok: Boolean(c.safe),
+                    title: `[Kalimat ${currentSentenceIdx + 1}] ${c.safe ? 'Tepat Aman' : 'Oversharing'}: "${c.text}"`,
+                    detail: c.reason
+                });
+            }
+        }
+        sentenceReviews[currentSentenceIdx] = curItems;
+
+        const allStage2Items = [];
+        sentenceReviews.forEach((list) => {
+            if (Array.isArray(list)) allStage2Items.push(...list);
+        });
+        const answeredSentences = sentenceScores.filter((v) => typeof v === 'number').length;
+        window.MiniGame.saveStageReview(2, {
+            stageTitle: 'Stage 2: Si Dua Mulut (5 Kalimat)',
+            score: totalScore,
+            summary: `Skor Stage 2 dari ${answeredSentences}/${stage2Sentences.length} kalimat adalah ${totalScore}/100.`,
+            items: allStage2Items
+        });
+
         window.MiniGame.saveStageScore(2, totalScore);
 
         if (safeCount === nSlots) {
@@ -1595,6 +1628,7 @@
     function resetAllStage2() {
         currentSentenceIdx = 0;
         sentenceScores.length = 0;
+        sentenceReviews.length = 0;
         wrongCount = 0;
         hintCharge = 0;
         hintArmed = false;
@@ -1777,6 +1811,7 @@
                 resetAllStage2();
             } else {
                 sentenceScores[currentSentenceIdx] = undefined;
+                sentenceReviews[currentSentenceIdx] = undefined;
                 resetSentenceState(false);
             }
         };
