@@ -1021,7 +1021,7 @@
         display: block;
     }
 
-    /* Properti Ruangan Meja Detektif (Kiri: lampu meja, berkas KASUS OVERSHARE & tumpukan dokumen; Kanan: dokumen & lilin) */
+    /* Properti Ruangan Meja (Kiri: lampu meja, berkas KASUS OVERSHARE & tumpukan dokumen; Kanan: dokumen) */
     .s3-desk-lamp {
         position: absolute;
         left: clamp(232px, 19.5vw, 315px);
@@ -1210,107 +1210,6 @@
         bottom: 10px;
         background: #b7a78a;
         transform: rotate(-6deg);
-    }
-
-    /* Kanan bawah: Lilin menyala (meredup setiap jawaban salah) */
-    .s3-decor-candle {
-        --candle-glow: 1;
-        position: absolute;
-        right: clamp(72px, 8.5vw, 148px);
-        bottom: clamp(22px, 4vh, 46px);
-        width: 68px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        transition: opacity 0.45s ease;
-    }
-
-    .s3-candle-halo {
-        position: absolute;
-        top: -34px;
-        width: 132px;
-        height: 132px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(255, 212, 112, calc(0.46 * var(--candle-glow))) 0%, rgba(255, 162, 64, calc(0.18 * var(--candle-glow))) 45%, transparent 72%);
-        transition: opacity 0.45s ease, transform 0.45s ease;
-        transform: scale(calc(0.55 + 0.45 * var(--candle-glow)));
-        pointer-events: none;
-    }
-
-    .s3-candle-smoke {
-        position: absolute;
-        top: -36px;
-        width: 10px;
-        height: 26px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(215, 212, 224, 0.38) 0%, transparent 72%);
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    .s3-decor-candle.is-dimmed .s3-candle-smoke {
-        animation: s3SmokeRise 2.4s ease-out infinite;
-    }
-
-    @keyframes s3SmokeRise {
-        0%   { opacity: 0; transform: translate(0, 8px) scale(0.7); }
-        35%  { opacity: 0.42; transform: translate(3px, -2px) scale(1); }
-        100% { opacity: 0; transform: translate(-4px, -20px) scale(1.45); }
-    }
-
-    .s3-candle-flame {
-        position: relative;
-        width: 14px;
-        height: 22px;
-        border-radius: 50% 50% 45% 45%;
-        background: radial-gradient(circle at 50% 65%, #fff8d6 0%, #ffbe42 58%, #e66a1c 100%);
-        box-shadow: 0 0 calc(16px * var(--candle-glow)) rgba(255, 198, 76, calc(0.95 * var(--candle-glow)));
-        transform-origin: bottom center;
-        transform: scale(calc(0.28 + 0.72 * var(--candle-glow)));
-        opacity: calc(0.18 + 0.82 * var(--candle-glow));
-        transition: opacity 0.45s ease, box-shadow 0.45s ease;
-        animation: s3CandleFlicker 1.6s ease-in-out infinite alternate;
-    }
-
-    .s3-decor-candle.is-sputtering .s3-candle-flame {
-        animation: s3CandleSputter 0.55s ease-in-out 2;
-    }
-
-    @keyframes s3CandleFlicker {
-        0%   { transform: scale(calc(0.28 + 0.72 * var(--candle-glow))) rotate(-2deg); }
-        50%  { transform: scale(calc(0.3 + 0.75 * var(--candle-glow))) rotate(2deg); }
-        100% { transform: scale(calc(0.26 + 0.7 * var(--candle-glow))) rotate(-1deg); }
-    }
-
-    @keyframes s3CandleSputter {
-        0%, 100% { opacity: calc(0.18 + 0.82 * var(--candle-glow)); transform: scale(calc(0.28 + 0.72 * var(--candle-glow))) skewX(0deg); }
-        30%      { opacity: 0.14; transform: scale(0.32) skewX(-16deg); }
-        60%      { opacity: 0.48; transform: scale(0.45) skewX(14deg); }
-    }
-
-    .s3-candle-wick {
-        width: 2px;
-        height: 5px;
-        background: #1a120c;
-    }
-
-    .s3-candle-body {
-        width: 26px;
-        height: 54px;
-        background: linear-gradient(90deg, #ede5d4 0%, #d8ceb8 62%, #b0a38b 100%);
-        border: 2px solid #1a120c;
-        border-radius: 3px 3px 2px 2px;
-        box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    .s3-candle-plate {
-        width: 56px;
-        height: 12px;
-        margin-top: -3px;
-        border-radius: 50%;
-        background: radial-gradient(circle at 40% 35%, #8f7443 0%, #5c4621 75%, #2e200b 100%);
-        border: 2px solid #140d04;
-        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.78);
     }
 
     /* Tombol aksi ditempatkan sejajar di bawah tulisan petunjuk dengan jarak proporsional */
@@ -1511,7 +1410,7 @@
         </div>
     </div>
 
-    {{-- Dekorasi Meja Investigasi (Lampu meja hangat, berkas KASUS OVERSHARE, tumpukan dokumen, dan lilin) --}}
+    {{-- Dekorasi Meja Investigasi (Lampu meja hangat, berkas KASUS OVERSHARE, dan tumpukan dokumen) --}}
     <div class="s3-desk-decor" aria-hidden="true">
         <div class="s3-desk-lamp-glow"></div>
         <svg class="s3-desk-lamp" viewBox="0 0 120 165" aria-hidden="true">
@@ -1540,15 +1439,6 @@
         <div class="s3-right-desk-docs">
             <div class="s3-right-doc-paper is-under"></div>
             <div class="s3-right-doc-paper"></div>
-        </div>
-
-        <div class="s3-decor-candle" id="deskCandle">
-            <div class="s3-candle-halo"></div>
-            <div class="s3-candle-smoke"></div>
-            <div class="s3-candle-flame"></div>
-            <div class="s3-candle-wick"></div>
-            <div class="s3-candle-body"></div>
-            <div class="s3-candle-plate"></div>
         </div>
     </div>
 
@@ -1686,7 +1576,7 @@
                     <li>1. .....</li>
                     <li>2. .....</li>
                 </ol>
-                <button type="button" class="s3-temuanku-btn" id="closeCaseBtn">Tutup Kasus</button>
+                <button type="button" class="s3-temuanku-btn" id="closeCaseBtn">Postingan Berikutnya</button>
             </section>
         </div>
     </div>
@@ -1909,7 +1799,7 @@
     };
 
     const guideSlides = [
-        { speaker: 'NAYA', mood: 'tense',  text: 'Detektif, periksa postingan di meja ini sebelum Mata Pengintai membaca celah privasiku!' },
+        { speaker: 'NAYA', mood: 'tense',  text: 'Bantu aku periksa postingan di meja ini sebelum Mata Pengintai membaca celah privasiku!' },
         { speaker: 'NAYA', mood: 'normal', text: 'Gunakan kaca pembesar untuk memeriksa Foto, Caption, Info Tambahan, dan Metadata yang buram. Klik bagian yang berbahaya untuk menandainya!' },
         { speaker: 'NAYA', mood: 'happy',  text: 'Semua bagian yang kamu lingkari merah akan masuk ke catatan "Temuanku". Klik lagi bila ingin membatalkannya.' }
     ];
@@ -1935,6 +1825,7 @@
     let guideSlideIdx = 0;
     let markedPartsByPost = posts.map(() => []);
     let totalPostScores = [];
+    let postReviewRecords = [];
     let privasiHp = 100;
     let monHp = 100;
     let waterCount = 0;
@@ -1966,20 +1857,6 @@
         document.getElementById('stageProgressPct').textContent = `${pct}%`;
         document.getElementById('stageProgressBar').setAttribute('aria-valuenow', String(pct));
         document.getElementById('stageProgressStep').textContent = `POSTINGAN ${currentIndex + 1} / ${posts.length}`;
-    }
-
-    function updateCandleGlow(sputter) {
-        const candle = document.getElementById('deskCandle');
-        if (!candle) return;
-        const glow = Math.max(0.06, 1 - wrongHits * 0.2);
-        candle.style.setProperty('--candle-glow', glow.toFixed(2));
-        candle.classList.toggle('is-dimmed', wrongHits > 0);
-        if (sputter) {
-            candle.classList.remove('is-sputtering');
-            void candle.offsetWidth;
-            candle.classList.add('is-sputtering');
-            setTimeout(() => candle.classList.remove('is-sputtering'), 1150);
-        }
     }
 
     let watcherJumpscareTimer = null;
@@ -2062,7 +1939,6 @@
             const dangerTint = document.getElementById('dangerTint');
             if (dangerTint) dangerTint.style.setProperty('--danger', String(Math.min(0.85, wrongHits * 0.17)));
             triggerWatcherJumpscare();
-            updateCandleGlow(true);
         }
         updateHudBars();
     }
@@ -2411,9 +2287,10 @@
                 : 'Temuanku';
         }
 
+        const isLastPost = currentIndex >= posts.length - 1;
         if (closeBtn) {
             closeBtn.disabled = postEvaluated;
-            closeBtn.textContent = postEvaluated ? 'Kasus Ditutup' : 'Tutup Kasus';
+            closeBtn.textContent = isLastPost ? 'Selesai' : 'Postingan Berikutnya';
         }
 
         if (!postEvaluated) {
@@ -2539,12 +2416,12 @@
         updateHudBars();
         syncActionButtons();
         const themeTitle = POST_PHOTO_THEMES[posts[currentIndex].id] || posts[currentIndex].foto.title;
-        window.StageUI.setFace('07_curiga', `Sekarang periksa "${themeTitle}" dengan kaca pembesar, Detektif!`);
+        window.StageUI.setFace('07_curiga', `Sekarang bantu aku periksa "${themeTitle}" dengan kaca pembesar, ya!`);
     }
 
     function buildConciseNayaFeedback(p, wrongItems, missedItems) {
         if (wrongItems.length === 0 && missedItems.length === 0) {
-            return 'Tepat sekali, Detektif! Semua celah privasi di postingan ini berhasil ditemukan!';
+            return 'Tepat sekali, terima kasih sudah membantuku! Semua celah privasi di postingan ini berhasil ditemukan!';
         }
         const cleanReason = (txt) => String(txt || '')
             .replace(/\s*\((?:aman\s*&\s*)?terkunci\)/gi, '')
@@ -2582,6 +2459,44 @@
         const postScore = Math.round((correctCount / Math.max(1, editable.length)) * 100);
         totalPostScores[currentIndex] = postScore;
         const avgStageScore = Math.round(totalPostScores.reduce((a, b) => a + b, 0) / posts.length);
+
+        const curPostItems = editable.map((key) => {
+            const field = p[key];
+            const label = PART_LABELS[key] || key;
+            const isMarked = marked.includes(key);
+            const isDanger = field.expected !== 'keep';
+            const ok = isFieldCorrect(field);
+            let title;
+            let detail;
+            if (ok && isDanger) {
+                title = `[Postingan ${currentIndex + 1}] Tepat Tandai: ${label}`;
+                detail = `Pilihan: Ditandai berbahaya. ${field.reason}`;
+            } else if (ok && !isDanger) {
+                title = `[Postingan ${currentIndex + 1}] Tepat Biarkan Aman: ${label}`;
+                detail = `Pilihan: Tidak ditandai (Aman). ${field.reason}`;
+            } else if (!ok && !isDanger) {
+                title = `[Postingan ${currentIndex + 1}] Salah Tandai: ${label}`;
+                detail = `Pilihan: Ditandai berbahaya, padahal aman. ${field.reason}`;
+            } else {
+                title = `[Postingan ${currentIndex + 1}] Terlewat: ${label}`;
+                detail = `Pilihan: Tidak ditandai. ${field.reason}`;
+            }
+            return { ok, title, detail };
+        });
+        postReviewRecords[currentIndex] = curPostItems;
+
+        const allStage3Items = [];
+        postReviewRecords.forEach((list) => {
+            if (Array.isArray(list)) allStage3Items.push(...list);
+        });
+        const answeredPosts = totalPostScores.filter((v) => typeof v === 'number').length;
+        window.MiniGame.saveStageReview(3, {
+            stageTitle: 'Stage 3: Mata Pengintai (3 Postingan)',
+            score: avgStageScore,
+            summary: `Skor rata-rata Stage 3 dari ${answeredPosts}/${posts.length} postingan adalah ${avgStageScore}/100.`,
+            items: allStage3Items
+        });
+
         window.MiniGame.saveStageScore(3, avgStageScore);
 
         postEvaluated = true;
@@ -2720,6 +2635,7 @@
         postEvaluated = false;
         markedPartsByPost = posts.map(() => []);
         totalPostScores = [];
+        postReviewRecords = [];
         privasiHp = 100;
         monHp = 100;
         waterCount = 0;
@@ -2727,7 +2643,6 @@
         const dangerTint = document.getElementById('dangerTint');
         if (dangerTint) dangerTint.style.setProperty('--danger', '0');
         clearWatcherJumpscare();
-        updateCandleGlow(false);
         const monEmo = document.getElementById('monEmotion');
         if (monEmo) monEmo.textContent = 'MENGINTAI';
         window.StageUI.resetMonster();
@@ -2736,7 +2651,7 @@
         updateHudBars();
         syncActionButtons();
         syncBgm(window.Sfx.isMuted(), isPaused);
-        window.StageUI.setFace('07_curiga', 'Detektif, mari kita periksa ulang semua postingan!');
+        window.StageUI.setFace('07_curiga', 'Yuk, bantu aku periksa ulang semua postinganku!');
     }
 
     window.onStageReset = resetStage3;
@@ -2842,7 +2757,7 @@
         window.Sfx.play('click');
         if (!guideShownOnce) {
             guideShownOnce = true;
-            window.StageUI.setFace('07_curiga', 'Detektif, tandai semua yang bisa dipakai orang asing untuk mencariku!');
+            window.StageUI.setFace('07_curiga', 'Tolong bantu aku tandai semua bagian yang bisa dipakai orang asing untuk mencariku!');
         }
     }
 
@@ -2883,14 +2798,14 @@
     };
 
     const monsterTaunts = [
-        'Cahaya lilinmu makin redup... dan aku membaca setiap celah di layarmu.',
+        'Bayanganku makin mendekat... dan aku membaca setiap celah di layarmu.',
         'Koordinat, jam pulang, alamat rumah... semua terpampang jelas di balik lensamu.',
         'Satu saja yang terlewat, aku sudah tahu di mana kamu berada.'
     ];
     let monsterTauntIdx = 0;
 
     const nayaCheeringLines = [
-        'Aku percaya pada ketelitianmu, Detektif. Periksa pelan-pelan di bawah lensa!',
+        'Aku butuh ketelitianmu sekarang. Bantu aku periksa pelan-pelan di bawah lensa, ya!',
         'Jangan biarkan Mata Pengintai menemukan alamat atau jadwalku!'
     ];
     let nayaCheerIdx = 0;
@@ -2899,7 +2814,6 @@
         const playStageEl = document.getElementById('play');
         if (playStageEl) playStageEl.classList.add('s3-desk-stage');
         clearWatcherJumpscare();
-        updateCandleGlow(false);
         renderBookPage();
         applyLensSize(currentLensKey);
         updateHudBars();
