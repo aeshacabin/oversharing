@@ -2,61 +2,87 @@
 
 namespace Tests\Feature;
 
+use App\Models\CategoryCounter;
+use App\Models\GameAwarenessLog;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class OnboardingTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_starting_onboarding_shows_the_three_categories(): void
     {
         $this->get(route('onboarding.category'))
             ->assertOk()
             ->assertSee('Mahasiswa')
             ->assertSee('Dosen')
-            ->assertSee('Staf');
+            ->assertSee('Staf')
+            ->assertDontSee('name="jurusan"', false)
+            ->assertDontSee('name="program_studi"', false);
     }
 
-    public function test_student_identity_requires_department_and_program(): void
+    public function test_store_identity_only_stores_category_in_session_without_writing_database(): void
     {
-        $this->from(route('onboarding.form', 'mahasiswa'))
-            ->post(route('onboarding.store'), [
-                'category' => 'mahasiswa',
-                'name' => 'Ayu Contoh',
-            ])
-            ->assertRedirect(route('onboarding.form', 'mahasiswa'))
-            ->assertSessionHasErrors(['jurusan', 'program_studi']);
-    }
-
-    public function test_student_identity_is_saved_in_session_and_starts_story(): void
-    {
-        $this->post(route('onboarding.store'), [
-            'category' => 'mahasiswa',
-            'name' => 'Ayu Contoh',
-            'jurusan' => 'Teknik',
-            'program_studi' => 'Informatika',
-        ])
+        $this->post(route('onboarding.store'), ['category' => 'mahasiswa'])
             ->assertRedirect(route('welcome'))
-            ->assertSessionHas('participant', [
-                'category' => 'mahasiswa',
-                'name' => 'Ayu Contoh',
-                'jurusan' => 'Teknik',
-                'program_studi' => 'Informatika',
-            ])
-            ->assertSessionHas('start_story', true);
+            ->assertSessionHas('participant', ['category' => 'mahasiswa'])
+            ->assertSessionHas('start_story', true)
+            ->assertSessionMissing('game_log_id')
+            ->assertSessionMissing('game_log_token')
+            ->assertSessionMissing('temp_scores');
+
+        $this->assertSame(0, GameAwarenessLog::count());
     }
 
-    public function test_lecturer_and_staff_only_need_a_name(): void
+    public function test_non_final_stage_log_saves_to_temp_scores_without_writing_database(): void
     {
-        foreach (['dosen', 'staf'] as $category) {
-            $this->post(route('onboarding.store'), [
-                'category' => $category,
-                'name' => 'Nama Pengunjung',
+        $this->withSession(['participant' => ['category' => 'mahasiswa']])
+            ->postJson(route('game.log.score'), [
+                'scores' => [1 => 85],
+                'done' => [1 => true],
+                'is_final' => false,
             ])
-                ->assertRedirect(route('welcome'))
-                ->assertSessionHas('participant', [
-                    'category' => $category,
-                    'name' => 'Nama Pengunjung',
-                ]);
-        }
+            ->assertOk()
+            ->assertExactJson([
+                'ok' => true,
+                'saved_to_db' => false,
+            ])
+            ->assertSessionHas('temp_scores.scores.1', 85);
+
+        $this->assertSame(0, GameAwarenessLog::count());
+    }
+
+    public function test_final_stage_log_generates_anonymous_id_persists_to_db_and_clears_temp_scores(): void
+    {
+        $this->withSession(['participant' => ['category' => 'mahasiswa']])
+            ->postJson(route('game.log.score'), [
+                'scores' => [1 => 80, 2 => 90, 3 => 75],
+                'done' => [1 => true, 2 => true, 3 => true],
+                'is_final' => false,
+            ])
+            ->assertOk();
+
+        $this->assertSame(0, GameAwarenessLog::count());
+
+        $this->postJson(route('game.log.score'), [
+            'scores' => [1 => 80, 2 => 90, 3 => 75, 4 => 100],
+            'done' => [1 => true, 2 => true, 3 => true, 4 => true],
+            'is_final' => true,
+        ])
+            ->assertOk()
+            ->assertJsonPath('saved_to_db', true)
+            ->assertJsonPath('anonymous_id', 'M1')
+            ->assertJsonPath('status', 'completed')
+            ->assertJsonPath('total_score', 345)
+            ->assertSessionMissing('temp_scores')
+            ->assertSessionHas('participant.anonymous_id', 'M1');
+
+        $log = GameAwarenessLog::firstOrFail();
+        $this->assertSame('M1', $log->anonymous_id);
+        $this->assertSame('completed', $log->status);
+        $this->assertNotEmpty($log->session_token);
+        $this->assertSame(1, CategoryCounter::where('category', 'mahasiswa')->value('last_number'));
     }
 
     public function test_invalid_category_is_rejected(): void
@@ -64,13 +90,12 @@ class OnboardingTest extends TestCase
         $this->from(route('onboarding.category'))
             ->post(route('onboarding.store'), [
                 'category' => 'tamu',
-                'name' => 'Nama Pengunjung',
             ])
             ->assertRedirect(route('onboarding.category'))
             ->assertSessionHasErrors('category');
     }
 
-    public function test_stage_and_result_require_an_onboarding_identity(): void
+    public function test_stage_and_result_require_an_onboarding_category(): void
     {
         $this->get(route('stage.show', 1))
             ->assertRedirect(route('onboarding.category'));
@@ -84,14 +109,12 @@ class OnboardingTest extends TestCase
         $this->withSession([
             'participant' => [
                 'category' => 'dosen',
-                'name' => 'Dosen Contoh',
             ],
         ])->get(route('stage.show', 1))->assertOk();
 
         $this->withSession([
             'participant' => [
                 'category' => 'staf',
-                'name' => 'Staf Contoh',
             ],
         ])->get(route('game.result'))->assertOk();
     }

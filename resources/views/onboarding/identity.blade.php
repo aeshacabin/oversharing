@@ -334,40 +334,19 @@
                             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-2 8a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm4 9H8v-1c0-1.33 2.67-2 4-2s4 .67 4 2v1zm-2-9V3.5L18.5 8H14z"/></svg>
                         @endif
                     </span>
-                    <span>Data {{ $categoryLabel }}</span>
+                    <span>Peserta Anonim {{ $categoryLabel }}</span>
                 </span>
-                <span class="id-step-note">Langkah 2 / 2 &bull; Isi identitas</span>
+                <span class="id-step-note">Mode Anonim &bull; ID {{ $prefix ?? 'M' }}...</span>
             </div>
 
             <form class="id-form" method="POST" action="{{ route('onboarding.store') }}">
                 @csrf
                 <input type="hidden" name="category" value="{{ $category }}">
 
-                <label class="id-field" for="name">
-                    <span class="id-label">Nama lengkap</span>
-                    <input class="id-input" id="name" name="name" type="text" value="{{ old('name') }}" maxlength="150" placeholder="Masukkan nama lengkapmu..." required autocomplete="name">
-                    @error('name')
-                        <span class="form-error">{{ $message }}</span>
-                    @enderror
-                </label>
-
-                @if ($category === 'mahasiswa')
-                    <label class="id-field" for="jurusan">
-                        <span class="id-label">Jurusan</span>
-                        <input class="id-input" id="jurusan" name="jurusan" type="text" value="{{ old('jurusan') }}" maxlength="150" placeholder="Contoh: Teknologi Informasi" required>
-                        @error('jurusan')
-                            <span class="form-error">{{ $message }}</span>
-                        @enderror
-                    </label>
-
-                    <label class="id-field" for="program_studi">
-                        <span class="id-label">Program Studi</span>
-                        <input class="id-input" id="program_studi" name="program_studi" type="text" value="{{ old('program_studi') }}" maxlength="150" placeholder="Contoh: D4 Teknik Informatika" required>
-                        @error('program_studi')
-                            <span class="form-error">{{ $message }}</span>
-                        @enderror
-                    </label>
-                @endif
+                <p style="font-size:13.5px;color:#cfc8e6;line-height:1.55;margin:0">
+                    Privasi terjaga — sistem tidak meminta nama, jurusan, maupun program studi.
+                    ID anonim kategori <strong>{{ $categoryLabel }}</strong> ({{ $prefix ?? 'M' }}1, {{ $prefix ?? 'M' }}2, dst.) dibuat otomatis oleh server.
+                </p>
 
                 @error('category')
                     <p class="form-error">Kategori tidak valid. Silakan pilih ulang.</p>
@@ -409,7 +388,7 @@
     if (window.typeOnboardingText) {
         window.typeOnboardingText(
             document.getElementById('idSubtitle'),
-            'Isi data berikut untuk melanjutkan ke cerita.'
+            'Identitasmu tercatat secara anonim oleh sistem.'
         );
     }
 </script>

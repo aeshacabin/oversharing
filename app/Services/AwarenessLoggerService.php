@@ -2,24 +2,122 @@
 
 namespace App\Services;
 
+use App\Models\CategoryCounter;
 use App\Models\GameAwarenessLog;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Process;
+use InvalidArgumentException;
 use RuntimeException;
 
 class AwarenessLoggerService
 {
-    public function logParticipant(array $participant, string $sessionToken): array
+    public const STATUS_IN_PROGRESS = 'in_progress';
+    public const STATUS_COMPLETED = 'completed';
+
+    /**
+     * Buat sesi peserta anonim baru dengan ID berurutan per kategori (M1, D1, S1, dst.)
+     * menggunakan database transaction dan row-level locking (lockForUpdate).
+     */
+    public function startAnonymousSession(string $category, ?string $recentToken = null): GameAwarenessLog
     {
-        return $this->saveViaPython([
-            'session_token' => $sessionToken,
-            'category' => $participant['category'] ?? 'mahasiswa',
-            'name' => $participant['name'] ?? '',
-            'jurusan' => $participant['jurusan'] ?? null,
-            'program_studi' => $participant['program_studi'] ?? null,
-            'scores' => (object) [],
-            'done' => (object) [],
-            'is_final' => false,
-        ]);
+        $normalized = strtolower(trim($category));
+        if (! isset(CategoryCounter::PREFIXES[$normalized])) {
+            throw new InvalidArgumentException("Kategori tidak valid: {$category}");
+        }
+
+        // Lindungi dari double-submit cepat dalam 3 detik dengan kategori yang sama
+        if ($recentToken !== null && $recentToken !== '') {
+            $recent = GameAwarenessLog::query()
+                ->where('session_token', $recentToken)
+                ->where('category', $normalized)
+                ->where('status', self::STATUS_IN_PROGRESS)
+                ->first();
+
+            if ($recent && $recent->created_at && $recent->created_at->gt(now()->subSeconds(3))) {
+                return $recent;
+            }
+        }
+
+        $prefix = CategoryCounter::PREFIXES[$normalized];
+
+        return DB::transaction(function () use ($normalized, $prefix, $recentToken): GameAwarenessLog {
+            CategoryCounter::query()->firstOrCreate(
+                ['category' => $normalized],
+                ['prefix' => $prefix, 'last_number' => 0]
+            );
+
+            /** @var CategoryCounter $counter */
+            $counter = CategoryCounter::query()
+                ->where('category', $normalized)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $nextNumber = $counter->last_number + 1;
+            $anonymousId = $prefix . $nextNumber;
+
+            while (GameAwarenessLog::query()->where('anonymous_id', $anonymousId)->exists()) {
+                $nextNumber++;
+                $anonymousId = $prefix . $nextNumber;
+            }
+
+            $counter->last_number = $nextNumber;
+            $counter->save();
+
+            $candidateToken = trim((string) $recentToken);
+            $sessionToken = ($candidateToken !== '' && strlen($candidateToken) <= 64
+                && ! GameAwarenessLog::query()->where('session_token', $candidateToken)->exists())
+                ? $candidateToken
+                : bin2hex(random_bytes(32));
+
+            return GameAwarenessLog::query()->create([
+                'anonymous_id' => $anonymousId,
+                'session_token' => $sessionToken,
+                'category' => $normalized,
+                'status' => self::STATUS_IN_PROGRESS,
+                'stage1_score' => 0,
+                'stage2_score' => 0,
+                'stage3_score' => 0,
+                'stage4_score' => 0,
+                'total_score' => 0,
+                'average_score' => 0,
+                'completed_stages' => 0,
+                'is_aware' => false,
+                'awareness_category' => 'Belum Selesai',
+                'awareness_level' => 'Menunggu Skor Stage',
+                'stage_details' => null,
+                'completed_at' => null,
+            ]);
+        }, 5);
+    }
+
+    public function findBySessionToken(?string $sessionToken): ?GameAwarenessLog
+    {
+        $token = trim((string) $sessionToken);
+        if ($token === '') {
+            return null;
+        }
+
+        return GameAwarenessLog::query()
+            ->where('session_token', $token)
+            ->first();
+    }
+
+    public function logParticipant(array $participant, ?string $sessionToken = null): array
+    {
+        $category = (string) ($participant['category'] ?? 'mahasiswa');
+        $existing = $this->findBySessionToken($sessionToken);
+        if (! $existing) {
+            $existing = $this->startAnonymousSession($category, $sessionToken);
+        }
+
+        return [
+            'ok' => true,
+            'log_id' => $existing->id,
+            'anonymous_id' => $existing->anonymous_id,
+            'session_token' => $existing->session_token,
+            'category' => $existing->category,
+            'status' => $existing->status,
+        ];
     }
 
     public function logScores(
@@ -31,37 +129,123 @@ class AwarenessLoggerService
         bool $isFinal = false,
         array $reviews = []
     ): array {
-        return $this->saveViaPython([
-            'log_id' => $logId,
-            'session_token' => $sessionToken,
-            'category' => $participant['category'] ?? 'mahasiswa',
-            'name' => $participant['name'] ?? '',
-            'jurusan' => $participant['jurusan'] ?? null,
-            'program_studi' => $participant['program_studi'] ?? null,
-            'scores' => empty($scores) ? (object) [] : $scores,
-            'done' => empty($done) ? (object) [] : $done,
-            'reviews' => empty($reviews) ? (object) [] : $reviews,
-            'is_final' => $isFinal,
-        ]);
+        $category = strtolower(trim((string) ($participant['category'] ?? 'mahasiswa')));
+        if (! isset(CategoryCounter::PREFIXES[$category])) {
+            $category = 'mahasiswa';
+        }
+
+        return DB::transaction(function () use ($category, $sessionToken, $logId, $scores, $done, $isFinal, $reviews): array {
+            $record = null;
+            if ($sessionToken !== '') {
+                $record = GameAwarenessLog::query()
+                    ->where('session_token', $sessionToken)
+                    ->lockForUpdate()
+                    ->first();
+            }
+            if (! $record && $logId) {
+                $record = GameAwarenessLog::query()
+                    ->where('id', $logId)
+                    ->lockForUpdate()
+                    ->first();
+            }
+            if (! $record) {
+                $record = $this->startAnonymousSession($category);
+                $record = GameAwarenessLog::query()
+                    ->where('id', $record->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+            }
+
+            $existingDetails = is_array($record->stage_details) ? $record->stage_details : [];
+            $existingStages = isset($existingDetails['stages']) && is_array($existingDetails['stages'])
+                ? $existingDetails['stages']
+                : [];
+
+            $mergedScores = [];
+            $mergedDone = [];
+            foreach ([1, 2, 3, 4] as $s) {
+                $key = (string) $s;
+                $incomingScore = $scores[$key] ?? $scores[$s] ?? null;
+                $mergedScores[$key] = $incomingScore !== null
+                    ? (int) round((float) $incomingScore)
+                    : (int) $record->{"stage{$s}_score"};
+
+                $incomingDone = $done[$key] ?? $done[$s] ?? null;
+                if ($incomingDone !== null) {
+                    $mergedDone[$key] = (bool) $incomingDone;
+                } elseif (isset($existingStages[$key]['done'])) {
+                    $mergedDone[$key] = (bool) $existingStages[$key]['done'];
+                }
+            }
+
+            $eval = $this->runPython(['--mode', 'evaluate'], [
+                'scores' => empty($mergedScores) ? (object) [] : $mergedScores,
+                'done' => empty($mergedDone) ? (object) [] : $mergedDone,
+                'reviews' => empty($reviews) ? (object) [] : $reviews,
+                'is_final' => $isFinal,
+            ]);
+
+            $isCompleted = $isFinal || (($eval['completed_stages'] ?? 0) >= 4);
+
+            $attributes = [
+                'stage1_score' => $eval['stage1_score'] ?? 0,
+                'stage2_score' => $eval['stage2_score'] ?? 0,
+                'stage3_score' => $eval['stage3_score'] ?? 0,
+                'stage4_score' => $eval['stage4_score'] ?? 0,
+                'total_score' => $eval['total_score'] ?? 0,
+                'average_score' => $eval['average_score'] ?? 0,
+                'completed_stages' => $eval['completed_stages'] ?? 0,
+                'is_aware' => (bool) ($eval['is_aware'] ?? false),
+                'awareness_category' => $eval['awareness_category'] ?? 'Belum Selesai',
+                'awareness_level' => $eval['awareness_level'] ?? null,
+                'stage_details' => $eval['stage_details'] ?? null,
+                'status' => $isCompleted ? self::STATUS_COMPLETED : self::STATUS_IN_PROGRESS,
+            ];
+
+            if ($isCompleted && ! $record->completed_at) {
+                $attributes['completed_at'] = now();
+            }
+
+            $record->update($attributes);
+
+            return array_merge($eval, [
+                'ok' => true,
+                'log_id' => $record->id,
+                'anonymous_id' => $record->anonymous_id,
+                'session_token' => $record->session_token,
+                'category' => $record->category,
+                'status' => $record->status,
+            ]);
+        }, 5);
     }
 
     public function listLogs(int $limit = 50): array
     {
         $safeLimit = max(1, min(200, $limit));
-        $dbPath = $this->sqliteDbPath();
-
-        if ($dbPath !== null) {
-            return $this->runPython([
-                '--mode', 'list',
-                '--db', $dbPath,
-                '--limit', (string) $safeLimit,
-            ]);
-        }
 
         $logs = GameAwarenessLog::query()
             ->latest('id')
             ->limit($safeLimit)
-            ->get()
+            ->get([
+                'id',
+                'anonymous_id',
+                'category',
+                'status',
+                'stage1_score',
+                'stage2_score',
+                'stage3_score',
+                'stage4_score',
+                'total_score',
+                'average_score',
+                'completed_stages',
+                'is_aware',
+                'awareness_category',
+                'awareness_level',
+                'stage_details',
+                'completed_at',
+                'created_at',
+                'updated_at',
+            ])
             ->map(fn (GameAwarenessLog $row) => $row->toArray())
             ->all();
 
@@ -69,87 +253,14 @@ class AwarenessLoggerService
             'ok' => true,
             'summary' => [
                 'total' => GameAwarenessLog::count(),
+                'in_progress_count' => GameAwarenessLog::where('status', self::STATUS_IN_PROGRESS)->count(),
+                'completed_count' => GameAwarenessLog::where('status', self::STATUS_COMPLETED)->count(),
                 'aware_count' => GameAwarenessLog::where('awareness_category', 'Aware')->count(),
                 'not_aware_count' => GameAwarenessLog::where('awareness_category', 'Tidak Aware')->count(),
                 'pending_count' => GameAwarenessLog::where('awareness_category', 'Belum Selesai')->count(),
             ],
             'logs' => $logs,
         ];
-    }
-
-    private function saveViaPython(array $payload): array
-    {
-        $dbPath = $this->sqliteDbPath();
-
-        if ($dbPath !== null) {
-            return $this->runPython([
-                '--mode', 'save',
-                '--db', $dbPath,
-            ], $payload);
-        }
-
-        $eval = $this->runPython(['--mode', 'evaluate'], $payload);
-
-        $attributes = [
-            'session_token' => $payload['session_token'] ?? null,
-            'category' => $payload['category'] ?? 'mahasiswa',
-            'name' => $payload['name'] ?? '',
-            'jurusan' => $payload['jurusan'] ?? null,
-            'program_studi' => $payload['program_studi'] ?? null,
-            'stage1_score' => $eval['stage1_score'] ?? 0,
-            'stage2_score' => $eval['stage2_score'] ?? 0,
-            'stage3_score' => $eval['stage3_score'] ?? 0,
-            'stage4_score' => $eval['stage4_score'] ?? 0,
-            'total_score' => $eval['total_score'] ?? 0,
-            'average_score' => $eval['average_score'] ?? 0,
-            'completed_stages' => $eval['completed_stages'] ?? 0,
-            'is_aware' => (bool) ($eval['is_aware'] ?? false),
-            'awareness_category' => $eval['awareness_category'] ?? 'Belum Selesai',
-            'awareness_level' => $eval['awareness_level'] ?? null,
-            'stage_details' => $eval['stage_details'] ?? null,
-        ];
-
-        $isFinal = (bool) ($payload['is_final'] ?? false);
-        if ($isFinal || ($attributes['completed_stages'] >= 4)) {
-            $attributes['completed_at'] = now();
-        }
-
-        $record = ! empty($payload['log_id'])
-            ? GameAwarenessLog::find($payload['log_id'])
-            : null;
-
-        if ($record) {
-            $record->update($attributes);
-        } else {
-            $record = GameAwarenessLog::updateOrCreate(
-                ['session_token' => $attributes['session_token']],
-                $attributes
-            );
-        }
-
-        return array_merge($eval, [
-            'ok' => true,
-            'log_id' => $record->id,
-            'session_token' => $record->session_token,
-            'category' => $record->category,
-            'name' => $record->name,
-            'jurusan' => $record->jurusan,
-            'program_studi' => $record->program_studi,
-        ]);
-    }
-
-    private function sqliteDbPath(): ?string
-    {
-        if (config('database.default') !== 'sqlite') {
-            return null;
-        }
-
-        $dbPath = (string) config('database.connections.sqlite.database');
-        if ($dbPath === '' || $dbPath === ':memory:') {
-            return null;
-        }
-
-        return $dbPath;
     }
 
     private function runPython(array $args, ?array $payload = null): array
@@ -163,9 +274,9 @@ class AwarenessLoggerService
 
         $command = array_merge([$binary, $script], $args);
         $pending = Process::timeout(15)->env([
-    'SystemRoot' => getenv('SystemRoot') ?: 'C:\\Windows',
-    'PYTHONHASHSEED' => '0',
-]);
+            'SystemRoot' => getenv('SystemRoot') ?: 'C:\\Windows',
+            'PYTHONHASHSEED' => '0',
+        ]);
         if ($payload !== null) {
             $command[] = '--stdin';
             $json = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);

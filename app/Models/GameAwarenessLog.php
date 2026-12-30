@@ -9,11 +9,10 @@ class GameAwarenessLog extends Model
     protected $table = 'game_awareness_logs';
 
     protected $fillable = [
+        'anonymous_id',
         'session_token',
         'category',
-        'name',
-        'jurusan',
-        'program_studi',
+        'status',
         'stage1_score',
         'stage2_score',
         'stage3_score',

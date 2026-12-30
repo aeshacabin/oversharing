@@ -104,13 +104,17 @@
     .cat-option-card {
         position: relative;
         overflow: hidden;
+        width: 100%;
         min-height: 182px;
         display: flex;
         flex-direction: column;
+        align-items: stretch;
         justify-content: space-between;
         gap: 14px;
         padding: 18px 18px 16px;
         text-align: left;
+        font: inherit;
+        cursor: pointer;
         background: rgba(24, 19, 40, 0.95);
         border: 2px solid #58507a;
         color: #ebe7f7;
@@ -327,15 +331,15 @@
         $categoryMeta = [
             'mahasiswa' => [
                 'tag' => 'AKADEMIK',
-                'desc' => 'Isi nama lengkap, jurusan, dan program studi.',
+                'desc' => 'Masuk secara anonim sebagai Mahasiswa (ID otomatis: M1, M2, dst.).',
             ],
             'dosen' => [
                 'tag' => 'PENGAJAR',
-                'desc' => 'Isi nama lengkap untuk masuk sebagai dosen.',
+                'desc' => 'Masuk secara anonim sebagai Dosen (ID otomatis: D1, D2, dst.).',
             ],
             'staf' => [
                 'tag' => 'KAMPUS',
-                'desc' => 'Isi nama lengkap untuk masuk sebagai staf.',
+                'desc' => 'Masuk secara anonim sebagai Staf (ID otomatis: S1, S2, dst.).',
             ],
         ];
     @endphp
@@ -351,41 +355,49 @@
             <div class="cat-grid">
                 @foreach ($categories as $value => $label)
                     @php
-                        $meta = $categoryMeta[$value] ?? ['tag' => 'PENGUNJUNG', 'desc' => 'Pilih untuk mengisi identitas.'];
+                        $meta = $categoryMeta[$value] ?? ['tag' => 'PENGUNJUNG', 'desc' => 'Pilih kategori untuk masuk secara anonim.'];
                     @endphp
-                    <a class="cat-option-card" href="{{ route('onboarding.form', $value) }}" data-sfx-click>
-                        <div class="cat-card-top">
-                            <span class="cat-icon" aria-hidden="true">
-                                @if ($value === 'mahasiswa')
-                                    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82l-7 3.82-7-3.82z"/></svg>
-                                @elseif ($value === 'dosen')
-                                    <svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4V4zm16 0h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V4z"/></svg>
-                                @else
-                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-2 8a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm4 9H8v-1c0-1.33 2.67-2 4-2s4 .67 4 2v1zm-2-9V3.5L18.5 8H14z"/></svg>
-                                @endif
-                            </span>
-                            <span class="cat-tag">{{ $meta['tag'] }}</span>
-                        </div>
+                    <form method="POST" action="{{ route('onboarding.store') }}" class="cat-anon-form" style="display:contents">
+                        @csrf
+                        <input type="hidden" name="category" value="{{ $value }}">
+                        <button type="submit" class="cat-option-card" data-sfx-click>
+                            <div class="cat-card-top">
+                                <span class="cat-icon" aria-hidden="true">
+                                    @if ($value === 'mahasiswa')
+                                        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82l-7 3.82-7-3.82z"/></svg>
+                                    @elseif ($value === 'dosen')
+                                        <svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4V4zm16 0h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V4z"/></svg>
+                                    @else
+                                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-2 8a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm4 9H8v-1c0-1.33 2.67-2 4-2s4 .67 4 2v1zm-2-9V3.5L18.5 8H14z"/></svg>
+                                    @endif
+                                </span>
+                                <span class="cat-tag">{{ $meta['tag'] }}</span>
+                            </div>
 
-                        <div class="cat-card-body">
-                            <strong class="cat-card-title">{{ $label }}</strong>
-                            <span class="cat-card-desc">{{ $meta['desc'] }}</span>
-                        </div>
+                            <div class="cat-card-body">
+                                <strong class="cat-card-title">{{ $label }}</strong>
+                                <span class="cat-card-desc">{{ $meta['desc'] }}</span>
+                            </div>
 
-                        <div class="cat-card-action">
-                            <span>Isi identitas</span>
-                            <span class="cat-arrow" aria-hidden="true">&rarr;</span>
-                        </div>
-                    </a>
+                            <div class="cat-card-action">
+                                <span>Mulai anonim</span>
+                                <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+                            </div>
+                        </button>
+                    </form>
                 @endforeach
             </div>
+
+            @error('category')
+                <p class="form-error">Kategori tidak valid. Silakan pilih ulang.</p>
+            @enderror
 
             <div class="cat-footer">
                 <a class="cat-back-btn" href="{{ route('welcome') }}" data-sfx-click>
                     <span aria-hidden="true">&larr;</span>
                     <span>Kembali ke menu</span>
                 </a>
-                <span class="cat-step-note">Langkah 1 / 2 &bull; Pilih kategori</span>
+                <span class="cat-step-note">Langkah 1 / 1 &bull; Pilih kategori (Anonim)</span>
             </div>
         </div>
     </section>
@@ -401,10 +413,20 @@
         });
     });
 
+    document.querySelectorAll('.cat-anon-form').forEach(function (form) {
+        form.addEventListener('submit', function () {
+            try {
+                localStorage.removeItem('minipbl_game_scores_v1');
+                localStorage.removeItem('minipbl_game_done_v1');
+                localStorage.removeItem('minipbl_game_reviews_v1');
+            } catch (e) {}
+        });
+    });
+
     if (window.typeOnboardingText) {
         window.typeOnboardingText(
             document.getElementById('catSubtitle'),
-            'Pilih kategori pengunjung untuk melanjutkan pengisian identitas.'
+            'Pilih kategori pengunjung untuk masuk secara anonim tanpa nama.'
         );
     }
 </script>

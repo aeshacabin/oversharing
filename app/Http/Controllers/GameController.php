@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Services\AwarenessLoggerService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -18,7 +17,7 @@ class GameController extends Controller
 
     public function categories(Request $request)
     {
-        $request->session()->forget(['participant', 'game_log_id', 'game_log_token']);
+        $request->session()->forget(['participant', 'game_log_id', 'game_log_token', 'temp_scores']);
 
         return view('onboarding.categories', [
             'categories' => self::CATEGORIES,
@@ -35,38 +34,16 @@ class GameController extends Controller
         ]);
     }
 
-    public function storeIdentity(Request $request, AwarenessLoggerService $awarenessLogger)
+    public function storeIdentity(Request $request)
     {
         $validated = $request->validate([
             'category' => ['required', Rule::in(array_keys(self::CATEGORIES))],
-            'name' => ['required', 'string', 'max:150'],
-            'jurusan' => ['required_if:category,mahasiswa', 'nullable', 'string', 'max:150'],
-            'program_studi' => ['required_if:category,mahasiswa', 'nullable', 'string', 'max:150'],
         ]);
 
-        $participant = [
+        $request->session()->put('participant', [
             'category' => $validated['category'],
-            'name' => $validated['name'],
-        ];
-
-        if ($validated['category'] === 'mahasiswa') {
-            $participant['jurusan'] = $validated['jurusan'];
-            $participant['program_studi'] = $validated['program_studi'];
-        }
-
-        $sessionToken = Str::uuid()->toString();
-        $request->session()->put('participant', $participant);
-        $request->session()->put('game_log_token', $sessionToken);
-        $request->session()->forget('game_log_id');
-
-        try {
-            $logged = $awarenessLogger->logParticipant($participant, $sessionToken);
-            if (! empty($logged['log_id'])) {
-                $request->session()->put('game_log_id', (int) $logged['log_id']);
-            }
-        } catch (\Throwable $e) {
-            Log::warning('Gagal mencatat identitas awal ke log Python: ' . $e->getMessage());
-        }
+        ]);
+        $request->session()->forget(['game_log_id', 'game_log_token', 'temp_scores']);
 
         return redirect()->route('welcome')->with('start_story', true);
     }
@@ -128,26 +105,75 @@ class GameController extends Controller
             'is_final' => ['nullable', 'boolean'],
         ]);
 
+        $existingTemp = $request->session()->get('temp_scores', []);
+        $tempScores = [
+            'scores' => array_replace(
+                is_array($existingTemp['scores'] ?? null) ? $existingTemp['scores'] : [],
+                $validated['scores']
+            ),
+            'done' => array_replace(
+                is_array($existingTemp['done'] ?? null) ? $existingTemp['done'] : [],
+                $validated['done'] ?? []
+            ),
+            'reviews' => array_replace(
+                is_array($existingTemp['reviews'] ?? null) ? $existingTemp['reviews'] : [],
+                $validated['reviews'] ?? []
+            ),
+        ];
+
+        $request->session()->put('temp_scores', $tempScores);
+
+        $isFinal = (bool) ($validated['is_final'] ?? false);
+        if (! $isFinal) {
+            return response()->json([
+                'ok' => true,
+                'saved_to_db' => false,
+            ]);
+        }
+
         $participant = $request->session()->get('participant');
-        $sessionToken = (string) ($request->session()->get('game_log_token') ?: Str::uuid()->toString());
-        $request->session()->put('game_log_token', $sessionToken);
+        $sessionToken = (string) ($request->session()->get('game_log_token') ?: '');
         $logId = $request->session()->get('game_log_id');
+
+        if ($sessionToken === '' || ! $logId) {
+            $sessionToken = Str::uuid()->toString();
+            $logged = $awarenessLogger->logParticipant($participant, $sessionToken);
+            $sessionToken = (string) ($logged['session_token'] ?? $sessionToken);
+            $logId = ! empty($logged['log_id']) ? (int) $logged['log_id'] : null;
+
+            if (! empty($logged['anonymous_id'])) {
+                $participant['anonymous_id'] = $logged['anonymous_id'];
+            }
+            $request->session()->put('game_log_token', $sessionToken);
+            if ($logId !== null) {
+                $request->session()->put('game_log_id', $logId);
+            }
+            $request->session()->put('participant', $participant);
+        }
 
         $result = $awarenessLogger->logScores(
             participant: $participant,
             sessionToken: $sessionToken,
             logId: $logId ? (int) $logId : null,
-            scores: $validated['scores'],
-            done: $validated['done'] ?? [],
-            isFinal: (bool) ($validated['is_final'] ?? false),
-            reviews: $validated['reviews'] ?? []
+            scores: $tempScores['scores'],
+            done: $tempScores['done'],
+            isFinal: true,
+            reviews: $tempScores['reviews']
         );
 
         if (! empty($result['log_id'])) {
             $request->session()->put('game_log_id', (int) $result['log_id']);
         }
+        if (! empty($result['anonymous_id'])) {
+            $participant['anonymous_id'] = $result['anonymous_id'];
+            $request->session()->put('participant', $participant);
+        }
 
-        return response()->json($result);
+        $request->session()->forget('temp_scores');
+
+        return response()->json(array_merge($result, [
+            'saved_to_db' => true,
+        ]));
     }
 
     public function logs(Request $request, AwarenessLoggerService $awarenessLogger)
@@ -162,7 +188,6 @@ class GameController extends Controller
         $participant = $request->session()->get('participant');
 
         return is_array($participant)
-            && in_array($participant['category'] ?? null, array_keys(self::CATEGORIES), true)
-            && filled($participant['name'] ?? null);
+            && in_array($participant['category'] ?? null, array_keys(self::CATEGORIES), true);
     }
 }

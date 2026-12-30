@@ -3533,6 +3533,27 @@
         };
         document.getElementById('retryBtn').onclick = () => StageFlowController.resetStage4(false);
         document.getElementById('modalRetryBtn').onclick = () => StageFlowController.resetStage4(false);
+
+        let isFinalSubmitting = false;
+        const handleFinishStage4 = async (e) => {
+            e.preventDefault();
+            if (isFinalSubmitting) return;
+            isFinalSubmitting = true;
+            const targetHref = e.currentTarget.getAttribute('href') || @json(route('game.result'));
+            try {
+                if (window.MiniGame && typeof window.MiniGame.syncToServer === 'function') {
+                    await window.MiniGame.syncToServer(true);
+                }
+            } catch (err) {}
+            window.location.href = targetHref;
+        };
+
+        const nextStageBtn = document.getElementById('nextStageBtn');
+        if (nextStageBtn) nextStageBtn.onclick = handleFinishStage4;
+
+        const gameOverScoreBtn = document.getElementById('gameOverScoreBtn');
+        if (gameOverScoreBtn) gameOverScoreBtn.onclick = handleFinishStage4;
+
         document.getElementById('openReviewBtn').onclick = () => {
             document.getElementById('reviewModal').hidden = false;
         };
